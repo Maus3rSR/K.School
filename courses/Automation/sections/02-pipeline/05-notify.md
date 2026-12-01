@@ -19,6 +19,7 @@ Secret : DISCORD_WEBHOOK_URL. Le canal Discord de la promo = le tableau des dép
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Le pipeline parle
@@ -57,6 +58,7 @@ Le canal de la promo devient le « tableau des déploiements » — tout le mond
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # `if:` : un job conditionnel
@@ -107,6 +109,7 @@ needs: [test,image,deploy] + if: failure() → tourne dès qu'un maillon casse, 
 
 ---
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Succès ou échec, le bon message

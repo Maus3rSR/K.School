@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { useNav } from '@slidev/client'
+import Breadcrumb from './components/Breadcrumb.vue'
 
 const nav = useNav()
 
@@ -18,19 +19,30 @@ const chapter = computed(() => {
 
 const show = computed(() => !!chapter.value && !hiddenLayouts.includes(nav.currentLayout.value))
 
-const label = computed(() => {
+const segments = computed(() => {
   const slide = chapter.value?.meta?.slide
   const fm = slide?.frontmatter || {}
   const title = slide?.title || fm.title || ''
   const num = fm.number != null && fm.number !== ''
     ? `Chapitre ${String(fm.number).padStart(2, '0')}`
     : 'Chapitre'
-  return title ? `${num} · ${title}` : num
+  const parts = title ? [num, title] : [num]
+
+  const current = nav.slides.value?.[nav.currentSlideNo.value - 1]
+  const objective = current?.meta?.slide?.frontmatter?.objective ?? current?.meta?.objective
+  const objectives = fm.objectives
+  const index = Number(objective)
+  if (Number.isInteger(index) && index >= 1 && Array.isArray(objectives) && index <= objectives.length)
+    parts.push(String(objectives[index - 1]))
+
+  return parts
 })
 </script>
 
 <template>
-  <footer v-if="show" class="chapter-footer">{{ label }}</footer>
+  <footer v-if="show" class="chapter-footer">
+    <Breadcrumb :segments="segments" />
+  </footer>
 </template>
 
 <style scoped>
@@ -38,9 +50,9 @@ const label = computed(() => {
   position: absolute;
   bottom: 0;
   left: 0;
+  right: 0;
   padding: 0.6rem 1rem;
   font-size: 0.75rem;
-  opacity: 0.5;
   z-index: 10;
   pointer-events: none;
 }

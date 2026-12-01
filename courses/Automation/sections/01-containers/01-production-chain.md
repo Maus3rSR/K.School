@@ -20,6 +20,7 @@ Node n'est PAS installé chez les étudiants : npm start est une démo formateur
 ---
 layout: two-cols-header
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # « Ça marche sur ma machine »
@@ -57,6 +58,7 @@ Fil rouge des 3 séances : conteneuriser → pipeline → garde-fous.
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Le même code, trois machines
@@ -97,6 +99,7 @@ La démo flash montrera npm start qui plante (formateur a Node, pas les étudian
 
 ---
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # npm : deux commandes suffisent
@@ -135,6 +138,7 @@ Node n'est pas chez les étudiants : c'est une démo formateur, ils lisent packa
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Et quand la base manque…
@@ -167,6 +171,7 @@ Démo flash formateur : même commande, on laisse tourner 10 s puis Ctrl+C.
 ---
 layout: default
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # Et ensuite ? Des robots qui travaillent pour vous

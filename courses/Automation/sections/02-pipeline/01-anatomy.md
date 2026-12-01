@@ -56,6 +56,7 @@ Le pipeline répond : tests → image → déploiement → notification, sans ma
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Un workflow, quatre briques
@@ -100,6 +101,7 @@ Point clé : le runner n'est PAS le poste de l'étudiant ni le serveur de prod �
 
 ---
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Le plus petit workflow qui existe
@@ -139,6 +141,7 @@ Valide par actionlint ; la syntaxe on/jobs/steps/runs-on est la même dans les d
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # `uses:` ou `run:` ?
@@ -182,6 +185,7 @@ Le « pourquoi » (surface d'attaque, secrets) prépare la S3 « de la commande 
 
 ---
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # Où sont les logs ?

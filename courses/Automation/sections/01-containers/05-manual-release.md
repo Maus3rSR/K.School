@@ -19,6 +19,7 @@ C'est le chapitre le plus long : créations de comptes en séance (Neon, Render,
 
 ---
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Le registre : GHCR
@@ -73,6 +74,7 @@ Ne pas empiler de v-click ici : le schéma est complet, les 3 étapes sont en de
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # `GIT_SHA` : l'image sait d'où elle vient
@@ -104,6 +106,7 @@ Démo : build avec --build-arg, curl /version affiche le sha.
 
 ---
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Le jeton d'accès : PAT GitHub
@@ -135,6 +138,7 @@ Ne pas montrer le token à l'écran : --password-stdin évite de le laisser dans
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Pousser l'image vers GHCR
@@ -180,6 +184,7 @@ Règles GHCR (minuscules, paquet privé par défaut) : slide suivante + démo.
 
 ---
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Les règles de GHCR
@@ -209,6 +214,7 @@ Ce sont les deux erreurs provoquées du chapitre.
 
 ---
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # Déployer sur Render, brancher Neon

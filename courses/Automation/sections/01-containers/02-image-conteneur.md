@@ -19,6 +19,7 @@ Les exemples des slides (nginx, mariadb, curl) diffèrent de la pratique (postgr
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Image ≠ conteneur
@@ -55,6 +56,7 @@ Piège classique : confondre image et conteneur. Insister : on CONSTRUIT une ima
 
 ---
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # `docker run` : la commande centrale
@@ -91,6 +93,7 @@ Insister sur 8080:80 = hôte:conteneur (toujours dans cet ordre).
 
 ---
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Le cycle de vie d'un conteneur
@@ -120,6 +123,7 @@ Pas de diaporama de commandes : renvoyer au Panorama docker en fin de ch4 pour l
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Passer des variables : `-e`
@@ -168,6 +172,7 @@ Sortie réelle (env de mariadb:11). L'exemple est MariaDB exprès : la pratique 
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # Deux conteneurs qui se parlent
@@ -210,6 +215,7 @@ Le piège localhost est annoncé ici, provoqué au ch3 — ne pas le résoudre m
 
 ---
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # La preuve : `curl` joint `web` par son nom

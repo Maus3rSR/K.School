@@ -19,6 +19,7 @@ Tag de rattrapage : s1-ch4-multi-stage.
 ---
 layout: fact
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # La douleur : la taille de l'image
@@ -50,6 +51,7 @@ Pourquoi la taille compte : push GHCR, téléchargement Render, surface d'attaqu
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Multi-étapes : deux FROM
@@ -93,6 +95,7 @@ Le schéma est la clé : l'étape build n'apparaît JAMAIS dans l'image finale �
 
 ---
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # `hello.ts` : la même idée en miniature
@@ -133,6 +136,7 @@ Le hello.ts n'est pas donné à l'étudiant : exemple de démonstration seulemen
 
 ---
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # `.dockerignore` : le contexte allégé
@@ -169,6 +173,7 @@ Sans .dockerignore, COPY . . ramasserait node_modules (des centaines de Mo) et u
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # `docker history` : voir les couches

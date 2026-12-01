@@ -406,6 +406,8 @@ Props frontmatter : `number` (rang du chapitre **dans le deck** — repart à `0
 - ✅ Une notion nommée en mots (« la protection CSRF », « la clé étrangère »), un résultat observable (« afficher les erreurs de validation »), un critère de choix (« choisir entre `GET` et `POST` »).
 - **Test** : l'objectif resterait-il vrai si la technique changeait (autre outil, autre version) ? Un nom d'outil reste admis quand il est le sujet même du chapitre (Docker, Laravel, Breeze), pas comme moyen.
 
+**Fil d'ariane et `objective`** : le pied de page affiche `Chapitre NN / Titre` sur toutes les slides de contenu ; une slide peut ajouter `objective: N` dans son frontmatter (N = numéro **1-based** d'une puce de la slide `chapter` courante) pour afficher `Chapitre NN / Titre / <texte de la puce>`. À utiliser quand la slide sert clairement un objectif ; à omettre sur les synthèses, récapitulatifs et exercices « À vous » qui couvrent plusieurs objectifs. Le numéro suit l'ordre des puces : réordonner les objectifs d'une slide `chapter` impose de revoir les `objective:` du chapitre.
+
 ---
 
 ## Layout `two-cols-bottom`

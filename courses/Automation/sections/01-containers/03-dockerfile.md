@@ -19,6 +19,7 @@ DIVERSITÉ : les slides montrent hello.js puis un serveur express ; l'étudiant 
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Décrire l'environnement dans un fichier
@@ -47,6 +48,7 @@ Accroche : la promesse du cours — « ça marche partout » commence par « tou
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # `hello.js` : le cas le plus simple
@@ -82,6 +84,7 @@ DIVERSITÉ : exemple minimal vérifié pour de vrai (image 172 Mo, répond « He
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Un cran au-dessus : une dépendance
@@ -117,6 +120,7 @@ Le passage de hello.js (0 dep) à express (1 dep) motive package.json/package-lo
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Le Dockerfile, ligne par ligne
@@ -166,6 +170,7 @@ L'ordre COPY deps → npm ci → COPY code est la clé du cache (slide suivante)
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # `npm ci` : l'install reproductible
@@ -199,6 +204,7 @@ Le package-lock.json fige les versions — c'est pour ça que COPY package*.json
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # L'ordre des instructions = le cache
@@ -239,6 +245,7 @@ Concept seul : la preuve (vraie sortie --progress=plain) est la slide suivante.
 
 ---
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # La preuve : `CACHED` ou rebuild complet
@@ -288,6 +295,7 @@ Démo flash : montrer le Dockerfile, inverser les COPY, rebuild → npm ci rejou
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # `localhost` dans un conteneur

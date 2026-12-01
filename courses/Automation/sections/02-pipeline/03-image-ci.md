@@ -19,6 +19,7 @@ Node absent des postes : docker build/push s'exécutent dans le runner (Docker p
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Le build, encore une fois
@@ -56,6 +57,7 @@ if: = filtre d'événement (push main seulement). Deux mécanismes différents, 
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # S'authentifier auprès de GHCR
@@ -111,6 +113,7 @@ permissions: packages:write = le droit minimal pour pousser sur GHCR (règle du 
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # `latest`… ou `sha-…` ?
@@ -166,6 +169,7 @@ GIT_SHA en build-arg → ENV dans l'image → /version l'affiche : la chaîne co
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Le paquet GHCR, encore une fois

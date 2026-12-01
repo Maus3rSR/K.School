@@ -19,7 +19,8 @@
     "global-bottom.vue",
     "setup",
     "styles",
-    "utils"
+    "utils",
+    "composables"
   ],
   "engines": {
     "node": ">=18.0.0",

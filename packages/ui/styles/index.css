@@ -40,3 +40,25 @@
   line-height: 1.2;
   margin-bottom: 0.75rem;
 }
+
+/* CommandLine / Terminal : couleurs des rôles de tokens (partagées entre les
+   composants et la légende Terminal, chargées globalement via l'addon). */
+.slidev-layout .tok-program {
+  color: #8fb4dc;
+  font-weight: 600;
+}
+.slidev-layout .tok-subcommand {
+  color: #d9c58f;
+}
+.slidev-layout .tok-action {
+  color: #9fc7a6;
+}
+.slidev-layout .tok-separator {
+  color: #b8a2ab;
+}
+.slidev-layout .tok-flag {
+  color: #b4a6d6;
+}
+.slidev-layout .tok-argument {
+  color: #d3d9e3;
+}

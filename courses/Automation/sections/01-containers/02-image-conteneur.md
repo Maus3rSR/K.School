@@ -12,7 +12,7 @@ duration: 25 min
 - Relier deux conteneurs sur un réseau Docker et les joindre par leur nom
 
 <!--
-Durée (25 min) = slides (≈ 8 min) + démo flash (≈ 4 min : nginx, mariadb, curl par nom) + « À vous » A2 (≈ 13 min : postgres sur excuses-net, vérif par un 2e conteneur).
+Durée (25 min) = slides (≈ 9 min) + démo flash (≈ 3 min : nginx, mariadb, curl par nom) + « À vous » A2 (≈ 13 min : postgres sur excuses-net, vérif par un 2e conteneur).
 Le quiz du ch1 est confirmé ici : la base tourne à côté de l'appli, dans un conteneur.
 Les exemples des slides (nginx, mariadb, curl) diffèrent de la pratique (postgres) — diversité des étapes.
 -->
@@ -52,6 +52,29 @@ L'image est le **moule** : on peut en couler autant de tartes (conteneurs) qu'on
 
 <!--
 Piège classique : confondre image et conteneur. Insister : on CONSTRUIT une image, on LANCE des conteneurs.
+-->
+
+---
+transition: slide-up | slide-down
+objective: 1
+---
+
+# Une image, des conteneurs
+
+<script setup>
+import imageConteneurSteps from '/references/image-conteneur'
+</script>
+
+<ModelInstances
+  :model="{ label: 'Image = le modèle', name: 'serveur-minecraft', note: 'Ne change jamais' }"
+  :steps="imageConteneurSteps"
+  emptyLabel="Pas encore de conteneur"
+/>
+
+<!--
+Démontre <ModelInstances> : l'état de l'animation est une fonction pure du nombre de clics ($clicks) — avancer ou reculer recalcule tout, sans minuteur ni boutons. 8 clics ≈ 1 min de slides en plus.
+Commandes affichées sous la légende : docker run est vu juste après ; stop/start/rm/exec sont montrés ici en avant-première puis détaillés dans « Le cycle de vie » — ne pas s'y attarder.
+Fil conducteur : l'analogie moule/tartes — les fichiers restent chez l'instance, l'image ne change jamais.
 -->
 
 ---

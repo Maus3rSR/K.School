@@ -434,3 +434,26 @@ transition: slide-up | slide-down
 <!--
 Démontre les icônes natives : `<carbon-rocket />` etc. viennent de la collection @iconify-json/carbon installée avec Slidev — aucune dépendance à ajouter. Préfixe `carbon-` + nom de l'icône du catalogue Iconify.
 -->
+
+---
+transition: slide-up | slide-down
+---
+
+# Modèle et instances
+
+<ModelInstances
+  :model="{ label: 'Image = le modèle', name: 'nimbus-base', note: 'Ne change jamais' }"
+  :steps="[
+    { op: 'run', name: 'web', message: 'On lance une instance pour web. Elle démarre vide.', cmd: 'nimbus run --name web nimbus-base' },
+    { op: 'run', name: 'api', message: 'On lance une instance pour api. Elle démarre vide.', cmd: 'nimbus run --name api nimbus-base' },
+    { op: 'write', name: 'web', item: 'cache.db', message: 'web crée cache.db : le fichier reste chez web, le modèle ne change pas.', cmd: 'nimbus exec web touch cache.db' },
+    { op: 'stop', name: 'api', message: 'On arrête api : le conteneur existe toujours, avec ses fichiers.', cmd: 'nimbus stop api' },
+    { op: 'start', name: 'api', message: 'On relance api : ses fichiers sont toujours là.', cmd: 'nimbus start api' },
+    { op: 'rm', name: 'web', message: 'On supprime web : ses fichiers disparaissent.', cmd: 'nimbus rm web' }
+  ]"
+  emptyLabel="Pas encore d'instance"
+/>
+
+<!--
+Démontre `<ModelInstances>` + `<useClickSteps>` : chaque clic applique une étape `{ op, name, item?, message?, cmd? }` et l'état est une fonction pure du nombre de clics — revenir en arrière recalcule tout, sans minuteur ni boutons. `showCommands` (défaut true) affiche la commande en légende via `<CommandLine variant="muted">`. Briques seules : `<StatusBadge>`, `<ModelCard>`, `<InstanceCard>`. Cas d'école : `courses/Automation/sections/01-containers/02-image-conteneur.md`.
+-->

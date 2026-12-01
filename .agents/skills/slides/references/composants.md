@@ -158,6 +158,29 @@ Un lien `links[]` : `from` / `to` désignent un élément `{ table, row?, col? }
 
 ---
 
+### `<ModelInstances>` — schéma animé « modèle → instances »
+
+```md
+<script setup>
+import etapes from '/references/image-conteneur'
+</script>
+
+<ModelInstances
+  :model="{ label: 'Image = le modèle', name: 'serveur-minecraft', note: 'Ne change jamais' }"
+  :steps="etapes"
+  :showCommands="false"
+  emptyLabel="Pas encore de conteneur"
+/>
+```
+
+Schéma **piloté par les clics Slidev** : un modèle verrouillé à gauche (cadenas), `slots` emplacements pointillés à droite qui se remplissent d'instances. Chaque clic applique **une étape** `{ op, name, item?, message?, cmd? }` — `op` ∈ `run` | `write` | `stop` | `start` | `rm` ; `message`/`cmd` se reportent si absents. L'état est une **fonction pure du nombre de clics** (`useClickSteps`) : revenir en arrière recalcule tout — pas de minuteur, pas de boutons.
+
+Props : `model` (requis, `{ label?, name, note? }`), `steps` (requis), `slots` (`3`), `showCommands` (`true` — `false` n'affiche que la phrase de légende, pour les commandes pas encore introduites), `emptyLabel` (`Emplacement libre`), `itemsLabel`, `onLabel`, `offLabel`.
+
+La légende (`aria-live`) affiche `message` + la commande via `<CommandLine variant="muted">`. Briques réutilisables seules : `<StatusBadge>` (`status` `on`/`off`), `<ModelCard>` (`pulse`), `<InstanceCard>` (`entering`/`leaving`/`inactive`). Cas d'école : `courses/Automation/sections/01-containers/02-image-conteneur.md` (« Une image, des conteneurs »).
+
+**Quand** : montrer qu'une ressource immuable (image, modèle, template) produit des instances dont l'état diverge — cycle de vie, isolation, « ça ne se partage pas ». **Jamais** de `setTimeout`/boutons : toujours des étapes + clics.
+
 ## Environnement technique
 
 ### `<Terminal>` — commandes et sorties
@@ -201,6 +224,17 @@ Props : `lines` (requis, `{ cmd?, out?, lang? }`), `title` (`bash`), `prompt` (`
 **Quand** : toute commande + sortie **statique**. Réserver ` ```shell {monaco} ` aux cas où l'apprenant doit éditer/exécuter.
 
 **Variantes par OS** : garder **un seul `<Terminal>`** quand la commande est identique partout — noter la différence d'environnement en une ligne (ex. `<Alert>` « Sous Windows : exécutez dans un terminal WSL2 »). N'utiliser `::code-group` (`comark: true`) que si les commandes diffèrent réellement selon l'OS.
+
+### `<CommandLine>` — une ligne de commande seule
+
+```md
+<CommandLine cmd="docker run --name web nimbus" prompt="$" />
+<CommandLine cmd="docker run --name web nimbus" variant="muted" />
+```
+
+Rendu d'**une** ligne `prompt + commande` (tokens colorés par rôle comme `<Terminal>`, ou coloration Shiki si `lang` est fourni). `variant="muted"` l'affiche en discret — pour une légende sur fond de slide, pas dans un terminal.
+
+**Quand** : commande isolée hors d'un bloc terminal (légende d'animation, annotation). Presque toujours via `<ModelInstances>` ou `<Terminal>` ; à importer explicitement sinon.
 
 ### `<FileTree>` — arborescence
 

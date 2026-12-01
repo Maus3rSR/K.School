@@ -88,6 +88,8 @@ sections/
 | Raccourci clavier                                 | `<Shortcut>`                                              |
 | Lexique                                           | `<TermCard>`                                              |
 | Aide-mémoire d'un concept (éléments les plus utilisés + doc) | `<Panorama>`                                |
+| Schéma animé « modèle → instances » (étapes par clic, état pur de `$clicks`) | `<ModelInstances>` (+ `<StatusBadge>`/`<ModelCard>`/`<InstanceCard>`) |
+| Ligne de commande seule hors terminal | `<CommandLine>` (`variant="muted"` pour une légende) |
 
 **Backticks vs `<KeyTerm>`** : le code inline (backticks) = uniquement du code qu'on tape (méthode, classe, commande, valeur, nom de fichier). Un concept dans la prose ne prend JAMAIS de backticks : `<KeyTerm>` s'il est au lexique / en QCM, sinon texte normal ou gras.
 

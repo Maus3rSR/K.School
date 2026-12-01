@@ -81,12 +81,11 @@ const pulse = computed(() => step.value > 0 && props.steps[step.value - 1]?.op =
     </div>
     <div class="mi-legend" aria-live="polite">
       <p class="mi-message">{{ state.message }}</p>
-      <CommandLine
-        v-if="showCommands && state.cmd"
-        :cmd="state.cmd"
-        variant="muted"
-        class="mi-command"
-      />
+      <div v-if="showCommands" class="mi-command">
+        <Transition name="mi-cmd" mode="out-in">
+          <CommandLine v-if="state.cmd" :key="state.cmd" :cmd="state.cmd" />
+        </Transition>
+      </div>
     </div>
   </div>
 </template>
@@ -166,13 +165,33 @@ const pulse = computed(() => step.value > 0 && props.steps[step.value - 1]?.op =
   line-height: 1.35;
 }
 .mi-command {
+  min-height: 2.4em;
+  display: flex;
+  align-items: center;
+  padding: 0.35em 0.9em;
+  border-radius: 10px;
+  background: #0f172a;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.72em;
+  font-size: 0.78em;
+}
+.mi-cmd-enter-active,
+.mi-cmd-leave-active {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.mi-cmd-enter-from {
+  opacity: 0;
+  transform: translateY(0.4em);
+}
+.mi-cmd-leave-to {
+  opacity: 0;
+  transform: translateY(-0.4em);
 }
 @media (prefers-reduced-motion: reduce) {
   .mi-enter-active,
   .mi-leave-active,
-  .mi-move {
+  .mi-move,
+  .mi-cmd-enter-active,
+  .mi-cmd-leave-active {
     transition: none;
   }
 }

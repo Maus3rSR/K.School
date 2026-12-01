@@ -4,6 +4,7 @@
   "private": "true",
   "type": "module",
   "scripts": {
+    "build": "slidev build",
     "build:containers": "slidev build slides-containers.md --out dist/containers",
     "build:pipeline": "slidev build slides-pipeline.md --out dist/pipeline",
     "build:security": "slidev build slides-security.md --out dist/security",

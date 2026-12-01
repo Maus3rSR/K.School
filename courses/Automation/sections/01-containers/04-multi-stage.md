@@ -252,6 +252,8 @@ transition: slide-up | slide-down
     'docker exec <conteneur> whoami doit afficher node, pas root'
   ]">
 
+**Où reprendre** : ouvrez `exercices/automation/01-containerize/README.md`, section « A4 — L'image multi-étapes ». Point de départ : votre `Dockerfile` mono-étape de l'étape A3 ; en cas de blocage, tag `s1-ch3-dockerfile` de la branche `reference`.
+
 **Consigne** : transformez votre Dockerfile en multi-étapes, créez un `.dockerignore` adapté à cette application, reconstruisez et comparez les tailles (`docker images`, `docker history`). Vérifiez que l'appli répond toujours et tourne en `node`.
 
 **Point de contrôle** : image allégée qui répond sur `localhost:3000`. Palier de rattrapage : tag `s1-ch4-multi-stage`.

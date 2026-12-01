@@ -227,6 +227,8 @@ transition: slide-up | slide-down
     'Poussez sur main : le run test→image doit être vert, le tag sha-… visible dans Packages'
   ]">
 
+**Où reprendre** : ouvrez `exercices/automation/02-pipeline/README.md`, section « A3 — Construire et publier l'image ». Point de départ : `ci.yml` avec le job `test` mergé sur `main` ; en cas de blocage, tag `s2-ch2-ci` de la branche `reference`.
+
 **Consigne** : ajoutez un job `image` à `.github/workflows/ci.yml` : `needs: test`, `if: github.event_name == 'push'`, `permissions: packages: write`, `docker login` avec `secrets.GITHUB_TOKEN`, `docker build` avec `GIT_SHA`/`BUILD_DATE`, `docker push` du tag `sha-…`. Mergez une PR sur `main` : le job doit publier l'image.
 
 **Point de contrôle** : pipeline vert complet (test → image) sur `main` ; tag `sha-…` visible dans Packages ; `/version` de l'image CI affiche le bon sha. Palier de rattrapage : tag `reference` `s2-ch3-image-ci`.

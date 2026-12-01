@@ -180,6 +180,8 @@ transition: slide-up | slide-down
     'Pour l’échec : cassez une commande run: dans le workflow, poussez, regardez le message ❌ dans Discord — puis corrigez'
   ]">
 
+**Où reprendre** : ouvrez `exercices/automation/02-pipeline/README.md`, section « A5 — Prévenir l'équipe ». Point de départ : les jobs `test`, `image` et `deploy` en place sur `main` ; en cas de blocage, tag `s2-ch4-cd` de la branche `reference`.
+
 **Consigne** : créez le secret `DISCORD_WEBHOOK_URL` (webhook Discord du salon). Ajoutez le job `notify-ko` (`needs: [test, image, deploy]`, `if: failure()`) qui poste un message « ❌ Pipeline en échec » avec le sha et le lien du run. Vérifiez : un succès envoie ✅, un échec provoqué envoie ❌.
 
 **Point de contrôle** : pipeline vert de bout en bout avec notification ; échec provoqué → message Discord. Palier de rattrapage : tag `reference` `s2-ch5-discord`.

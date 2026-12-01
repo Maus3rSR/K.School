@@ -233,6 +233,8 @@ transition: slide-up | slide-down
     'Lancez le workflow en ouvrant une pull request depuis votre branche'
   ]">
 
+**Où reprendre** : ouvrez `exercices/automation/02-pipeline/README.md`, section « A1 — Un workflow sur les pull requests ». Point de départ : votre dépôt S1 terminé (image sur GHCR, service Render en ligne) ; en cas de blocage, tag `s1-ch5-manual-release` de la branche `reference`.
+
 **Consigne** : écrivez `.github/workflows/ci.yml` pour qu'il se déclenche sur les **pull requests** et affiche la version de Node du runner. Seules actions permises : `actions/checkout` et `actions/setup-node`. Poussez le fichier sur une branche, ouvrez la PR : le run doit apparaître dans Actions.
 
 **Point de contrôle** : run vert sur la PR avec `v24.x` dans les logs ; puis cassez volontairement l'indentation du YAML, repoussez, et voyez le run refusé. Palier de rattrapage : tag `reference` `s2-ch1-workflow`.

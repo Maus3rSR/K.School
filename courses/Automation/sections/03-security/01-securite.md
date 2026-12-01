@@ -153,20 +153,25 @@ Dans ton `ci.yml`, ajoute un job `gitleaks` qui :
 - fait échouer le job si un secret est trouvé ;
 - **bloque** le job `image` (ajoute-le aux `needs:`).
 
-<Exercise>
-:criteria | [
-  "Un job `security` existe et tourne sur push + pull_request",
-  "Gitleaks est lancé via `docker run` (pas une action)",
-  "Le job `image` a `needs: [test, security]`",
-  "Le pipeline reste vert sur un dépôt propre"
-]
-:hints | [
-  "Reprends la commande `docker run … gitleaks … dir /repo` de la slide précédente ; monte `$GITHUB_WORKSPACE` sur `/repo`.",
-  "Un job sans `if:` s'exécute sur tous les événements déclencheurs — c'est ce qu'on veut pour un scan de secrets.",
-  "Pense à ajouter `security` dans la liste `needs:` du job `image`, sinon une fuite ne bloquerait pas la publication."
-]
+<Exercise
+  title="Excuses-as-a-Service — job security (gitleaks)"
+  duration="15 min" level="guidé"
+  :criteria="[
+    'Un job `security` existe et tourne sur push + pull_request',
+    'Gitleaks est lancé via `docker run` (pas une action)',
+    'Le job `image` a `needs: [test, security]`',
+    'Le pipeline reste vert sur un dépôt propre'
+  ]"
+  :hints="[
+    'Reprends la commande `docker run … gitleaks … dir /repo` de la slide précédente ; monte `$GITHUB_WORKSPACE` sur `/repo`.',
+    'Un job sans `if:` s’exécute sur tous les événements déclencheurs — c’est ce qu’on veut pour un scan de secrets.',
+    'Pense à ajouter `security` dans la liste `needs:` du job `image`, sinon une fuite ne bloquerait pas la publication.'
+  ]">
 
-# gitleaks
+**Où reprendre** : ouvrez `exercices/automation/03-security/README.md`, section « Étape A1.1 — Job `security` (gitleaks) ». Point de départ : pipeline S2 vert sur `main` (Étape 0 du README d'abord) ; en cas de blocage, tag `s2-ch5-discord` de la branche `reference`.
+
+**Point de contrôle** : pipeline vert sur `main` et sur les PR ; le job `image` attend `security` dans ses `needs:`.
+
 </Exercise>
 
 <!--
@@ -323,21 +328,26 @@ Dans ton job `image`, remplace le build/push manuel et ajoute le scan :
 - une étape Trivy en conteneur (`--severity HIGH,CRITICAL --exit-code 1`) ;
 - le `docker push` **reste à la fin**, après le scan (re-tag `excuses:ci` → `ghcr.io/…:sha-…`).
 
-<Exercise>
-:criteria | [
-  "login-action et build-push-action épinglés sur un SHA complet + commentaire de version",
-  "build-push-action a `load: true` et `tags: excuses:ci`",
-  "Une étape Trivy `--exit-code 1` scanne `excuses:ci`",
-  "Le `docker push` vers ghcr.io reste après le scan",
-  "Le pipeline reste vert sur main"
-]
-:hints | [
-  "Récupère les SHA par `git ls-remote https://github.com/docker/NOM-ACTION refs/tags/vX.Y.Z` et vérifie le tag en commentaire.",
-  "`load: true` sans `push: true` : l'image est construite et chargée, pas poussée — c'est ce qui permet le scan.",
-  "Le push final fait `docker tag excuses:ci ghcr.io/…:sha-${GITHUB_SHA:0:7}` puis `docker push` — même tag qu'en S2 pour ne rien casser en aval."
-]
+<Exercise
+  title="Excuses-as-a-Service — build-push-action + Trivy"
+  duration="20 min" level="guidé"
+  :criteria="[
+    'login-action et build-push-action épinglés sur un SHA complet + commentaire de version',
+    'build-push-action a `load: true` et `tags: excuses:ci`',
+    'Une étape Trivy `--exit-code 1` scanne `excuses:ci`',
+    'Le `docker push` vers ghcr.io reste après le scan',
+    'Le pipeline reste vert sur main'
+  ]"
+  :hints="[
+    'Récupère les SHA par `git ls-remote https://github.com/docker/NOM-ACTION refs/tags/vX.Y.Z` et vérifie le tag en commentaire.',
+    '`load: true` sans `push: true` : l’image est construite et chargée, pas poussée — c’est ce qui permet le scan.',
+    'Le push final fait `docker tag excuses:ci ghcr.io/…:sha-${GITHUB_SHA:0:7}` puis `docker push` — même tag qu’en S2 pour ne rien casser en aval.'
+  ]">
 
-# build-push-action
+**Où reprendre** : ouvrez `exercices/automation/03-security/README.md`, section « Étape A1.2 — De la commande à l'action ». Point de départ : le job `security` de l'étape A1.1 en place, pipeline vert sur `main`.
+
+**Point de contrôle** : pipeline vert sur `main` ; l'image est scannée par Trivy avant le `docker push`.
+
 </Exercise>
 
 <!--

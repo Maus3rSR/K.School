@@ -271,6 +271,8 @@ transition: slide-up | slide-down
     'Dans package.json : repérez les scripts (start, build) et les dépendances ; dans package-lock.json : les versions figées'
   ]">
 
+**Où reprendre** : ouvrez `exercices/automation/01-containerize/README.md`, section « A1 — Votre dépôt et ses fichiers ». Point de départ : le dépôt créé depuis le modèle `IUT-Metz-Kevin/Excuses-as-A-Service` (branche `main`).
+
 **Consigne** : créez votre dépôt public à partir du modèle, clonez-le. Node n'est pas installé : l'appli ne tournera que dans un conteneur. À la place, lisez `package.json` (scripts, dépendances) et `package-lock.json` (versions figées) — ce sont eux que le Dockerfile utilisera.
 
 **Point de contrôle** : dépôt cloné, fichiers de dépendances identifiés. Palier de rattrapage : état du modèle `main`.

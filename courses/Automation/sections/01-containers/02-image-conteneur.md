@@ -289,6 +289,8 @@ transition: slide-up | slide-down
     'Vérification : docker run --rm --network excuses-net postgres:16-alpine psql &quot;postgres://…@db:5432/excuses&quot; -c &quot;select 1&quot;'
   ]">
 
+**Où reprendre** : ouvrez `exercices/automation/01-containerize/README.md`, section « A2 — Postgres en conteneur ». Point de départ : votre dépôt de l'étape A1 (état du modèle `main` — pas de tag `reference` pour les chapitres 1-2).
+
 **Consigne** : créez le réseau `excuses-net`, lancez un Postgres en conteneur nommé `db` dessus (les variables d'initialisation sont sur la page Docker Hub de `postgres`), puis **vérifiez-le depuis un second conteneur** qui le joint par son nom — pas depuis votre machine.
 
 **Point de contrôle** : `psql … -c "select 1"` depuis un second conteneur répond `1`. Palier de rattrapage : état du modèle `main` (aucun tag — les chapitres 1-2 n'en ont pas).

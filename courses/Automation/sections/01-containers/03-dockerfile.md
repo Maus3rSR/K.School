@@ -367,6 +367,8 @@ transition: slide-up | slide-down
     'Testez le cache : modifiez un commentaire dans src/, rebuild, regardez si npm ci est rejoué'
   ]">
 
+**Où reprendre** : ouvrez `exercices/automation/01-containerize/README.md`, section « A3 — Le Dockerfile de l'application ». Point de départ : Postgres `db` qui tourne sur `excuses-net` (étape A2) ; le `Dockerfile` part d'un squelette à trous fourni dans la section.
+
 **Consigne** : écrivez le `Dockerfile` de l'application en partant du squelette (il manque l'étape de build et le bon `CMD` — voyez `package.json`), construisez l'image, lancez-la sur `excuses-net` avec la bonne `DATABASE_URL`. Faites répondre `/health`, `/version` et `/excuses/random`.
 
 **Point de contrôle** : l'appli conteneurisée répond sur `localhost:3000`. Palier de rattrapage : tag `s1-ch3-dockerfile` de la branche `reference`.

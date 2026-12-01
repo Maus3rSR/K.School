@@ -280,21 +280,26 @@ Entre l'étape Trivy et le `docker push` de ton job `image`, ajoute le smoke tes
 - ton image `excuses:ci` avec `DATABASE_URL` pointant sur `pg` ;
 - `curl -f localhost:3000/excuses/random` (le `-f` est **obligatoire**).
 
-<Exercise>
-:criteria | [
-  "Un réseau Docker et un Postgres de service sont créés pour le smoke test",
-  "L'image `excuses:ci` est lancée avec DATABASE_URL vers ce Postgres",
-  "`curl -f` est utilisé sur `/excuses/random` (échoue sur 500)",
-  "Le smoke test est placé entre Trivy et le push",
-  "Le pipeline reste vert sur main"
-]
-:hints | [
-  "Sans `-f`, curl affiche le corps du 500 mais sort en succès — le job resterait vert. C'est le piège classique.",
-  "La boucle d'attente (`pg_isready`, puis `curl /health`) évite de frapper l'app avant qu'elle ait booté et migré.",
-  "Le nom `pg` sur le réseau `smoke` remplace `localhost` : l'app joint la base par son nom de conteneur."
-]
+<Exercise
+  title="Excuses-as-a-Service — smoke test"
+  duration="15 min" level="guidé"
+  :criteria="[
+    'Un réseau Docker et un Postgres de service sont créés pour le smoke test',
+    'L’image `excuses:ci` est lancée avec DATABASE_URL vers ce Postgres',
+    '`curl -f` est utilisé sur `/excuses/random` (échoue sur 500)',
+    'Le smoke test est placé entre Trivy et le push',
+    'Le pipeline reste vert sur main'
+  ]"
+  :hints="[
+    'Sans `-f`, curl affiche le corps du 500 mais sort en succès — le job resterait vert. C’est le piège classique.',
+    'La boucle d’attente (`pg_isready`, puis `curl /health`) évite de frapper l’app avant qu’elle ait booté et migré.',
+    'Le nom `pg` sur le réseau `smoke` remplace `localhost` : l’app joint la base par son nom de conteneur.'
+  ]">
 
-# smoke-test
+**Où reprendre** : ouvrez `exercices/automation/03-security/README.md`, section « Étape A1.3 — Smoke test ». Point de départ : le job `image` migré sur les actions avec Trivy (étape A1.2), pipeline vert ; en cas de blocage, tag `s3-ch1-security` de la branche `reference`.
+
+**Point de contrôle** : pipeline vert sur `main` avec le smoke test entre Trivy et le push.
+
 </Exercise>
 
 <!--

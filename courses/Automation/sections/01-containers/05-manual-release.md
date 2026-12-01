@@ -293,6 +293,8 @@ transition: slide-up | slide-down
     'Instance gratuite : /health peut mettre ≈ 1 min à répondre au premier appel, réessayez'
   ]">
 
+**Où reprendre** : ouvrez `exercices/automation/01-containerize/README.md`, section « A5 — Publier et mettre en ligne à la main ». Point de départ : votre image multi-étapes de l'étape A4 ; en cas de blocage, tag `s1-ch4-multi-stage` de la branche `reference`.
+
 **Consigne** : créez votre PAT, poussez l'image sur GHCR, passez le paquet en public, déployez-la sur Render (service « Existing image », plan Free, `DATABASE_URL` Neon). Vérifiez `/health` et `/version` sur votre URL publique.
 
 **Point de contrôle** : l'appli répond sur `https://<service>.onrender.com`. Palier de rattrapage : tag `s1-ch5-manual-release`.

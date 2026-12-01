@@ -9,6 +9,16 @@
 
 Toute création ou modification sous `courses/`, `exercices/` ou `scenarios/` se termine par le skill `sequencing-audit` sur les séances touchées (pas sur tout le dépôt), et son rapport figure dans la réponse finale. Un cours sans « Profil pédagogique » dans son `programme.md` n'est audité qu'au niveau 1 (universel).
 
+## Environnement local
+
+- **Node** : le `node` du PATH (`~/.vite-plus/bin/node`, runtime 26.x) plante avec `libatomic.so.1: cannot open shared object file`. Utiliser le runtime **Node 24** de vite-plus en préfixant le PATH dans les commandes :
+  ```bash
+  export PATH="$HOME/.vite-plus/js_runtime/node/24.22.1/bin:$PATH"
+  ```
+  Repli possible : `~/.volta/tools/image/node/22.18.0/bin` (Node ≥ 20.19 requis : les paquets Nest 12 sont ESM-only et chargés en CJS via `require(esm)`).
+- **Docker** : absent de la distro WSL. Docker Desktop est installé côté Windows (client `/mnt/c/Program Files/Docker/Docker/resources/bin/docker.exe`, v29.9.2) mais le daemon ne répond pas (`dockerDesktopLinuxEngine` injoignable — Docker Desktop probablement arrêté ou intégration WSL désactivée). Ne pas compter sur Docker en local ; pour un PostgreSQL de test sans Docker, le paquet npm `embedded-postgres` fonctionne (télécharge des binaires, aucune racine requise).
+- **Workspaces npm vs pnpm** : `pnpm-workspace.yaml` capte `courses/*`, `exercices/*`, `scenarios/*`, `packages/*` (un niveau). Une appli autonome plus profonde (ex. `scenarios/ExcusesAsAService/automation/base/`) n'est pas membre du workspace : y utiliser `npm` et commiter son `package-lock.json`.
+
 ## RTK (Rust Token Killer) — Toujours utiliser
 
 <!-- rtk-instructions v2 -->

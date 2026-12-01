@@ -1,0 +1,275 @@
+---
+layout: chapter
+transition: slide-left | slide-right
+number: 02
+duration: 25 min
+---
+
+# Image et conteneur
+
+- Distinguer une image (le moule) d'un conteneur (l'instance)
+- Lancer un service avec `docker run`, publier un port, passer des variables
+- Relier deux conteneurs sur un réseau Docker et les joindre par leur nom
+
+<!--
+Durée (25 min) = slides (≈ 8 min) + démo flash (≈ 4 min : nginx, mariadb, curl par nom) + « À vous » A2 (≈ 13 min : postgres sur excuses-net, vérif par un 2e conteneur).
+Le quiz du ch1 est confirmé ici : la base tourne à côté de l'appli, dans un conteneur.
+Les exemples des slides (nginx, mariadb, curl) diffèrent de la pratique (postgres) — diversité des étapes.
+-->
+
+---
+transition: slide-up | slide-down
+---
+
+# Image ≠ conteneur
+
+<Definition term="Container image">
+
+Un **modèle en lecture seule** qui décrit tout ce qu'il faut pour exécuter un programme : système, runtime, dépendances.
+
+</Definition>
+
+<v-click>
+
+<Definition term="Running container">
+
+Une **instance en cours d'exécution** de cette image — un processus isolé, avec son propre système de fichiers et son propre réseau.
+
+</Definition>
+
+</v-click>
+
+<v-click>
+
+<Analogy title="Comme un moule à tarte" icon="🧁">
+
+L'image est le **moule** : on peut en couler autant de tartes (conteneurs) qu'on veut, et les jeter sans abîmer le moule. Un conteneur arrêté n'est pas supprimé : il devient un objet qu'on peut relancer ou détruire.
+
+</Analogy>
+
+</v-click>
+
+<!--
+Piège classique : confondre image et conteneur. Insister : on CONSTRUIT une image, on LANCE des conteneurs.
+-->
+
+---
+transition: slide-up | slide-down
+---
+
+# `docker run` : la commande centrale
+
+<Terminal
+  title="bash" prompt="$" :clicks="true"
+  :lines="[
+    { cmd: 'docker run --rm -d -p 8080:80 --name web nginx' },
+    { cmd: 'docker ps', out: 'NAMES   IMAGE     STATUS         PORTS\nweb     nginx    Up 2 seconds   0.0.0.0:8080->80/tcp' },
+    { cmd: 'curl -s -o /dev/null -w &quot;%{http_code}&quot; localhost:8080', out: '200' },
+    { cmd: 'docker rm -f web' }
+  ]"
+/>
+
+<v-click>
+
+Une seule commande : **télécharge l'image** (si absente), **crée** le conteneur, **démarre** le processus.
+
+</v-click>
+
+<v-click>
+
+- `-d` — détaché (lance en arrière-plan)
+- `-p 8080:80` — port **publié** : `8080` sur votre machine → `80` dans le conteneur
+- `--name web` — nom lisible pour `docker stop`, `docker logs`…
+- `--rm` — le conteneur est supprimé à l'arrêt
+
+</v-click>
+
+<!--
+Sorties réelles (docker ps et curl 200 capturés). Démo flash : run nginx, ouvrir localhost:8080, montrer ps puis rm -f.
+Insister sur 8080:80 = hôte:conteneur (toujours dans cet ordre).
+-->
+
+---
+transition: slide-up | slide-down
+---
+
+# Le cycle de vie d'un conteneur
+
+<Steps>
+
+**`docker run`** — crée et démarre (image téléchargée si besoin)
+
+**`docker ps`** — conteneurs en cours ; `docker ps -a` inclut les arrêtés
+
+**`docker logs <nom>`** — la sortie du processus (erreurs, migrations…)
+
+**`docker stop` / `docker start`** — pause et reprise, l'état est conservé
+
+**`docker rm`** — suppression définitive (conteneur ou `docker rmi` pour l'image)
+
+</Steps>
+
+<v-click>
+
+Un conteneur est **jetable** : on le recrée à volonté depuis l'image. C'est ce qui rend Docker réversible.
+
+</v-click>
+
+<!--
+Pas de diaporama de commandes : renvoyer au Panorama docker en fin de ch4 pour la liste complète.
+-->
+
+---
+layout: two-cols-header
+layoutClass: gap-x-6
+transition: slide-up | slide-down
+---
+
+# Passer des variables : `-e`
+
+::left::
+
+```bash
+docker run --rm \
+  -e MARIADB_ROOT_PASSWORD=secret \
+  -e MARIADB_DATABASE=blog \
+  --entrypoint env mariadb:11
+```
+
+::right::
+
+<Terminal
+  title="sortie" prompt="" :clicks="true"
+  :lines="[
+    { out: 'MARIADB_ROOT_PASSWORD=secret\nMARIADB_DATABASE=blog\nMARIADB_VERSION=1:11.8.9+maria~ubu2404' }
+  ]"
+/>
+
+<div v-click="1">
+
+`-e NOM=VALEUR` injecte une **variable d'environnement** dans le conteneur.
+
+</div>
+
+<div v-click="2">
+
+L'image MariaDB lit `MARIADB_ROOT_PASSWORD` et `MARIADB_DATABASE` à son premier démarrage pour initialiser le serveur.
+
+</div>
+
+<div v-click="3">
+
+Sans `-e`, le conteneur démarre… mais sans mot de passe ni base : il ne sait pas quoi créer. **Chaque image documente ses variables** (page Docker Hub).
+
+</div>
+
+<!--
+Sortie réelle (env de mariadb:11). L'exemple est MariaDB exprès : la pratique utilise Postgres (POSTGRES_PASSWORD, POSTGRES_DB) — l'étudiant lit la page Docker Hub.
+-->
+
+---
+layout: two-cols-header
+layoutClass: gap-x-6
+transition: slide-up | slide-down
+---
+
+# Deux conteneurs qui se parlent
+
+::left::
+
+```mermaid {scale: 0.85}
+flowchart TD
+    subgraph net["demo-net"]
+        WEB["web (nginx)"]
+        CURL["curlimages/curl"]
+    end
+    CURL -->|"http://web"| WEB
+```
+
+::right::
+
+<div v-click="1">
+
+Par défaut, **deux conteneurs ne se voient pas**. Il faut un **réseau Docker** : `docker network create demo-net`.
+
+</div>
+
+<div v-click="2">
+
+Sur un réseau, on joint un conteneur par **son nom** : `http://web` résout vers le conteneur `web` — le DNS de Docker fait le travail.
+
+</div>
+
+<div v-click="3">
+
+`localhost` dans un conteneur, c'est **le conteneur lui-même** — on y reviendra au chapitre 3, c'est la panne la plus célèbre de Docker.
+
+</div>
+
+<!--
+Démo flash : nginx web sur demo-net + curlimages/curl http://web → page nginx (nom résolu).
+Le piège localhost est annoncé ici, provoqué au ch3 — ne pas le résoudre maintenant.
+-->
+
+---
+transition: slide-up | slide-down
+---
+
+# La preuve : `curl` joint `web` par son nom
+
+<Terminal
+  title="bash" prompt="$" :clicks="true"
+  :lines="[
+    { cmd: 'docker network create demo-net' },
+    { cmd: 'docker run -d --name web --network demo-net nginx' },
+    { cmd: 'docker run --rm --network demo-net curlimages/curl -s http://web', out: '<!DOCTYPE html>\n<html>\n<head>\n<title>Welcome to nginx!</title>' }
+  ]"
+/>
+
+<v-click>
+
+Le second conteneur (`curlimages/curl`, sans port publié) demande `http://web` : Docker résout `web` vers l'adresse du premier conteneur **sur `demo-net`**.
+
+</v-click>
+
+<v-click>
+
+Aucun port publié, aucun `localhost` : la communication reste **à l'intérieur du réseau Docker** — c'est ce qu'on veut pour une base de données.
+
+</v-click>
+
+<!--
+Sortie réelle (page nginx via curl par nom). C'est le mécanisme exact qu'utilisera l'appli pour joindre db au ch3.
+-->
+
+---
+layout: statement
+transition: slide-up | slide-down
+---
+
+# À vous : Postgres tourne sur `excuses-net`
+
+<Exercise
+  title="Excuses-as-a-Service — base en conteneur"
+  duration="13 min" level="guidé"
+  :criteria="[
+    'Réseau excuses-net créé',
+    'Conteneur db Up sur excuses-net (postgres:16-alpine)',
+    'Un second conteneur joint db par son nom : psql « select 1 » répond 1'
+  ]"
+  :hints="[
+    'Prédisez avant de lancer : comment un second conteneur peut-il joindre db sans port publié ?',
+    'Les variables POSTGRES_PASSWORD et POSTGRES_DB sont documentées sur la page Docker Hub de postgres',
+    'Vérification : docker run --rm --network excuses-net postgres:16-alpine psql &quot;postgres://…@db:5432/excuses&quot; -c &quot;select 1&quot;'
+  ]">
+
+**Consigne** : créez le réseau `excuses-net`, lancez un Postgres en conteneur nommé `db` dessus (les variables d'initialisation sont sur la page Docker Hub de `postgres`), puis **vérifiez-le depuis un second conteneur** qui le joint par son nom — pas depuis votre machine.
+
+**Point de contrôle** : `psql … -c "select 1"` depuis un second conteneur répond `1`. Palier de rattrapage : état du modèle `main` (aucun tag — les chapitres 1-2 n'en ont pas).
+
+</Exercise>
+
+<!--
+Renvoie à l'étape A2. L'étudiant reproduit la démo ch2 dans SON terminal, avec SES valeurs.
+Le port publié (-p) est expliqué sur les slides mais pas exigé ici : la vérif se fait par le réseau.
+-->

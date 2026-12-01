@@ -1,0 +1,15 @@
+export default [
+  { name: 'docker run -d -p', desc: 'Lancer détaché et publier un port', group: 'Cycle de vie' },
+  { name: 'docker ps', desc: 'Conteneurs en cours d\'exécution', group: 'Cycle de vie' },
+  { name: 'docker stop / rm', desc: 'Arrêter puis supprimer un conteneur', group: 'Cycle de vie' },
+  { name: 'docker logs', desc: 'Sortie standard d\'un conteneur', group: 'Cycle de vie' },
+  { name: 'docker network create', desc: 'Créer un réseau isolé entre conteneurs', group: 'Réseau', seen: 's1-ch2' },
+  { name: 'docker run --network', desc: 'Attacher un conteneur à un réseau', group: 'Réseau', seen: 's1-ch2' },
+  { name: 'docker build -t', desc: 'Construire une image taguée', group: 'Image', seen: 's1-ch3' },
+  { name: 'docker images', desc: 'Lister les images locales', group: 'Image', seen: 's1-ch3' },
+  { name: 'docker history', desc: 'Couches d\'une image et leur taille', group: 'Image', seen: 's1-ch4' },
+  { name: 'docker tag', desc: 'Nommer une image pour un registre', group: 'Publication', seen: 's1-ch5' },
+  { name: 'docker login', desc: 'S\'authentifier auprès d\'un registre', group: 'Publication', seen: 's1-ch5' },
+  { name: 'docker push', desc: 'Envoyer une image vers un registre', group: 'Publication', seen: 's1-ch5' },
+  { name: 'docker exec', desc: 'Exécuter une commande dans un conteneur', group: 'Inspection', seen: 's1-ch4' },
+]

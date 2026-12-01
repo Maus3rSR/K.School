@@ -31,6 +31,7 @@ Options :
               pour permettre le test) et affiche git log --oneline --decorate.
 
 Variables :
+  MAX_SEANCE  dernière séance publiée dans reference (défaut : toutes)
   REMOTE      dépôt cible (défaut : git@github.com:IUT-Metz-Kevin/Excuses-as-a-Service.git)
 EOF
 }
@@ -92,7 +93,10 @@ commit_if_changed() {
 
 solution_dirs() {
   find "$SCRIPT_DIR" -mindepth 3 -maxdepth 3 -type d \
-    -path '*/seance-*/solution/ch[0-9]*' | sort
+    -path '*/seance-*/solution/ch[0-9]*' | sort | while IFS= read -r d; do
+      n="${d#"$SCRIPT_DIR"/seance-}"; n=$((10#${n%%/*}))
+      [ "$n" -le "${MAX_SEANCE:-99}" ] && printf '%s\n' "$d"
+    done
 }
 
 tag_for_solution() {

@@ -1,0 +1,13 @@
+diff --git a/src/excuses/excuses.service.ts b/src/excuses/excuses.service.ts
+index 5f2e329..8e73d8a 100644
+--- a/src/excuses/excuses.service.ts
++++ b/src/excuses/excuses.service.ts
+@@ -18,7 +18,7 @@ export class ExcusesService {
+   findRandom(): Promise<Excuse | null> {
+     return this.excuses
+       .createQueryBuilder('excuse')
+-      .orderBy('RANDOM()')
++      .orderBy('RAND()')
+       .limit(1)
+       .getOne();
+   }

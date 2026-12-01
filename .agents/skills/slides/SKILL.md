@@ -179,6 +179,7 @@ duration: 30 min
 - `duration` est un **repère** qui couvre tout le cycle du chapitre : slides + livecoding + micro-pratique « à vous ».
 - Somme des `duration` des chapitres + pratique en séance + pauses ≤ durée de la séance **− 10 %** (marge). Les durées de séance sont déclarées dans le `programme.md` du cours.
 - Une slide d'exercice et le README correspondant annoncent la **même** charge.
+- Chaque slide « À vous » indique **où reprendre** : le fichier d'exercice à ouvrir (chemin du README, ex. `exercices/<cours>/<NN-slug>/README.md`), la partie à traiter (A1, A2…) et le point de départ du code (dossier, branche ou tag `reference` à récupérer). Un apprenant doit savoir quoi ouvrir sans demander.
 - Densité : un chapitre introduit **une notion** (règle « un chapitre = un concept ») et reste sous ≈ 12 slides de contenu ; au-delà, scinder ou passer une partie en démo / bonus.
 
 #### Alignement avec le livecoding (OBLIGATOIRE)

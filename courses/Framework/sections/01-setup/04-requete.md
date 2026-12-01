@@ -19,6 +19,7 @@ Moment léger : casser volontairement la vue (`welcom`) et laisser la page d'err
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Un fichier PHP pour toutes les URL ?
@@ -44,6 +45,7 @@ Réponse : un seul point d'entrée, public/index.php — même pour une URL qui 
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Le trajet de `GET /`
@@ -94,6 +96,7 @@ Ensuite on ouvre chaque fichier dans l'éditeur (livecoding, étapes b à e).
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Étape 1 : `public/index.php`
@@ -127,6 +130,7 @@ Le serveur web est configuré pour pointer sur `public/` : tout le reste du proj
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Étape 2 : `bootstrap/app.php`
@@ -158,6 +162,7 @@ Livecoding étape c : visiter `http://localhost/up` (page verte). Version abrég
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Étape 3 : `routes/web.php` et la vue
@@ -184,6 +189,7 @@ Les routes en détail : séance 2. Ici on se contente de savoir où elles vivent
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Quand ça casse, la requête se raconte
@@ -220,6 +226,7 @@ Erreur volontaire (étape e) : le moment léger du chapitre. Remettre `welcome` 
 
 ---
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Étape 4 : `.env` et configuration
@@ -248,6 +255,7 @@ Livecoding étape f : changer APP_NAME puis `sail artisan about`. Le fichier .en
 
 ---
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # Étape 5 : Artisan, la console

@@ -20,6 +20,7 @@ Moment léger : demandez qui a déjà tapé un SELECT * FROM sans WHERE sur une 
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # ORM : traduire PHP en SQL
@@ -49,6 +50,7 @@ Moment léger : le traducteur assermenté… qui ne sait traduire que ce qui est
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # ORM : traduire PHP en SQL
@@ -89,6 +91,7 @@ Ne montrez pas encore Location::create([...]) : il demande une autorisation (le 
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Active Record : un objet par ligne
@@ -141,6 +144,7 @@ Autres implémentations d'Active Record : Ruby on Rails (qui a inspiré Eloquent
 
 ---
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Les conventions de nommage
@@ -174,6 +178,7 @@ Moment léger : Category → categories fonctionne parce que Laravel connaît le
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Générer le modèle et sa migration
@@ -220,6 +225,7 @@ Alternatives à citer en une phrase : make:migration seule, make:model Location 
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # La migration : décrire la table en PHP
@@ -284,6 +290,7 @@ Le timestamp dans le nom du fichier = l'ordre d'exécution. Retenez cette phrase
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Types et modificateurs de colonnes
@@ -321,6 +328,7 @@ Moment léger : un prix stocké en string, c'est comme ranger ses clés dans le 
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Jouer, vérifier, annuler
@@ -435,6 +443,7 @@ Attention à la synchronisation : le Terminal consomme 4 clicks ; le texte du ba
 
 ---
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # Tinker : parler à l'application en direct

@@ -47,6 +47,7 @@ Faites voter, puis démontez chaque réponse :
 layout: two-cols-bottom
 class: '!grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-x-6'
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Une colonne `is_admin`
@@ -97,6 +98,7 @@ Démo : sail artisan migrate → la colonne existe, tous les comptes à 0.
 layout: two-cols-bottom
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Le Maître du jeu
@@ -147,6 +149,7 @@ Démo : sail artisan migrate:fresh --seed → deux comptes.
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # La Gate `admin`
@@ -197,6 +200,7 @@ Un invité n'est jamais passé à la fonction : une Gate refuse d'office quand p
 
 ---
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Une règle, trois vérifications
@@ -226,6 +230,7 @@ can:admin est un middleware fourni par Laravel (Authorize) : il appelle la Gate 
 layout: two-cols-bottom
 class: '!grid-cols-[minmax(0,13fr)_minmax(0,7fr)] gap-x-6'
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Réserver le back-office
@@ -283,6 +288,7 @@ L'ordre compte : auth avant can:admin — un invité est envoyé vers /login (30
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Masquer les boutons
@@ -333,6 +339,7 @@ Rappel de la slide précédente : sans le middleware, un joueur pourrait encore 
 layout: two-cols-bottom
 class: '!grid-cols-[minmax(0,13fr)_minmax(0,7fr)] gap-x-6'
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # Aperçu : les policies

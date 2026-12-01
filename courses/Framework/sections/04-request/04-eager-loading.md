@@ -57,6 +57,7 @@ Réponse : une seule requête de plus, qui lit toutes les catégories d'un coup 
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Le symptôme, dans **votre** page
@@ -91,6 +92,7 @@ Question à la salle : « vous le voyez, ce N+1, en naviguant sur /quests ? » �
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # `with()` : une requête de plus, pas trente
@@ -130,6 +132,7 @@ Important : with() n'ajoute PAS de jointure — ce sont deux requêtes séparée
 
 ---
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Une ou plusieurs relations
@@ -153,6 +156,7 @@ load() = with() pour un modèle déjà en main ; pas de pratique aujourd'hui.
 ---
 layout: fact
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Le compte est bon
@@ -178,6 +182,7 @@ Une optimisation qui se prétend se mesure : c'est exactement ce que la soutenan
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # L'alarme anti-N+1 en dev
@@ -216,6 +221,7 @@ C'est le filet de sécurité à laisser en place sur le projet : il transforme u
 
 ---
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # L'eager loading a des limites

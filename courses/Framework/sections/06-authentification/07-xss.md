@@ -51,6 +51,7 @@ Faites voter : la moitié de la salle s'attend à l'alerte… et c'est ce qui ar
 
 ---
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Ce que fait <code v-pre>{{ }}</code>
@@ -99,6 +100,7 @@ La vue compilée est réellement dans storage/framework/views : la Partie C de l
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # Sans échappement
@@ -140,6 +142,7 @@ Ici, le script vient de l'URL : c'est une XSS « réfléchie ». La slide suivan
 layout: two-cols-header
 layoutClass: gap-x-6 !grid-cols-[minmax(0,3fr)_minmax(0,2fr)]
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Pourquoi c'est grave
@@ -216,6 +219,7 @@ Deuxième forme : la XSS « stockée » — le script est enregistré en base (t
 
 ---
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # `{!! !!}` sans danger

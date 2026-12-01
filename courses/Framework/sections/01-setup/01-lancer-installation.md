@@ -19,6 +19,7 @@ Le téléchargement tourne pendant le chapitre 02 ; on explique ce qui s'est pas
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Étape 0 : Docker est-il prêt ?
@@ -45,6 +46,7 @@ Passer dans les rangs : repérer tout de suite les postes sans Docker pour les o
 ---
 layout: center
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Lancez la commande maintenant
@@ -68,6 +70,7 @@ Si quelqu'un a déjà lancé la commande à la maison (préparation demandée), 
 
 ---
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # Ça bloque ? Choisissez un plan B

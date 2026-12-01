@@ -54,6 +54,7 @@ La démo seed les 470 quêtes puis recharge /quests sous Debugbar (durée et dé
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # `paginate()` : deux requêtes, des pages
@@ -94,6 +95,7 @@ offset 20 = « page 3 à 10 par page » — le SQL saute les pages précédentes
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # `links()` : les pages en une ligne
@@ -129,6 +131,7 @@ Paginate ≠ limit : limit coupe la liste sans pages ni liens ; paginate produit
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # `withQueryString()` : les filtres survivent

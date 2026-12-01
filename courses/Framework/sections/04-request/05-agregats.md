@@ -48,6 +48,7 @@ Réponse : la base calcule (COUNT … GROUP BY, vu en SQL) et ne renvoie que les
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # La base calcule, pas PHP
@@ -81,6 +82,7 @@ Faire sentir le gaspillage : Quest::all()->count() ramène 30 lignes pour en com
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # `withCount`, `withSum`, `withAvg`
@@ -113,6 +115,7 @@ withSum : 2 arguments — la relation, puis la colonne à sommer.
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # La page Classement de Campus Quest
@@ -162,6 +165,7 @@ le lien arrive en S6 avec l'authentification. On classe donc les catégories et 
 
 ---
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Compter en base, afficher en Blade

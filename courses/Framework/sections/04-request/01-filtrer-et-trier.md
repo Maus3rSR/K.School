@@ -54,6 +54,7 @@ Piège classique : first() ≠ firstOrFail() — aucune exception n'est levée. 
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # `where` et ses variantes
@@ -81,6 +82,7 @@ montrer où les parenthèses tombent, sans y insister.
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Chercher dans le texte : `like`
@@ -117,6 +119,7 @@ like = recherche "contient" — suffisant pour un catalogue, pas un moteur de re
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Voir la requête : `dd()`
@@ -148,6 +151,7 @@ C'est l'outil de la démo flash du chapitre : on regarde le SQL réellement prod
 
 ---
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # Trier et limiter
@@ -175,6 +179,7 @@ limit n'est PAS de la pagination : il coupe la liste, sans liens ni numéro de p
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Une chaîne, une requête

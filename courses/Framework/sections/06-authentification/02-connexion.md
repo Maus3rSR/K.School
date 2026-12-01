@@ -20,6 +20,7 @@ Tag Campus Quest de fin de chapitre : s6-ch2-connexion.
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Le trajet d'une connexion
@@ -103,6 +104,7 @@ C'est le même cookie que celui de l'attaque CSRF de la S5 : il est envoyé auto
 layout: two-cols-bottom
 class: '!grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-x-6'
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Le contrôleur de Breeze
@@ -171,6 +173,7 @@ destroy() (la déconnexion) : logout(), invalidate() de la session, regenerateTo
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Adapter la redirection
@@ -209,6 +212,7 @@ Le « page demandée avant la connexion » prendra tout son sens au chapitre 04,
 layout: two-cols-bottom
 class: '!grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-x-6'
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Vérifier les identifiants
@@ -270,6 +274,7 @@ Rien à modifier dans ce fichier : on le lit pour savoir quels noms de champs la
 layout: two-cols-bottom
 class: '!grid-cols-[minmax(0,13fr)_minmax(0,7fr)] gap-x-6'
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # La page de connexion
@@ -344,6 +349,7 @@ Chez vous (WishFlix) : vous avez déjà une page de connexion depuis la S2 — l
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # Qui est connecté ?
@@ -400,6 +406,7 @@ Le bouton est stylé comme un lien dans app.css (.nav__user button) : visuelleme
 layout: two-cols-bottom
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Un premier compte

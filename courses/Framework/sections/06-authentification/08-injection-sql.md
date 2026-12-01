@@ -52,6 +52,7 @@ Faites voter, puis écrivez au tableau la requête obtenue en remplaçant $q à 
 layout: two-cols-bottom
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # La requête détournée
@@ -106,6 +107,7 @@ Démo : /debug/recherche?q=Salle → 1 résultat ; ?q=' OR 1=1 -- x → les 30 q
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Lire une autre table
@@ -140,6 +142,7 @@ Une injection peut aussi modifier ou supprimer (selon le SGBD et les droits) : i
 
 ---
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Lier la valeur
@@ -197,6 +200,7 @@ Le dd() de la S4 affichait déjà les ? et le tableau bindings : Eloquent prépa
 
 ---
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # Où rester vigilant

@@ -46,6 +46,7 @@ Les quatre réponses sont des raisonnements qu'on entend vraiment — faites vot
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # GET ou POST ?
@@ -67,6 +68,7 @@ Lien avec S2 : le filtre ?difficulty=easy de la liste était un GET — logique,
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Rappel : anatomie d'une requête HTTP
@@ -88,6 +90,7 @@ Ici c'est du JSON : c'est ce qu'enverrait une API ou un fetch() JavaScript. Et u
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Que contient le corps ?
@@ -125,6 +128,7 @@ Geste à montrer en démo : DevTools > Réseau > la requête POST /quests > ongl
 layout: two-cols-bottom
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Les routes et l'action `create()`
@@ -193,6 +197,7 @@ Un lien « Nouvelle quête » dans partials/nav.blade.php : route('quests.create
 layout: two-cols-bottom
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Le formulaire Blade
@@ -282,6 +287,7 @@ Volontairement, AUCUN @csrf ici : on le découvre à la fin du chapitre.
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Cases à cocher : une saisie en tableau
@@ -335,6 +341,7 @@ Pas de champ caché pour l'instant : featured décoché = clé absente, donc abs
 layout: two-cols-bottom
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # L'action `store()`
@@ -390,6 +397,7 @@ Question probable : « pourquoi pas return view() après la création ? » → c
 
 ---
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # Post/Redirect/Get
@@ -429,6 +437,7 @@ rafraîchir ou partager la page est alors sans danger.
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # Le message flash

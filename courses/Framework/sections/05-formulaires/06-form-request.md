@@ -63,6 +63,7 @@ La Form Request est une classe de requête spécialisée : elle remplace Request
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Générer la classe
@@ -105,6 +106,7 @@ Laravel fournit souvent deux classes : StoreQuestRequest et UpdateQuestRequest �
 layout: two-cols-header
 layoutClass: gap-x-6 !grid-cols-[minmax(0,13fr)_minmax(0,7fr)]
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # La classe `StoreQuestRequest`
@@ -182,6 +184,7 @@ D'autres hooks existent : prepareForValidation() pour nettoyer la saisie avant l
 layout: two-cols-header
 layoutClass: gap-x-6 !grid-cols-[minmax(0,2fr)_minmax(0,1fr)]
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Le contrôleur s'allège
@@ -240,6 +243,7 @@ Si la validation échoue : même comportement qu'au chapitre 3 — redirection, 
 
 ---
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # `UpdateQuestRequest` : la jumelle

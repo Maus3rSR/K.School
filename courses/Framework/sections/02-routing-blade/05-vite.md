@@ -19,6 +19,7 @@ Durée (30 min) = slides (≈ 8 min) + livecoding étapes 11 → 13 (≈ 7 min) 
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Le layout réclame sa CSS
@@ -74,6 +75,7 @@ Les CSS du projet de démo (app.css, quests.css) sont déjà dans resources/css/
 
 ---
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Vite prépare vos assets
@@ -119,6 +121,7 @@ Le schéma : le fichier source n'est pas lu directement par le navigateur ; Vite
 
 ---
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Lancer le serveur Vite
@@ -150,6 +153,7 @@ Moment léger : arrêter npm run dev en direct, « Vite manifest not found » �
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # Une CSS par page

@@ -55,6 +55,7 @@ Rappel : migrate:fresh en production, c'est la commande du mauvais jour. Ici, on
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Des données fixes
@@ -103,6 +104,7 @@ Attention aux doublons : rejouer db:seed sans migrate:fresh duplique les lignes.
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # La factory : décrire une quête plausible
@@ -168,6 +170,7 @@ Moment léger : fake()->sentence(3) fabrique des quêtes du type « Voluptas qui
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Fabriquer en une ligne
@@ -216,6 +219,7 @@ Question probable : « pourquoi ne pas écrire ça dans le code des pages ? » �
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # QuestSeeder : le volume et le scénario
@@ -273,6 +277,7 @@ Moment léger (hors solution, à improviser en démo flash) : ajouter avant la f
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # DatabaseSeeder
@@ -314,6 +319,7 @@ Moment léger : mettre QuestSeeder en premier, lancer db:seed… et lire l'erreu
 
 ---
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # Une base propre en une commande

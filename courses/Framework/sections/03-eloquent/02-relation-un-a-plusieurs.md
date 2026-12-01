@@ -20,6 +20,7 @@ Moment léger du chapitre : la FK violée en direct (voir slide « La clé étra
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Où placer la clé étrangère ?
@@ -44,6 +45,7 @@ Moment léger : la 4e réponse, « dans les deux tables, pour être sûr », est
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # La clé étrangère, côté « plusieurs »
@@ -96,6 +98,7 @@ Moment léger : donner un nom à la quête orpheline — « Trouver la salle 404
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # La table pointée d'abord
@@ -135,6 +138,7 @@ Rappel du chapitre 1 : le timestamp du nom de fichier = l'ordre d'exécution —
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # La FK s'écrit dans la migration
@@ -187,6 +191,7 @@ Pour migrer : sail artisan migrate (migrate:status pour vérifier le batch).
 
 ---
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # create() refuse d'écrire
@@ -211,6 +216,7 @@ Moment léger : l'exception exacte vous dit de quoi vous avez besoin : « Add [t
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # $fillable : la liste blanche
@@ -275,6 +281,7 @@ Moment léger (erreur volontaire) : oublier 'xp' dans $fillable. La quête s'enr
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # La clé étrangère protège
@@ -313,6 +320,7 @@ Sur SQLite (démo), les FK sont aussi vérifiées par Laravel (PRAGMA foreign_ke
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # Cardinalité BDD ↔ méthode Eloquent
@@ -373,6 +381,7 @@ Rappel BDD : les cardinalités se lisent depuis la FK. belongsTo = le côté qui
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # belongsTo et hasMany
@@ -428,6 +437,7 @@ Revenir au quiz : qui avait voté « dans quests » ? La clé est du côté de b
 
 ---
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # Propriété ou méthode ?
@@ -462,6 +472,7 @@ Le « __get » est exploré dans la Partie C de l'exercice : ne pas tout détail
 
 ---
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # Naviguer entre les objets

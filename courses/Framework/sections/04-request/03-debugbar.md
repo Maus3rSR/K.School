@@ -50,6 +50,7 @@ Réponse : un profiler côté serveur. Laravel en a un, installable en une comma
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Installation en une commande
@@ -93,6 +94,7 @@ Si la barre n'apparaît pas : page HTML complète requise (pas de réponse JSON)
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Lire l'onglet Queries
@@ -125,6 +127,7 @@ Les doublons : un with() oublié se voit immédiatement (la même requête categ
 ---
 layout: fact
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Le N+1, enfin visible

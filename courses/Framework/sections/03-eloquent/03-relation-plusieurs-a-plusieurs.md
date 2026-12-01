@@ -20,6 +20,7 @@ Moment léger du chapitre : attach() deux fois du même couple → violation de 
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Plusieurs lieux par quête ?
@@ -46,6 +47,7 @@ Moment léger : la liste d'ids séparés par des virgules, c'est ranger ses chau
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Construire la table pivot
@@ -111,6 +113,7 @@ Question probable : « pourquoi pas un tableau d'ids dans une colonne ? » → p
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # La migration de la pivot
@@ -158,6 +161,7 @@ Puis sail artisan migrate : migrate:status doit afficher la pivot au batch suiva
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # belongsToMany
@@ -207,6 +211,7 @@ Comment il la devine ? Partie C de l'exercice : joiningTable.
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # attach, detach, sync

@@ -21,6 +21,7 @@ Tag Campus Quest de fin de chapitre : s6-ch4-middleware.
 ---
 layout: center
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Déconnecté… et pourtant
@@ -52,6 +53,7 @@ Rien dans le code ne relie encore la connexion aux routes du back-office : c'est
 layout: two-cols-header
 layoutClass: gap-x-6 !grid-cols-[minmax(0,1fr)_minmax(0,1fr)]
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Rappel : le middleware
@@ -89,6 +91,7 @@ Le groupe web (session, cookies, CSRF) s'applique à toutes les routes de routes
 layout: two-cols-bottom
 class: '!grid-cols-[minmax(0,13fr)_minmax(0,7fr)] gap-x-6'
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Protéger le back-office
@@ -143,6 +146,7 @@ Variante courte pour une seule route : ->middleware('auth') à la fin de la déc
 
 ---
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # Retour à la page demandée

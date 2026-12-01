@@ -19,6 +19,7 @@ Avant d'attaquer : faire lancer l'étape 0 du README (sail up, puis `sail npm in
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Qu'est-ce qu'une route ?
@@ -48,6 +49,7 @@ Le "router" est la partie de Laravel qui lit routes/web.php et choisit la route 
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Votre première route
@@ -87,6 +89,7 @@ Question probable : "c'est quoi function () { } ?" → closure, vue en S1.
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Le trajet d'une requête
@@ -142,6 +145,7 @@ Le cas 404 du dernier clic prépare la contrainte whereNumber (slide suivante) e
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Anatomie d'une requête HTTP
@@ -163,6 +167,7 @@ Geste à montrer : DevTools > Réseau > clic sur la requête /quests > En-têtes
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Un verbe HTTP par intention
@@ -183,6 +188,7 @@ Mentionner que Route::post, Route::put, Route::delete existent avec la même syn
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Faire évoluer la route
@@ -246,6 +252,7 @@ Moment léger : la quête n°1 s'appelle « Salle 404 ». Taper /quests/abc → 
 
 ---
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # Générer les URL avec route()
@@ -276,6 +283,7 @@ On peut le montrer en direct avec `sail artisan tinker` puis route('quests.show'
 
 ---
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # Inspecter toutes les routes de l'application

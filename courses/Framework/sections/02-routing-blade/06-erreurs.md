@@ -18,6 +18,7 @@ Durée (15 min) = slides (≈ 4 min) + livecoding étape 14 (≈ 4 min) + « À 
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Le trajet d'une 404
@@ -68,6 +69,7 @@ Même logique qu'au chapitre 1 : une URL sans route renvoie aussi la 404, sans p
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # La page 404 personnalisée

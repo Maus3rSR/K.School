@@ -56,6 +56,7 @@ absent = pas de filtre, présent = filtre.
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Lire l'URL : `Request::query()`
@@ -90,6 +91,7 @@ Le nom du paramètre est un contrat : name="search" dans le formulaire ↔ query
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # `when()` : le filtre **optionnel**
@@ -175,6 +177,7 @@ Lecture du when() dans le code du framework : Partie C de l'exercice (chez vous)
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # Le formulaire GET
@@ -232,6 +235,7 @@ request() lit le paramètre courant dans la vue — pas besoin de le repasser de
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # Les catégories viennent du contrôleur
@@ -271,6 +275,7 @@ La chaîne est complète : URL → query() → when() → where → SQL → vue 
 
 ---
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Le catalogue filtrable

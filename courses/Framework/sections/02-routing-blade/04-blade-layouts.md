@@ -19,6 +19,7 @@ Durée (30 min) = slides (≈ 8 min) + livecoding étape 10 (≈ 7 min) + « À 
 ---
 layout: statement
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Chaque page répète le même `<head>`, la même navigation, le même pied de page.
@@ -34,6 +35,7 @@ Côté WishFlix, les apprenants le vivent déjà : home.blade.php et game-detail
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Le layout : des emplacements à remplir
@@ -91,6 +93,7 @@ Pas encore de CSS dans ce layout : elle arrive au chapitre 5, avec Vite.
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # La page enfant remplit les emplacements
@@ -131,6 +134,7 @@ Forme courte @section('title', '...') pour un texte, forme longue @section ... @
 
 ---
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Et si les noms ne correspondent pas ?
@@ -167,6 +171,7 @@ C'est le bug n°1 de l'atelier : le faire repérer maintenant fait gagner du tem
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # Du layout au HTML final

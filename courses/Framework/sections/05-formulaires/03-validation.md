@@ -46,6 +46,7 @@ Le remède arrive à la slide suivante : filtrer AVANT d'atteindre la base.
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # `validate()` dans `store()`
@@ -107,6 +108,7 @@ Au chapitre 04 les mêmes règles seront copiées dans update() — gardez cette
 
 ---
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # Les règles les plus courantes
@@ -130,6 +132,7 @@ min/max sur du texte = nombre de caractères ; sur un nombre = valeur — le typ
 
 ---
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Échec : retour automatique au formulaire
@@ -160,6 +163,7 @@ En requête XHR/API, même échec → réponse JSON 422 au lieu de la redirectio
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Afficher les erreurs dans Blade
@@ -189,6 +193,7 @@ Démo : soumettre avec un titre vide, montrer le message rouge et les autres cha
 layout: two-cols-header
 layoutClass: gap-x-6 !grid-cols-[minmax(0,2fr)_minmax(0,1fr)]
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # `old()` sur un `<select>` et un `<textarea>`
@@ -237,6 +242,7 @@ Piège : old() renvoie une chaîne, l'id est un entier — d'où le cast (int) o
 layout: two-cols-header
 layoutClass: gap-x-6 !grid-cols-[minmax(0,16fr)_minmax(0,9fr)]
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # Valider une case et un tableau
@@ -298,6 +304,7 @@ Arr::except = Illuminate\Support\Arr — penser à l'import en tête du contrôl
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # L'attribut `required` ne suffit pas
@@ -342,6 +349,7 @@ Une requête POST peut partir de curl, d'un script, d'un autre site — le HTML 
 
 ---
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Les messages en français

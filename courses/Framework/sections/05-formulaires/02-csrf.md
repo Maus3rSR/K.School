@@ -47,6 +47,7 @@ La slide suivante rejoue l'attaque pas à pas.
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # L'attaque, pas à pas
@@ -120,6 +121,7 @@ La parade : exiger une info que le site piégé ne peut PAS connaître — le je
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # Le jeton `_token`
@@ -164,6 +166,7 @@ web, actif par défaut : aucune configuration à faire. Les GET ne sont pas vér
 
 ---
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # `@csrf` partout, tout le temps

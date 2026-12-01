@@ -18,6 +18,7 @@ Durée (40 min) = slides (≈ 12 min) + livecoding étapes 6 → 8 (≈ 10 min) 
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Pourquoi sortir la logique des routes ?
@@ -61,6 +62,7 @@ Un contrôleur regroupe les actions d'une même ressource. web.php redevient une
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Générer un contrôleur avec Artisan
@@ -104,6 +106,7 @@ Question probable : "pourquoi Http/Controllers ?" → ce sont les contrôleurs q
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Le contrôleur Campus Quest
@@ -166,6 +169,7 @@ show() ne vérifie rien : /quests/99 → erreur "Undefined array key". On le sé
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Brancher les routes sur le contrôleur
@@ -231,6 +235,7 @@ Même trajet qu'au chapitre 2 : seule la closure est remplacée par une méthode
 
 ---
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # L'objet Request : lire les paramètres d'URL
@@ -278,6 +283,7 @@ Côté WishFlix, le filtre par paramètre d'URL est la user story bonus de l'exe
 
 ---
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # Choisir sa réponse

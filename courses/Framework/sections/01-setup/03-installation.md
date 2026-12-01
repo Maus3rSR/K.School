@@ -18,6 +18,7 @@ Le pas-à-pas complet vit UNIQUEMENT dans le README de l'exercice 01 : ne pas le
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Pourquoi Docker ?
@@ -45,6 +46,7 @@ Un conteneur = un processus isolé lancé à partir d'une image (PHP, MariaDB…
 
 ---
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Ce que la commande a fait pendant ce temps
@@ -65,6 +67,7 @@ Rien n'a été installé sur la machine hôte : ni PHP, ni Composer. Tout est da
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # Trois outils à connaître
@@ -103,6 +106,7 @@ Composer = npm pour PHP. Artisan = le couteau suisse de Laravel (chapitre 06). S
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Deux méthodes d'installation
@@ -140,6 +144,7 @@ Nous restons sur Sail : une seule configuration à dépanner pour toute la promo
 
 ---
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # La carte des commandes
@@ -161,6 +166,7 @@ Sur les postes IUT avec Podman, la colonne Sail reste valable (le script a confi
 
 ---
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # Un alias pour aller plus vite (étape A5)

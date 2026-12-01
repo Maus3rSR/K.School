@@ -17,6 +17,7 @@ Jeter un œil aux terminaux pendant le quiz : les installations doivent défiler
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Qu'est-ce qu'un framework ?
@@ -81,6 +82,7 @@ Analogie : reconstruire une maison en fabriquant ses propres briques, tuyaux et 
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Définition
@@ -110,6 +112,7 @@ C'est le principe d'inversion de contrôle : slide suivante.
 layout: two-cols-header
 layoutClass: gap-x-8
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Librairie ou framework : qui appelle qui ?
@@ -173,6 +176,7 @@ layout: image-right
 image: /so-survey-2025.png
 backgroundSize: contain
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Laravel dans le paysage

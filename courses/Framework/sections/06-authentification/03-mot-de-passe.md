@@ -46,6 +46,7 @@ Faites voter : la réponse « chiffré » est la plus populaire, et c'est le pi�
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Ce que la base a enregistré
@@ -91,6 +92,7 @@ Le même calcul ne redonne jamais deux fois la même chaîne : relancez Hash::ma
 layout: two-cols-bottom
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Hacher n'est pas chiffrer
@@ -142,6 +144,7 @@ Le sel empêche les tables précalculées (« rainbow tables ») : l'attaquant d
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Qui hache le mot de passe ?
@@ -179,6 +182,7 @@ Avant ce cast, on écrivait Hash::make($request->password) à la main — vous l
 layout: two-cols-bottom
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # Le compte de démonstration

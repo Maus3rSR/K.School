@@ -84,6 +84,7 @@ Compter ensemble : combien de lignes de routes aujourd'hui ? 7 avec index, creat
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # `Route::resource` : sept routes en une ligne
@@ -129,6 +130,7 @@ store/update/destroy = POST/PUT/DELETE de modification.
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Le binding : `{quest}` devient `$quest`
@@ -188,6 +190,7 @@ injecte une Quest vide (new Quest), sans erreur. Piège silencieux, d'où la rè
 
 ---
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Le binding, étape par étape
@@ -211,6 +214,7 @@ Le binding fonctionne pour show, edit, update et destroy — toutes les routes q
 layout: two-cols-header
 layoutClass: gap-x-6 !grid-cols-[minmax(0,13fr)_minmax(0,6fr)]
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Le contrôleur après refactor
@@ -281,6 +285,7 @@ Il reste la duplication des règles entre store() et update() : c'est le chapitr
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # Générer le squelette ressource

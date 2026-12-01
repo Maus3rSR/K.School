@@ -21,6 +21,7 @@ Durée (35 min) = slides (≈ 8 min) + livecoding étapes 4 → 5 (≈ 7 min) + 
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # De la route à la vue
@@ -82,6 +83,7 @@ Piège fréquent : écrire view('quests/index') — ça fonctionne aussi, mais l
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Le trajet, avec une vue
@@ -187,6 +189,7 @@ La démo {!! !!} vs {{ }} (injection XSS) est approfondie en séance 6 ; la Part
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # Les directives : boucles et conditions

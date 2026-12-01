@@ -20,6 +20,7 @@ Tag Campus Quest de fin de chapitre : s6-ch6-mes-quetes.
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Une relation plusieurs-à-plusieurs, encore
@@ -62,6 +63,7 @@ Nom de la table par convention : les deux modèles au singulier, dans l'ordre al
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # La table pivot et la relation
@@ -130,6 +132,7 @@ Démo : dans Tinker, $user->acceptedQuests()->attach(3) deux fois → QueryExcep
 layout: two-cols-bottom
 class: '!grid-cols-[minmax(0,13fr)_minmax(0,7fr)] gap-x-6'
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Accepter une quête
@@ -183,6 +186,7 @@ detach($quest->id) pour abandonner : c'est l'action destroy() du même contrôle
 
 ---
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Qui est l'utilisateur ?
@@ -222,6 +226,7 @@ L'identité de l'utilisateur ne doit JAMAIS transiter par un champ : elle vient 
 
 ---
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # Les routes de « Mes quêtes »
@@ -261,6 +266,7 @@ Un invité qui enverrait le POST à la main serait renvoyé vers /login par le m
 layout: two-cols-header
 layoutClass: gap-x-6 !grid-cols-[minmax(0,13fr)_minmax(0,7fr)]
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Le bouton dans la fiche
@@ -305,6 +311,7 @@ Auth::user()->acceptedQuests (sans parenthèses) charge la collection une fois ;
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # Mes quêtes

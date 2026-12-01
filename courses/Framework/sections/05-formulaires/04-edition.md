@@ -52,6 +52,7 @@ Résultat : la quête n'est pas modifiée et les champs apparaissent dans l'URL.
 layout: two-cols-header
 layoutClass: gap-x-6 !grid-cols-[minmax(0,7fr)_minmax(0,3fr)]
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Les routes, écrites à la main
@@ -102,6 +103,7 @@ Rappel S2 : le verbe fait partie de la route — la même URI peut porter plusie
 layout: two-cols-header
 layoutClass: gap-x-6 !grid-cols-[minmax(0,3fr)_minmax(0,1fr)]
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Le formulaire d'édition
@@ -183,6 +185,7 @@ Duplication create/edit : les champs sont identiques — le partial @include('qu
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Method spoofing : un PUT dans un POST
@@ -232,6 +235,7 @@ Depuis JavaScript (fetch), on pourrait envoyer un vrai PUT : hors programme de c
 layout: two-cols-header
 layoutClass: gap-x-6 !grid-cols-[minmax(0,13fr)_minmax(0,6fr)]
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # `edit()` et `update()`
@@ -302,6 +306,7 @@ Demander à la salle de compter les findOrFail : show, edit, update, destroy —
 layout: two-cols-header
 layoutClass: gap-x-6 !grid-cols-[minmax(0,2fr)_minmax(0,1fr)]
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # `destroy()` et la clé étrangère
@@ -354,6 +359,7 @@ Alternative en base : ->cascadeOnDelete() dans la migration pivot — choix de s
 
 ---
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # Supprimer : un formulaire, pas un lien

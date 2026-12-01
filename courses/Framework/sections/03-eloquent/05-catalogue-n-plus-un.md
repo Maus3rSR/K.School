@@ -22,6 +22,7 @@ Moment léger du chapitre : /quests/999 renvoie une 404 « gratuite », et la pa
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Du tableau PHP à la base
@@ -95,6 +96,7 @@ Tester /quests/999 → 404 : moment léger, la page d'erreur personnalisée de l
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Adapter les vues
@@ -146,6 +148,7 @@ Revenir sur /quests : la page affiche désormais les 30 quêtes seedées.
 
 ---
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # Combien de requêtes ?
@@ -181,6 +184,7 @@ Moment léger : celui qui répond 30 a compris qu'il y aurait des allers-retours
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # N+1 : les allers-retours
@@ -244,6 +248,7 @@ Moment léger : compter les allers-retours à voix haute, « et un, et deux, et 
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # N+1 : constaté à l'écran
@@ -284,6 +289,7 @@ Le count (31) dépend du nombre de quêtes seedées : 30 dans la solution.
 ---
 layout: fact
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # Le coût grandit avec les données

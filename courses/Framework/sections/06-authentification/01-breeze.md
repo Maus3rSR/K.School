@@ -47,6 +47,7 @@ Faites voter : la confusion entre « qui » et « quoi » est la plus fréquente
 layout: two-cols-bottom
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # Authentification ou autorisation ?
@@ -146,6 +147,7 @@ Tout cela est déjà écrit et testé dans un starter kit : c'est la slide suiva
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Breeze, un starter kit
@@ -183,6 +185,7 @@ L'inconvénient « écrase vos fichiers » est le sujet des deux slides suivante
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Installer Breeze
@@ -227,6 +230,7 @@ Si le réseau est lent, montrer directement le résultat au tag s6-ch1-breeze et
 layout: two-cols-bottom
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Ce que Breeze a touché
@@ -271,6 +275,7 @@ Faire lire un `git diff routes/web.php` de 5 secondes : nos routes ont été rem
 layout: two-cols-bottom
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Récupérer vos fichiers
@@ -337,6 +342,7 @@ Piège : un `git restore .` avec des modifications non commitées les efface aus
 
 ---
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Ce qu'on garde
@@ -370,6 +376,7 @@ Breeze a aussi généré des composants Blade (resources/views/components) utili
 layout: two-cols-bottom
 class: '!grid-cols-[minmax(0,13fr)_minmax(0,7fr)] gap-x-6'
 transition: slide-up | slide-down
+objective: 3
 ---
 
 # Les routes de `routes/auth.php`
@@ -429,6 +436,7 @@ Ouvrir /login : la page de Breeze s'affiche, avec son propre style — elle ne r
 
 ---
 transition: slide-up | slide-down
+objective: 1
 ---
 
 # C'est quoi, un middleware ?

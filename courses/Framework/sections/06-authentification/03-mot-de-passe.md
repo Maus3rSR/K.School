@@ -9,7 +9,7 @@ duration: 15 min
 
 - Lire ce que la base stocke vraiment
 - Distinguer hachage et chiffrement
-- Créer le compte de démonstration dans un seeder
+- Créer un compte de démonstration pour les tests
 
 <!--
 Transition : Alice a tapé « secret123 » en clair dans Tinker. Ouvrons la table users.

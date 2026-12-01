@@ -7,9 +7,9 @@ duration: 10 min
 
 # Lancer l'installation
 
-- Vérifier que Docker est prêt sur votre poste
-- Lancer la création du projet WishFlix dès maintenant
-- Choisir un plan B si Docker n'est pas disponible
+- Vérifier que Docker fonctionne sur son poste
+- Démarrer l'installation du projet WishFlix
+- Identifier une solution de repli quand Docker n'est pas disponible
 
 <!--
 Accueil fait avant ce chapitre (hors deck, ≈ 15 min) : présentation, tour de table, déroulé du module, modalités d'évaluation, démo de WishFlix statique.

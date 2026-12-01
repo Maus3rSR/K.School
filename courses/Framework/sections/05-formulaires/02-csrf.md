@@ -9,7 +9,7 @@ duration: 13 min
 
 - Comprendre l'erreur 419 du chapitre précédent
 - Décrire l'attaque par requête intersite forgée
-- Protéger chaque formulaire avec `@csrf`
+- Protéger chaque formulaire avec un jeton CSRF
 
 <!--
 Transition : le 419 n'est pas un bug, c'est une protection. Pour la comprendre, il faut voir l'attaque qu'elle bloque.

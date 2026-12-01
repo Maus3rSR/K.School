@@ -8,8 +8,8 @@ duration: 32 min
 # L'autorisation
 
 - Ajouter un rôle « Maître du jeu » aux utilisateurs
-- Déclarer une Gate et la vérifier dans les routes, les vues et les Form Requests
-- Découvrir les policies (aperçu)
+- Déclarer une règle d'accès et l'appliquer aux routes, aux vues et aux formulaires
+- Découvrir les policies, une approche structurée de l'autorisation
 
 <!--
 Transition : connecté, le joueur démo arrive sur le formulaire de création. L'authentification dit QUI il est ; il manque la règle « qui a le DROIT ».

@@ -167,6 +167,7 @@ duration: 30 min
 - Objectif 2
 ```
 
+- **Objectifs = « Quoi », pas « Comment »** : ce que l'apprenant saura comprendre ou faire, sans identifiant technique en code, sans étape de TP ni méthode pédagogique ; pas de sous-titre sur la slide `chapter`. Règle détaillée : `references/composants.md` (layout `chapter`).
 - Le footer « Chapitre 03 · Titre » est injecté par l'addon (`global-bottom.vue`) sur toutes les slides suivantes jusqu'au prochain chapitre ; il est masqué sur `cover`, `chapter`, `section`, `end`. **Le H1 d'une slide de contenu = le concept**, jamais le titre du chapitre.
 - Headmatter : `monaco: true` — Monaco est actif en développement et dans le build statique. Attention : le build peut alors dépasser le heap Node par défaut (~2 Go) à cause des workers TypeScript. En cas d'OOM, relancer avec `NODE_OPTIONS=--max-old-space-size=6144`.
 - Si vous n'avez pas besoin de Monaco dans l'export statique, `monaco: dev` exclut les workers du build (plus rapide, plus léger) tout en le gardant en serveur de dev.

@@ -7,7 +7,7 @@ duration: 14 min
 
 # Le middleware d'authentification
 
-- Constater qu'un visiteur accède encore au back-office
+- Comprendre que le back-office reste accessible sans connexion
 - Réserver des routes aux utilisateurs connectés
 - Revenir à la page demandée après la connexion
 

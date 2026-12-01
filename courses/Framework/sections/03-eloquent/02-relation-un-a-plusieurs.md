@@ -8,8 +8,8 @@ duration: 42 min
 # Relation un-à-plusieurs
 
 - Placer la clé étrangère du bon côté et l'écrire en migration
-- Autoriser l'écriture en masse avec `$fillable`
-- Déclarer `belongsTo` et `hasMany`, puis naviguer entre les objets
+- Autoriser l'écriture en masse des seuls attributs choisis
+- Déclarer une relation un-à-plusieurs et naviguer entre les objets
 
 <!--
 Transition : une table seule, c'est un carnet. Une quête appartient à une catégorie : il faut relier deux tables.

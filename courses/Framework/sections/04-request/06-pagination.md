@@ -7,9 +7,9 @@ duration: 22 min
 
 # Pagination
 
-- Remplacer `get()` par `paginate()` sur le catalogue
-- Afficher les liens de pages avec `links()`
-- Conserver recherche et filtres avec `withQueryString()`
+- Paginer le catalogue au lieu d'afficher toutes les lignes
+- Afficher les liens de navigation entre les pages
+- Conserver recherche et filtres d'une page à l'autre
 
 <!--
 Transition : le catalogue filtre, trie, s'allège… mais il affiche toujours TOUTES

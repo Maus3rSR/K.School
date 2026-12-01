@@ -8,7 +8,7 @@ duration: 40 min
 # Contrôleurs
 
 - Sortir la logique des routes vers un contrôleur
-- Lire les paramètres d'URL avec l'objet `Request`
+- Lire les paramètres d'URL reçus par le contrôleur
 - Choisir la bonne réponse : vue, JSON, redirection
 
 <!--

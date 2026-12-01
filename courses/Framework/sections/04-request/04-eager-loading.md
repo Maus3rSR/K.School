@@ -8,8 +8,8 @@ duration: 32 min
 # Eager loading — corriger le N+1
 
 - Reconnaître le N+1 dans le catalogue Campus Quest
-- Corriger avec `with()` — et savoir que `load()` existe
-- Faire échouer le N+1 en dev avec `preventLazyLoading()`
+- Corriger le N+1 en chargeant les relations en une fois
+- Activer l'alarme qui dénonce le N+1 en développement
 
 <!--
 Transition : le symptôme a été diagnostiqué en S3 — aujourd'hui on le corrige,

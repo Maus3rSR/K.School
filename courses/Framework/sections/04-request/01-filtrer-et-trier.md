@@ -7,9 +7,9 @@ duration: 28 min
 
 # Filtrer et trier
 
-- Filtrer avec `where` et ses variantes
-- Chercher dans le texte avec `like` — valeur liée, jamais concaténée
-- Trier et limiter : `orderBy`, `limit`, `first`
+- Filtrer les enregistrements selon un ou plusieurs critères
+- Chercher dans le texte en toute sécurité
+- Trier et limiter les résultats d'une requête
 
 <!--
 Transition : en S3 on lisait tout, tout le temps. Un vrai catalogue filtre —

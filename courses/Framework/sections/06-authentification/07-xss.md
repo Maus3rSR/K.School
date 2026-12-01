@@ -8,8 +8,8 @@ duration: 15 min
 # La faille XSS
 
 - Injecter un script dans une page, puis le neutraliser
-- Comprendre ce que <code v-pre>{{ }}</code> fait pour vous
-- Utiliser `{!! !!}` sans ouvrir de faille
+- Comprendre comment Blade protège les données affichées
+- Savoir quand afficher une donnée sans échappement
 
 <!--
 Transition : le site est verrouillé — connexion, rôles. Mais une porte fermée ne sert à rien si on peut passer par la fenêtre : le contenu des pages.

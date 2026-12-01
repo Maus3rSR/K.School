@@ -53,6 +53,7 @@ Cet inventaire est la base de tous les contrôles ; il n'est pas recopié en ent
 | U5 | **Exercice lié** (s'il en existe un) : chaque étape ne dépend que de notions vues au moment où elle est faite ; ce que l'énoncé dit fournir est réellement fourni. |
 | U6 | **Problème avant abstraction** : une abstraction présentée comme solution arrive après le problème qu'elle résout. Toujours classé *mineur*. |
 | U7 | **Promesses tenues** : ce qu'annoncent le titre et les objectifs d'un chapitre (slide `chapter`) est effectivement enseigné dans le chapitre. Une notion promise jamais traitée est un défaut, même si rien ne l'utilise ensuite. Un chapitre explicitement marqué « TODO » / « en cours » est signalé une seule fois en *mineur*, pas notion par notion. |
+| U8 | **Objectifs = « Quoi »** : chaque slide `chapter` a 2 à 4 objectifs en verbes d'action qui disent ce qu'on saura comprendre ou faire, sans identifiant technique en code (API, commande, chemin, paquet), sans étape de TP (« Créer son dépôt… ») ni méthode pédagogique (« par analogie avec… »), et sans sous-titre. Règle : skill `slides` (`references/composants.md`). Classé *mineur* ; lister chaque objectif fautif avec sa reformulation proposée. |
 
 **U2 en pratique** : lister tous les renvois sur tous les artefacts de la séance, puis vérifier chaque occurrence une par une (le chapitre cité enseigne-t-il bien ce qu'on lui attribue ?) :
 

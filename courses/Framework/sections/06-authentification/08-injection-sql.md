@@ -8,7 +8,7 @@ duration: 15 min
 # L'injection SQL
 
 - Détourner une requête SQL construite par concaténation
-- Lier les valeurs avec `?` ou avec Eloquent
+- Lier les valeurs saisies plutôt que les concaténer
 - Repérer les méthodes qui exposent au risque
 
 <!--

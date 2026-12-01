@@ -9,7 +9,7 @@ duration: 35 min
 
 - Remplacer le tableau PHP du contrôleur par Eloquent
 - Adapter les vues : tableaux → objets, relations en boucle
-- Constater à l'écran le piège N+1 (la solution est pour la séance 4)
+- Constater à l'écran le coût des requêtes N+1
 
 <!--
 Transition : la base est peuplée, les relations marchent en Tinker. Il reste à ce que les pages la lisent.

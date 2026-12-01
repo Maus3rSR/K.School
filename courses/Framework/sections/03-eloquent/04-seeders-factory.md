@@ -7,8 +7,8 @@ duration: 30 min
 
 # Seeders et factory : peupler la base
 
-- Écrire des seeders pour des données fixes
-- Fabriquer des données plausibles avec une factory
+- Insérer des données fixes et reproductibles dans la base
+- Générer des données plausibles de manière aléatoire
 - Reconstruire une base peuplée en une commande
 
 <!--

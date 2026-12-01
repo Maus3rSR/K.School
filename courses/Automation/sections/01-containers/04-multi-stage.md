@@ -7,9 +7,9 @@ duration: 30 min
 
 # L'image multi-étapes
 
-- Comprendre ce qui alourdit une image (build, devDeps, npm)
-- Écrire un Dockerfile multi-étapes : builder puis n'embarquer que le runtime
-- Alléger le contexte de build avec `.dockerignore`
+- Comprendre ce qui alourdit une image : compilation, dépendances de développement, cache
+- Écrire un Dockerfile multi-étapes : une étape de build, puis ne garder que le runtime
+- Alléger le contexte de build en excluant fichiers et secrets inutiles
 
 <!--
 Durée (30 min) = slides (≈ 8 min) + démo flash docker images avant/après (≈ 3 min) + « À vous » A4 (≈ 19 min).

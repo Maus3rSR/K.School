@@ -8,7 +8,7 @@ duration: 25 min
 # Image et conteneur
 
 - Distinguer une image (le moule) d'un conteneur (l'instance)
-- Lancer un service avec `docker run`, publier un port, passer des variables
+- Lancer un service en conteneur, publier un port et passer des variables d'environnement
 - Relier deux conteneurs sur un réseau Docker et les joindre par leur nom
 
 <!--
@@ -95,19 +95,16 @@ transition: slide-up | slide-down
 
 # Le cycle de vie d'un conteneur
 
-<Steps>
-
-**`docker run`** — crée et démarre (image téléchargée si besoin)
-
-**`docker ps`** — conteneurs en cours ; `docker ps -a` inclut les arrêtés
-
-**`docker logs <nom>`** — la sortie du processus (erreurs, migrations…)
-
-**`docker stop` / `docker start`** — pause et reprise, l'état est conservé
-
-**`docker rm`** — suppression définitive (conteneur ou `docker rmi` pour l'image)
-
-</Steps>
+<Steps
+  :clicks="true"
+  :items="[
+    { title: 'docker run', desc: 'Crée et démarre (image téléchargée si besoin)' },
+    { title: 'docker ps', desc: 'Conteneurs en cours ; docker ps -a inclut les arrêtés' },
+    { title: 'docker logs <nom>', desc: 'La sortie du processus (erreurs, migrations…)' },
+    { title: 'docker stop / start', desc: 'Pause et reprise, l\'état est conservé' },
+    { title: 'docker rm', desc: 'Suppression définitive (docker rmi pour l\'image)' }
+  ]"
+/>
 
 <v-click>
 

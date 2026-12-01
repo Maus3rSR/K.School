@@ -398,6 +398,14 @@ background: https://placeholdit.com/1920x1080/0f172a/94a3b8?text=Chapitre   # op
 
 Props frontmatter : `number` (rang du chapitre **dans le deck** — repart à `01` pour chaque deck ; affiché « Chapitre 03 »), `duration`, `background` (image avec overlay sombre). **Quand** : première slide de chaque chapitre, à la place de `layout: cover` + `cover.sli.dev`. 2 à 4 objectifs formulés en verbes d'action.
 
+**Objectifs = le « Quoi », jamais le « Comment »** (OBLIGATOIRE) : un objectif dit ce que l'apprenant saura **comprendre, expliquer ou faire** à la fin du chapitre, dans des mots accessibles à quelqu'un qui n'a pas encore suivi le chapitre. Le chapitre `chapter` n'a **pas de sous-titre** : titre H1 + liste d'objectifs, rien d'autre.
+
+- ❌ Pas d'identifiant technique en code (`withSum`, `$request->validate()`, `fruitcake/laravel-debugbar`, chemin de fichier, commande, option) : c'est le « Comment », il vit dans les slides du chapitre.
+- ❌ Pas d'étape de TP (« Créer son dépôt à partir du modèle… », « Lancer l'installation ») ni de méthode pédagogique (« par analogie avec… »).
+- ❌ Pas de verbe de manipulation seul (« installer », « lancer », « écrire ») quand il n'y a pas de résultat visé derrière.
+- ✅ Une notion nommée en mots (« la protection CSRF », « la clé étrangère »), un résultat observable (« afficher les erreurs de validation »), un critère de choix (« choisir entre `GET` et `POST` »).
+- **Test** : l'objectif resterait-il vrai si la technique changeait (autre outil, autre version) ? Un nom d'outil reste admis quand il est le sujet même du chapitre (Docker, Laravel, Breeze), pas comme moyen.
+
 ---
 
 ## Layout `two-cols-bottom`

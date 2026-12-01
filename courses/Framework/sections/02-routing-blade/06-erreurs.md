@@ -7,7 +7,7 @@ duration: 15 min
 
 # Pages d'erreur
 
-- Interrompre une action avec `abort()`
+- Interrompre une action pour répondre une page d'erreur
 - Personnaliser la page 404 de l'application
 
 <!--

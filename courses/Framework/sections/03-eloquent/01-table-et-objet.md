@@ -8,7 +8,7 @@ duration: 35 min
 # Une table, un objet
 
 - Expliquer ce qu'un ORM fait à votre place
-- Créer un modèle et sa migration, puis jouer la migration
+- Créer un modèle et sa table en base
 - Lire et écrire une ligne avec Tinker
 
 <!--

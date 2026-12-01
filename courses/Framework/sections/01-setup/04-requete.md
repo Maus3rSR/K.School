@@ -7,8 +7,8 @@ duration: 60 min
 
 # Suivre une requête dans Laravel
 
-- Suivre une requête de `public/index.php` jusqu'à la vue affichée
-- Lire `.env` et la configuration qui en dépend
+- Suivre une requête depuis le point d'entrée jusqu'à la vue affichée
+- Lire les variables d'environnement et la configuration qui en dépend
 - Piloter le projet avec Artisan
 
 <!--

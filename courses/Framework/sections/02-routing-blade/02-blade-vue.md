@@ -8,7 +8,7 @@ duration: 35 min
 # Blade : la vue
 
 - Faire renvoyer une vraie page HTML par une route
-- Afficher une donnée en sécurité avec <code v-pre>{{ }}</code>
+- Afficher une donnée en sécurité dans une page Blade
 - Boucler et conditionner l'affichage avec les directives
 
 <!--

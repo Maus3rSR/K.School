@@ -8,8 +8,8 @@ duration: 22 min
 # Route::resource et route model binding
 
 - Déclarer les sept routes d'une ressource en une ligne
-- Laisser Laravel charger le modèle avec le route model binding
-- Retrouver la convention dans `make:controller --resource`
+- Laisser Laravel charger le modèle depuis l'URL
+- Générer le squelette d'un contrôleur de ressource
 
 <!--
 Transition : le chapitre précédent a laissé une douleur — sept routes à la main, quatre findOrFail identiques. Laravel a une convention pour ça.

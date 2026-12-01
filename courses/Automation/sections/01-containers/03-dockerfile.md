@@ -7,9 +7,9 @@ duration: 45 min
 
 # Le Dockerfile
 
-- Écrire un Dockerfile : base, dépendances, code, démarrage
+- Écrire le Dockerfile d'une application : image de base, dépendances, code, démarrage
 - Comprendre pourquoi l'ordre des instructions pilote le cache
-- Faire tourner l'application dans un conteneur sur `excuses-net`
+- Faire tourner l'application dans un conteneur, connectée à sa base sur le réseau Docker
 
 <!--
 Durée (45 min) = slides (≈ 12 min) + démo flash (≈ 5 min : localhost → ECONNREFUSED, cache cassé) + « À vous » A3 (≈ 28 min : transposer à l'appli).

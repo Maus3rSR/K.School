@@ -7,8 +7,8 @@ duration: 43 min
 
 # La validation
 
-- Valider une requête avec `$request->validate()`
-- Afficher les erreurs et conserver la saisie avec `old()`
+- Valider les données reçues avant de les enregistrer
+- Afficher les erreurs sous les champs et conserver la saisie
 - Choisir les règles adaptées à chaque champ
 
 <!--

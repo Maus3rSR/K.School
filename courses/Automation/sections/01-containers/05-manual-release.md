@@ -7,9 +7,9 @@ duration: 55 min
 
 # Publier à la main
 
-- Pousser une image vers un registre (GHCR) avec un jeton d'accès
-- Passer `GIT_SHA` au build pour que `/version` identifie l'image
-- Déployer l'image sur Render, branchée sur Neon
+- Savoir quelle version exacte de l'application tourne en production
+- Publier une image sur GHCR avec un jeton d'accès
+- Déployer l'image sur Render, connectée à Neon
 
 <!--
 Durée (55 min) = slides (≈ 10 min) + démo flash GHCR/Render (≈ 6 min) + « À vous » A5 (≈ 39 min : PAT, push, paquet public, service Render, DATABASE_URL).
@@ -213,17 +213,15 @@ transition: slide-up | slide-down
 
 # Déployer sur Render, brancher Neon
 
-<Steps>
-
-**Render → New → Web Service → Existing Image** : collez l'URL `ghcr.io/<utilisateur>/excuses-as-a-service:<sha>`
-
-**Plan Free** : l'instance gratuite se met en veille après ~15 min sans trafic
-
-**Variable `DATABASE_URL`** : la chaîne Neon `postgres://…@….neon.tech/…?sslmode=require` — Neon exige SSL
-
-**Deploy** : Render tire l'image du registre et la lance — il ne construit rien
-
-</Steps>
+<Steps
+  :clicks="true"
+  :items="[
+    { title: 'Render → New → Web Service → Existing Image', desc: 'Collez l\'URL ghcr.io/&lt;utilisateur&gt;/excuses-as-a-service:&lt;sha&gt;' },
+    { title: 'Plan Free', desc: 'L\'instance gratuite se met en veille après ~15 min sans trafic' },
+    { title: 'Variable DATABASE_URL', desc: 'La chaîne Neon postgres://…@….neon.tech/…?sslmode=require — Neon exige SSL' },
+    { title: 'Deploy', desc: 'Render tire l\'image du registre et la lance — il ne construit rien' }
+  ]"
+/>
 
 <v-click>
 

@@ -7,8 +7,8 @@ duration: 21 min
 
 # Agrégats et classement
 
-- Compter et sommer sans charger les lignes : `count`, `sum`, `avg`, `max`
-- Construire le classement Campus Quest avec `withSum` / `withCount`
+- Compter et sommer en base sans charger les lignes
+- Construire le classement avec des totaux calculés par la base
 
 <!--
 Transition : le fil du jour annonce une page Classement. Un classement, c'est

@@ -9,7 +9,7 @@ duration: 22 min
 
 - Centraliser les règles dans une classe dédiée
 - Injecter la Form Request dans le contrôleur
-- Réutiliser les règles entre `store()` et `update()`
+- Réutiliser les règles de validation entre création et édition
 
 <!--
 Transition : la validation marche, mais elle est collée au contrôleur — et elle est recopiée entre store() et update(). On la sort.

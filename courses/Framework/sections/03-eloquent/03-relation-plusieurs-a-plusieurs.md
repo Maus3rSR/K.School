@@ -8,7 +8,7 @@ duration: 30 min
 # Relation plusieurs-à-plusieurs
 
 - Expliquer pourquoi une table pivot est nécessaire
-- Écrire la migration de la pivot et déclarer `belongsToMany`
+- Écrire la migration de la table pivot et déclarer la relation
 - Attacher, détacher et synchroniser les liens
 
 <!--

@@ -67,6 +67,8 @@ transition: slide-up
 # Concept spécifique
 ```
 
+**Objectifs du chapitre = le « Quoi »** (ce qu'on saura comprendre ou faire), pas le « Comment » (commandes, API, étapes du TP, méthode d'enseignement). Pas de sous-titre sur la slide `chapter`. Règle détaillée : skill `slides` (`references/composants.md`, layout `chapter`).
+
 ❌ Ancienne convention (ne plus l'utiliser) : H1 = titre du chapitre + sous-titre = concept.
 
 ### Principes Clés
@@ -132,6 +134,7 @@ Cette checklist ne remplace pas l'audit : en fin de tâche, lancer le skill `seq
 - [ ] Ordre slides = ordre du livecoding = ordre du TP, aucune dépendance vers une notion future
 - [ ] Chaque abstraction suit le problème qu'elle résout
 - [ ] Schéma animé pour chaque flux ou relation, un moment léger par chapitre (notes)
+- [ ] Objectifs de chapitre = « Quoi » (pas de code, d'étape de TP ni de méthode), pas de sous-titre
 - [ ] Marge ≥ 10 % sur la séance
 - [ ] Exemples concrets variés
 - [ ] Notes présentateur complètes

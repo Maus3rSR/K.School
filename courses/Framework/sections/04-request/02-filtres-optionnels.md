@@ -7,8 +7,8 @@ duration: 35 min
 
 # Les filtres optionnels
 
-- Lire les paramètres d'URL avec `Request::query()`
-- Enchaîner les filtres avec `when()`
+- Lire les paramètres d'URL transmis par l'utilisateur
+- Combiner plusieurs filtres optionnels
 - Construire le formulaire GET qui « se souvient » de la saisie
 
 <!--

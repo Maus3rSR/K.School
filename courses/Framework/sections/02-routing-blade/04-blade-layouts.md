@@ -8,7 +8,7 @@ duration: 30 min
 # Blade : les layouts
 
 - Factoriser le squelette commun des pages dans un layout
-- Remplir les emplacements du layout avec `@section`
+- Remplir les emplacements du layout depuis chaque page
 - Suivre l'assemblage : layout + page → HTML final
 
 <!--

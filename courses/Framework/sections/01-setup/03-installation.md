@@ -8,8 +8,8 @@ duration: 45 min
 # Installer Laravel avec Docker
 
 - Comprendre l'intérêt de Docker pour le développement Laravel
-- Expliquer ce que la commande `laravel.build` vient de faire
-- Démarrer l'environnement et piloter le projet avec Sail
+- Expliquer ce que l'installation a mis en place
+- Démarrer l'environnement et exécuter les commandes du projet avec Sail
 
 <!--
 Déroulé : slides (≈ 10 min) → démo guidée sur Campus Quest (≈ 5 min, LIVECODING.md étape a) → « À vous » : étapes A2 à A6 du README (≈ 25 min). Tag de rattrapage : `s1-ch3-installation`.

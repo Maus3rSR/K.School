@@ -7,8 +7,8 @@ duration: 17 min
 
 # Mesurer avec la Debugbar
 
-- Installer `fruitcake/laravel-debugbar` en dépendance de dev
-- Lire l'onglet Queries : nombre, durées, doublons
+- Installer la Debugbar en dépendance de développement
+- Lire les requêtes exécutées : nombre, durées, doublons
 - Mesurer un avant / après — le réflexe optimisation
 
 <!--

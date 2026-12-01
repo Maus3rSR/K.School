@@ -236,7 +236,7 @@ Répondez à ces questions **par écrit** dans `REPONSES.md` à la racine de vot
 
 ## Critères de réussite (socle)
 
-- [ ] Dépôt public créé depuis le modèle, `package.json` et `package-lock.json` compris
+- [ ] Dépôt public créé depuis le modèle, `package.json` et `package-lock.json` repérés et leur rôle compris
 - [ ] Réseau `excuses-net` + conteneur `db` (Postgres) opérationnels, vérifiés par un second conteneur (`select 1`)
 - [ ] `Dockerfile` écrit, image construite, appli conteneurisée répond (`/health`, `/version`, `/excuses/random`)
 - [ ] `DATABASE_URL` utilise `db:5432` (pas `localhost`) dans le conteneur

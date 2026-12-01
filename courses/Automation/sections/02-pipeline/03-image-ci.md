@@ -1,0 +1,236 @@
+---
+layout: chapter
+transition: slide-left | slide-right
+number: 03
+duration: 35 min
+---
+
+# Construire et publier depuis la CI
+
+- Publier une image de conteneur depuis la CI
+- Comprendre les droits du jeton automatique et des permissions
+- Choisir un tag traçable plutôt qu'une étiquette mobile
+
+<!--
+Durée (35 min) = slides (≈ 10 min) + démo flash (≈ 5 min : job image, tag latest vs sha, paquet GHCR) + « À vous » A3 (≈ 20 min).
+Le job image n'attend que les tests verts (needs:) et ne tourne que sur push main (if:).
+Node absent des postes : docker build/push s'exécutent dans le runner (Docker préinstallé sur ubuntu-latest).
+-->
+
+---
+transition: slide-up | slide-down
+---
+
+# Le build, encore une fois
+
+<v-click>
+
+La S1 a appris à construire l'image **à la main** : `docker build` → `tag` → `push`. Huit gestes, dont celui-ci.
+
+</v-click>
+
+<v-click>
+
+La CI sait déjà faire `npm run build`. Pourquoi pas `docker build` ? Parce que le runner a **Docker préinstallé** — il peut construire et pousser l'image exactement comme vous, sans que votre poste touche à quoi que ce soit.
+
+</v-click>
+
+<v-click>
+
+Un job `image` s'ajoute après `test` : **`needs: test`** — il n'attend que si les tests passent. Pas de test vert, pas d'image.
+
+</v-click>
+
+<v-click>
+
+Et **`if: github.event_name == 'push'`** : on ne publie une image que sur `main`, jamais sur une PR — sinon chaque proposition de changement remplirait le registre de brouillons.
+
+</v-click>
+
+<!--
+needs: = ordre et condition (le job attend ET exige le succès du précédent) ;
+if: = filtre d'événement (push main seulement). Deux mécanismes différents, tous deux nouveaux.
+-->
+
+---
+layout: two-cols-header
+layoutClass: gap-x-6
+transition: slide-up | slide-down
+---
+
+# S'authentifier auprès de GHCR
+
+::left::
+
+```yaml
+image:
+  needs: test
+  if: github.event_name == 'push'
+  runs-on: ubuntu-latest
+  permissions:
+    contents: read
+    packages: write
+  steps:
+    - uses: actions/checkout@v4
+    - name: Login to GHCR
+      run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+```
+
+<v-click>
+
+**`GITHUB_TOKEN`** : un jeton que GitHub fournit **automatiquement** à chaque workflow — pas de PAT à créer, pas de secret à gérer.
+
+</v-click>
+
+::right::
+
+<v-click>
+
+**`permissions: packages: write`** : le droit de **pousser** une image vers GHCR. Sans lui, le token est en lecture seule — `docker push` refuse.
+
+</v-click>
+
+<v-click>
+
+`--password-stdin` : le mot de passe arrive par l'entrée standard, **jamais en argument** — il n'apparaît pas dans `ps` ni dans les logs.
+
+</v-click>
+
+<v-click>
+
+C'est la même commande `docker login` qu'en S1, sauf que le mot de passe est un jeton éphémère du run.
+
+</v-click>
+
+<!--
+GITHUB_TOKEN = le secret le plus simple : fourni par GitHub, scopé au dépôt, expire avec le run.
+permissions: packages:write = le droit minimal pour pousser sur GHCR (règle du cours : secrets GitHub).
+-->
+
+---
+layout: two-cols-header
+layoutClass: gap-x-6
+transition: slide-up | slide-down
+---
+
+# `latest`… ou `sha-…` ?
+
+::left::
+
+```yaml
+- name: Build and push
+  run: |
+    IMAGE="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/excuses-as-a-service"
+    docker build -t "${IMAGE}:latest" .
+    docker push "${IMAGE}:latest"
+```
+
+<v-click>
+
+**`latest`** : une étiquette **mobile** — chaque build l'écrase. Dans un mois, impossible de savoir quelle image tourne : `latest` d'hier ou d'aujourd'hui ?
+
+</v-click>
+
+::right::
+
+```yaml
+TAG="sha-${GITHUB_SHA:0:7}"
+docker build \
+  --build-arg GIT_SHA="${GITHUB_SHA:0:7}" \
+  -t "${IMAGE}:${TAG}" .
+docker push "${IMAGE}:${TAG}"
+```
+
+<v-click>
+
+**`sha-…`** : une étiquette **figée** — `sha-1a2b3c4` = le commit `1a2b3c4`. Chaque image est **traçable** jusqu'au commit qui l'a produite.
+
+</v-click>
+
+<v-click>
+
+`GITHUB_SHA` = le sha du commit déclencheur ; `${GITHUB_SHA:0:7}` = les 7 premiers caractères — le même format que `git rev-parse --short HEAD` en S1.
+
+</v-click>
+
+<v-click>
+
+**Retour arrière = repointer sur un ancien `sha-…`** : l'image est toujours là, figée.
+
+</v-click>
+
+<!--
+DIVERSITÉ : la slide montre latest (l'exemple voisin simple) ; la consigne demande sha-… (l'artefact utile).
+GIT_SHA en build-arg → ENV dans l'image → /version l'affiche : la chaîne commit→image→version est vérifiable.
+-->
+
+---
+transition: slide-up | slide-down
+---
+
+# Le paquet GHCR, encore une fois
+
+<v-click>
+
+Le job `image` reproduit **exactement** le geste manuel de la S1 ch5 : `docker login` → `docker build` (avec `GIT_SHA`/`BUILD_DATE`) → `docker push` vers `ghcr.io/<owner>/excuses-as-a-service:<tag>`.
+
+</v-click>
+
+<v-click>
+
+Le paquet est **le même** qu'en S1 — déjà public, déjà lié au dépôt. La CI ajoute juste des tags `sha-…` à chaque merge sur `main`.
+
+</v-click>
+
+<v-click>
+
+`GITHUB_REPOSITORY_OWNER` = le propriétaire du dépôt ; `${…,,}` le met en minuscules — **GHCR exige des minuscules**, comme on l'a vu en S1 avec le nom d'image.
+
+</v-click>
+
+<v-click>
+
+Après le push, l'image est visible dans **Packages** du compte : `ghcr.io/<owner>/excuses-as-a-service` avec ses tags `sha-…`.
+
+</v-click>
+
+<!--
+Continuité S1 : même paquet, même image, même contrainte minuscules — la CI automatise le geste manuel.
+Le ${VAR,,} minuscules est un détail réel : les logins GitHub peuvent avoir des majuscules, GHCR non.
+-->
+
+---
+transition: slide-up | slide-down
+---
+
+# À vous : le job `image`
+
+<Exercise
+  title="Excuses-as-a-service — image depuis la CI"
+  duration="20 min" level="guidé"
+  :criteria="[
+    'Job image avec needs: test et if: github.event_name == push',
+    'permissions: packages: write sur le job',
+    'docker login ghcr.io avec secrets.GITHUB_TOKEN',
+    'docker build avec --build-arg GIT_SHA et tag sha-…',
+    'docker push du tag sha-… vers ghcr.io/<owner>/excuses-as-a-service'
+  ]"
+  :hints="[
+    'Reprenez les fragments des slides : needs:, if:, permissions:, le bloc docker login',
+    'IMAGE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/excuses-as-a-service — le ,, met en minuscules',
+    'TAG=sha-${GITHUB_SHA:0:7} — le sha court du commit, comme git rev-parse --short HEAD',
+    'docker build --build-arg GIT_SHA=${GITHUB_SHA:0:7} --build-arg BUILD_DATE=$(date -u +%Y-%m-%dT%H:%M:%SZ) — les mêmes ARG que le Dockerfile de la S1',
+    'Poussez sur main : le run test→image doit être vert, le tag sha-… visible dans Packages'
+  ]">
+
+**Consigne** : ajoutez un job `image` à `.github/workflows/ci.yml` : `needs: test`, `if: github.event_name == 'push'`, `permissions: packages: write`, `docker login` avec `secrets.GITHUB_TOKEN`, `docker build` avec `GIT_SHA`/`BUILD_DATE`, `docker push` du tag `sha-…`. Mergez une PR sur `main` : le job doit publier l'image.
+
+**Point de contrôle** : pipeline vert complet (test → image) sur `main` ; tag `sha-…` visible dans Packages ; `/version` de l'image CI affiche le bon sha. Palier de rattrapage : tag `reference` `s2-ch3-image-ci`.
+
+</Exercise>
+
+<!--
+Renvoie à l'étape A3.1-A3.2. Le squelette à trous donne needs:/if:/permissions:/docker login —
+l'étudiant écrit le build/push et le tag sha-….
+DIVERSITÉ : slide = latest, consigne = sha-… — l'étudiant doit choisir le bon tag, pas copier.
+-->

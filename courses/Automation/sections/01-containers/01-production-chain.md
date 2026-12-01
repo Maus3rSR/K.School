@@ -7,8 +7,8 @@ duration: 15 min
 
 # La chaîne de production
 
-- Créer son dépôt à partir du modèle Excuses-as-a-Service
-- `npm` en deux commandes, par analogie avec `deno task`
+- Décrire le chemin du code jusqu'à la production
+- Lancer l'application avec npm
 - Distinguer CI, CD et inspection continue
 
 <!--
@@ -18,10 +18,13 @@ Node n'est PAS installé chez les étudiants : npm start est une démo formateur
 -->
 
 ---
+layout: two-cols-header
 transition: slide-up | slide-down
 ---
 
 # « Ça marche sur ma machine »
+
+::left::
 
 <quote>
 
@@ -31,15 +34,19 @@ transition: slide-up | slide-down
 
 <v-click>
 
-C'est **l'excuse la plus entendue** des développeurs… et la plus coûteuse.
+C'est **l'excuse la plus entendue** des développeurs… et la plus coûteuse. La réponse historique : « alors on livre ta machine » — **c'est comme ça qu'est né Docker**.
 
 </v-click>
 
 <v-click>
 
-Aujourd'hui, on va la régler le compte : prendre une application qui « marche » et la faire marcher **partout** — puis **tout seul**, puis **sans casser la prod**.
+Aujourd'hui, on va changer de méthode : prendre une application qui « marche » et la faire marcher **partout** — puis **tout seul**, puis **sans casser la prod**.
 
 </v-click>
+
+::right::
+
+<img src="/works-on-my-machine.png" class="max-h-105 m-auto object-contain" />
 
 <!--
 Moment léger : l'appli sert des excuses de développeur ; celle-ci est la nôtre.
@@ -162,17 +169,16 @@ layout: default
 transition: slide-up | slide-down
 ---
 
-# Trois mots pour la suite
+# Et ensuite ? Des robots qui travaillent pour vous
 
-<Steps>
-
-**CI — Intégration continue** : à chaque modification, un robot vérifie automatiquement que tout tient (tests, build).
-
-**CD — Déploiement continu** : si la CI est verte, le robot met en ligne tout seul.
-
-**Inspection continue** : le robot scanne en permanence le code et l'image (failles, secrets) et bloque ce qui sent le problème.
-
-</Steps>
+<Steps
+  :clicks="true"
+  :items="[
+    { title: 'CI — Intégration continue', desc: 'À chaque modification, un robot vérifie automatiquement que tout tient (tests, build).', icon: '🔧' },
+    { title: 'CD — Déploiement continu', desc: 'Si la CI est verte, le robot met en ligne tout seul.', icon: '🚀' },
+    { title: 'Inspection continue', desc: 'Le robot scanne en permanence code et image (failles, secrets) et bloque ce qui sent le problème.', icon: '🛡️' }
+  ]"
+/>
 
 <v-click>
 
@@ -206,7 +212,7 @@ transition: slide-up | slide-down
   <div class="border rounded-xl p-6">
     <div class="text-3xl mb-2">🛡️</div>
     <div class="font-bold">S3 — Garde-fous</div>
-    <div class="text-sm opacity-70">Trivy, gitleaks,<br/>test de fumée,<br/>le Sabotage du vendredi 17h</div>
+    <div class="text-sm opacity-70">Trivy, gitleaks,<br/>test de fumée</div>
   </div>
 </div>
 
@@ -251,7 +257,7 @@ transition: slide-up | slide-down
   duration="5 min" level="guidé"
   :criteria="[
     'Dépôt public créé depuis le modèle IUT-Metz-Kevin/Excuses-as-a-Service',
-    'package.json et package-lock.json lus et compris',
+    'package.json et package-lock.json repérés, leur rôle compris',
     'Docker répond : docker version OK'
   ]"
   :hints="[

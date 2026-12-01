@@ -1,0 +1,16 @@
+export default [
+  { name: 'on:', desc: 'Déclencheur du workflow (push, pull_request…)', group: 'Déclencheur', seen: 's2-ch1' },
+  { name: 'jobs:', desc: 'Blocs de travail, un runner chacun', group: 'Structure', seen: 's2-ch1' },
+  { name: 'runs-on:', desc: 'La machine qui exécute le job (ubuntu-latest)', group: 'Structure', seen: 's2-ch1' },
+  { name: 'steps:', desc: 'Commandes ou actions dans un job', group: 'Structure', seen: 's2-ch1' },
+  { name: 'uses:', desc: 'Une action réutilisable (checkout, setup-node)', group: 'Étapes', seen: 's2-ch1' },
+  { name: 'run:', desc: 'Une commande shell libre sur le runner', group: 'Étapes', seen: 's2-ch1' },
+  { name: 'services:', desc: 'Conteneurs auxiliaires (Postgres) joints par localhost', group: 'Job', seen: 's2-ch2' },
+  { name: 'env:', desc: 'Variables d’environnement du job', group: 'Job', seen: 's2-ch2' },
+  { name: 'permissions:', desc: 'Droits du GITHUB_TOKEN (contents: read, packages: write)', group: 'Job', seen: 's2-ch3' },
+  { name: 'needs:', desc: 'Jobs à attendre avant de démarrer', group: 'Enchaînement', seen: 's2-ch3' },
+  { name: 'if:', desc: 'Condition d’exécution (github.event_name, failure())', group: 'Enchaînement', seen: 's2-ch3' },
+  { name: 'secrets.*', desc: 'Valeurs chiffrées injectées dans le run', group: 'Secrets', seen: 's2-ch4' },
+  { name: 'vars.*', desc: 'Variables non secrètes du dépôt', group: 'Secrets', seen: 's2-ch4' },
+  { name: 'github.*', desc: 'Contexte : sha, actor, repository, run_id…', group: 'Contexte', seen: 's2-ch3' },
+]

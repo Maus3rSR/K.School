@@ -126,8 +126,10 @@ defineProps({
 .exercise-hints {
   margin-top: 0.6rem;
   display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3rem 1.5rem;
 }
 .exercise-hint summary {
   cursor: pointer;

@@ -11,7 +11,7 @@ addons:
   - '@k.school/slidev-addon-ui'
 ---
 
-# Automation <em class="text-lg">(R5.Deploi.05)</em>
+# Automatisation
 Ça marche sur ma machine → ça marche partout
 
 ---

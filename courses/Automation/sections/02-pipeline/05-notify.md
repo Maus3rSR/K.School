@@ -9,7 +9,7 @@ duration: 15 min
 
 - Notifier l'équipe d'un déploiement ou d'un échec depuis la CI
 - Distinguer message de succès et message d'échec
-- Faire du salon Discord le tableau des déploiements
+- Suivre les déploiements dans le salon Discord de l'équipe
 
 <!--
 Durée (15 min) = slides (≈ 5 min) + démo flash (≈ 3 min : notify-ok succès, échec provoqué → notify-ko) + « À vous » A5 (≈ 7 min).

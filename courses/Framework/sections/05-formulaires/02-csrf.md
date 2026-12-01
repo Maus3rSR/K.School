@@ -7,8 +7,8 @@ duration: 13 min
 
 # Le jeton CSRF
 
-- Comprendre l'erreur 419 du chapitre précédent
 - Décrire l'attaque par requête intersite forgée
+- Comprendre pourquoi Laravel refuse un formulaire sans jeton (erreur 419)
 - Protéger chaque formulaire avec un jeton CSRF
 
 <!--
@@ -47,7 +47,7 @@ La slide suivante rejoue l'attaque pas à pas.
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
-objective: 2
+objective: 1
 ---
 
 # L'attaque, pas à pas
@@ -121,7 +121,7 @@ La parade : exiger une info que le site piégé ne peut PAS connaître — le je
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
-objective: 3
+objective: 2
 ---
 
 # Le jeton `_token`

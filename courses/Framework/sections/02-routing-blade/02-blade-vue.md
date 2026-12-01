@@ -8,7 +8,7 @@ duration: 35 min
 # Blade : la vue
 
 - Faire renvoyer une vraie page HTML par une route
-- Afficher une donnée en sécurité dans une page Blade
+- Afficher une donnée dans une page Blade, échappée automatiquement
 - Boucler et conditionner l'affichage avec les directives
 
 <!--
@@ -141,6 +141,7 @@ Le navigateur ne reçoit que du HTML : il ne sait pas que Blade existe.
 layout: two-cols-header
 layoutClass: gap-x-6
 transition: slide-up | slide-down
+objective: 2
 ---
 
 # Blade en un coup d'œil

@@ -1,6 +1,6 @@
 ---
 titleTemplate: "%s - Kevin UNFRICHT"
-title: "Automation — Le pipeline de bout en bout"
+title: "Automation : le pipeline de bout en bout"
 layout: cover
 background: https://cover.sli.dev?1
 highlighter: shiki

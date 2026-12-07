@@ -724,7 +724,7 @@ Pendant le « À vous », les apprenants peuvent revenir sur cette slide comme a
 
 ### Données
 
-Les éléments vivent dans `courses/<Cours>/references/<concept>.ts` (`export default [ ... ]`), un objet par élément :
+Les éléments sont définis dans `courses/<Cours>/references/<concept>.ts` (`export default [ ... ]`), un objet par élément :
 
 ```ts
 { name: 'Route::get()', desc: 'Répondre à une lecture (GET)', group: 'Déclarer', seen: 's2-ch1' }
@@ -761,6 +761,8 @@ Les éléments vivent dans `courses/<Cours>/references/<concept>.ts` (`export de
 
 ## Checklist finale — à passer sur chaque slide modifiée
 
+- [ ] **Théorie avant exemple** : la slide de théorie (et son schéma pour un flux) précède la première slide d'exemple de la notion ; une slide « config ↔ effet » relie chaque partie du code à ce qu'elle déclenche (skill `pedagogie`, « Théorie, schéma, exemple »)
+- [ ] **Rédaction** : verbes précis, pas de tiret cadratin comme ponctuation par défaut, pas de formule creuse (skill `pedagogie`, `redaction.md`)
 - [ ] **Backticks ≠ `<KeyTerm>`** : le code inline (backticks) est réservé au code qu'on tape — vérifier qu'**aucun concept n'est en backticks** et qu'**aucun code tapé n'est en gras ou dans `<KeyTerm>`** (deux visuels = deux rôles)
 - [ ] **Schéma + texte** : texte entièrement visible ; schéma large en pleine largeur avec texte dessous ; largeur constante entre les étapes d'un `<v-switch>`
 - [ ] **Conclusion d'une slide deux colonnes** : « Retenez… », synthèse ou règle valant pour toute la slide → slot `::bottom::` du layout `two-cols-bottom`, jamais empilée dans la colonne droite

@@ -1,6 +1,6 @@
 ---
 titleTemplate: "%s - Kevin UNFRICHT"
-title: "Automation — Conteneurs et chaîne de production"
+title: "Automation : conteneurs et chaîne de production"
 layout: cover
 background: https://cover.sli.dev?1
 highlighter: shiki

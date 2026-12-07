@@ -26,7 +26,7 @@ objective: 1
 
 <v-click>
 
-On sait lancer Postgres en conteneur. Maintenant : **containeriser l'application elle-même** — emporter Node, les dépendances et le code dans une image.
+On sait lancer Postgres en conteneur. Maintenant : **containeriser l'application elle-même**, c'est-à-dire emporter Node, les dépendances et le code dans une image.
 
 </v-click>
 
@@ -43,7 +43,7 @@ L'image obtenue contient **tout ce qu'il faut** pour démarrer : plus rien à in
 </v-click>
 
 <!--
-Accroche : la promesse du cours — « ça marche partout » commence par « tout est dans l'image ».
+Accroche : la promesse du cours. « Ça marche partout » commence par « tout est dans l'image ».
 -->
 
 ---
@@ -108,12 +108,12 @@ Express n'est **pas** dans Node : il faut l'installer. Le projet a alors un `pac
 
 <v-click>
 
-C'est **exactement** la situation de l'application Excuses-as-a-Service — avec une étape de compilation en plus.
+C'est **exactement** la situation de l'application Excuses-as-a-Service, avec une étape de compilation en plus.
 
 </v-click>
 
 <!--
-Le passage de hello.js (0 dep) à express (1 dep) motive package.json/package-lock.json/npm ci — sans montrer encore le Dockerfile de l'appli.
+Le passage de hello.js (0 dep) à express (1 dep) motive package.json/package-lock.json/npm ci, sans montrer encore le Dockerfile de l'appli.
 -->
 
 ---
@@ -141,25 +141,25 @@ CMD ["node", "server.js"]
 
 <div v-click="1">
 
-`FROM` — **partir d'une image existante** : `node:24-alpine` = Node 24 sur Alpine. `WORKDIR` fixe le dossier de travail.
+`FROM` : **partir d'une image existante**. `node:24-alpine` = Node 24 sur Alpine. `WORKDIR` fixe le dossier de travail.
 
 </div>
 
 <div v-click="2">
 
-`COPY package*.json` + `RUN npm ci` — copier **seulement** les fichiers de dépendances et les installer **strictement** depuis le lockfile.
+`COPY package*.json` + `RUN npm ci` : copier **seulement** les fichiers de dépendances et les installer **strictement** depuis le lockfile.
 
 </div>
 
 <div v-click="3">
 
-`COPY . .` — le reste du code source ; `EXPOSE` documente le port.
+`COPY . .` : le reste du code source ; `EXPOSE` documente le port.
 
 </div>
 
 <div v-click="4">
 
-`CMD` — la commande lancée au démarrage du conteneur.
+`CMD` : la commande lancée au démarrage du conteneur.
 
 </div>
 
@@ -185,7 +185,7 @@ objective: 1
 
 <v-click>
 
-`npm ci` installe **exactement** ce que dit `package-lock.json` — comme un `deno.lock`. Si `package.json` et le lock divergent, il **refuse** (erreur réelle ci-dessus).
+`npm ci` installe **exactement** ce que dit `package-lock.json`, comme un `deno.lock`. Si `package.json` et le lock divergent, il **refuse** (erreur réelle ci-dessus).
 
 </v-click>
 
@@ -197,7 +197,7 @@ objective: 1
 
 <!--
 Sorties réelles (express-demo). Analogie corrigée : le lock = deno.lock, pas « deno task ».
-Le package-lock.json fige les versions — c'est pour ça que COPY package*.json vient avant le code.
+Le package-lock.json fige les versions : c'est pour ça que COPY package*.json vient avant le code.
 -->
 
 ---
@@ -212,10 +212,10 @@ objective: 2
 ::left::
 
 <div class="flex flex-col gap-2 text-sm">
-  <div class="border rounded p-2 bg-green-900/30">① FROM node:24-alpine <span class="opacity-60">— toujours en cache</span></div>
-  <div class="border rounded p-2 bg-green-900/30">② COPY package*.json <span class="opacity-60">— change rarement</span></div>
-  <div class="border rounded p-2 bg-green-900/30">③ RUN npm ci <span class="opacity-60">— réutilisé tant que ② ne bouge pas</span></div>
-  <div class="border rounded p-2 bg-yellow-900/30">④ COPY . . <span class="opacity-60">— change à chaque commit</span></div>
+  <div class="border rounded p-2 bg-green-900/30">① FROM node:24-alpine <span class="opacity-60">: toujours en cache</span></div>
+  <div class="border rounded p-2 bg-green-900/30">② COPY package*.json <span class="opacity-60">: change rarement</span></div>
+  <div class="border rounded p-2 bg-green-900/30">③ RUN npm ci <span class="opacity-60">: réutilisé tant que ② ne bouge pas</span></div>
+  <div class="border rounded p-2 bg-yellow-900/30">④ COPY . . <span class="opacity-60">: change à chaque commit</span></div>
   <div class="border rounded p-2 bg-yellow-900/30">⑤ EXPOSE / CMD</div>
 </div>
 
@@ -254,7 +254,7 @@ objective: 2
 
 <div>
 
-**Ordre correct** — on modifie `server.js`, on rebuild :
+**Ordre correct** : on modifie `server.js`, puis on reconstruit :
 
 <Terminal
   title="--progress=plain" prompt="" :clicks="true"
@@ -267,7 +267,7 @@ objective: 2
 
 <div>
 
-**Ordre cassé** (`COPY . .` avant `npm ci`) — même modif :
+**Ordre cassé** (`COPY . .` avant `npm ci`), même modification :
 
 <Terminal
   title="--progress=plain" prompt="" :clicks="true"
@@ -288,7 +288,7 @@ objective: 2
 
 <!--
 Sorties réelles capturées (express-demo, --progress=plain). Durées réelles.
-Démo flash : montrer le Dockerfile, inverser les COPY, rebuild → npm ci rejoué, puis remettre.
+Démo flash : montrer le Dockerfile, inverser les COPY, rebuild → npm ci réexécuté, puis remettre dans l'ordre.
 -->
 
 ---
@@ -352,7 +352,7 @@ transition: slide-up | slide-down
 # À vous : l'application dans un conteneur
 
 <Exercise
-  title="Excuses-as-a-Service — Dockerfile"
+  title="Excuses-as-a-Service : Dockerfile"
   duration="28 min" level="guidé"
   :criteria="[
     'Dockerfile écrit : deps installées, code copié, build lancé, port exposé, bon CMD',
@@ -362,20 +362,20 @@ transition: slide-up | slide-down
   ]"
   :hints="[
     'Prédyez avant de lancer : que va afficher docker logs excuses si DATABASE_URL contient localhost ?',
-    'Parti du squelette à trous : il manque l’étape de build et le bon CMD — cherchez les scripts dans package.json',
+    'Parti du squelette à trous : il manque l’étape de build et le bon CMD. Cherchez les scripts dans package.json',
     'docker logs excuses montre l’erreur ; relisez la slide « localhost dans un conteneur »',
-    'Testez le cache : modifiez un commentaire dans src/, rebuild, regardez si npm ci est rejoué'
+    'Testez le cache : modifiez un commentaire dans src/, rebuild, regardez si npm ci est réexécuté'
   ]">
 
 **Où reprendre** : ouvrez `exercices/automation/01-containerize/README.md`, section « A3 — Le Dockerfile de l'application ». Point de départ : Postgres `db` qui tourne sur `excuses-net` (étape A2) ; le `Dockerfile` part d'un squelette à trous fourni dans la section.
 
-**Consigne** : écrivez le `Dockerfile` de l'application en partant du squelette (il manque l'étape de build et le bon `CMD` — voyez `package.json`), construisez l'image, lancez-la sur `excuses-net` avec la bonne `DATABASE_URL`. Faites répondre `/health`, `/version` et `/excuses/random`.
+**Consigne** : écrivez le `Dockerfile` de l'application à partir du squelette. Il manque l'étape de build et le bon `CMD` : voyez `package.json`. Construisez l'image, puis lancez-la sur `excuses-net` avec la bonne `DATABASE_URL`. Faites répondre `/health`, `/version` et `/excuses/random`.
 
 **Point de contrôle** : l'appli conteneurisée répond sur `localhost:3000`. Palier de rattrapage : tag `s1-ch3-dockerfile` de la branche `reference`.
 
 </Exercise>
 
 <!--
-Renvoie à l'étape A3 — transposition du pattern server.js à l'appli (étape build + dist/main en plus).
+Renvoie à l'étape A3 : transposition du pattern server.js à l'appli (étape build + dist/main en plus).
 C'est l'étape la plus longue de la séance : le Dockerfile + l'erreur localhost + le cache.
 -->

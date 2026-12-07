@@ -14,7 +14,7 @@ duration: 25 min
 <!--
 Durée (25 min) = slides (≈ 9 min) + démo flash (≈ 3 min : nginx, mariadb, curl par nom) + « À vous » A2 (≈ 13 min : postgres sur excuses-net, vérif par un 2e conteneur).
 Le quiz du ch1 est confirmé ici : la base tourne à côté de l'appli, dans un conteneur.
-Les exemples des slides (nginx, mariadb, curl) diffèrent de la pratique (postgres) — diversité des étapes.
+Les exemples des slides (nginx, mariadb, curl) diffèrent de la pratique (postgres) : diversité des étapes.
 -->
 
 ---
@@ -34,7 +34,7 @@ Un **modèle en lecture seule** qui décrit tout ce qu'il faut pour exécuter un
 
 <Definition term="Running container">
 
-Une **instance en cours d'exécution** de cette image — un processus isolé, avec son propre système de fichiers et son propre réseau.
+Une **instance en cours d'exécution** de cette image : un processus isolé, avec son propre système de fichiers et son propre réseau.
 
 </Definition>
 
@@ -72,9 +72,9 @@ import imageConteneurSteps from '/references/image-conteneur'
 />
 
 <!--
-Démontre <ModelInstances> : l'état de l'animation est une fonction pure du nombre de clics ($clicks) — avancer ou reculer recalcule tout, sans minuteur ni boutons. 8 clics ≈ 1 min de slides en plus.
-Commandes affichées sous la légende : docker run est vu juste après ; stop/start/rm/exec sont montrés ici en avant-première puis détaillés dans « Le cycle de vie » — ne pas s'y attarder.
-Fil conducteur : l'analogie moule/tartes — les fichiers restent chez l'instance, l'image ne change jamais.
+Démontre <ModelInstances> : l'état de l'animation est une fonction pure du nombre de clics ($clicks) ; avancer ou reculer recalcule tout, sans minuteur ni boutons. 8 clics ≈ 1 min de slides en plus.
+Commandes affichées sous la légende : docker run est vu juste après ; stop/start/rm/exec sont montrés ici en avant-première puis détaillés dans « Le cycle de vie ». Ne pas s'y attarder.
+Fil conducteur : l'analogie moule/tartes. Les fichiers restent chez l'instance, l'image ne change jamais.
 -->
 
 ---
@@ -102,10 +102,10 @@ Une seule commande : **télécharge l'image** (si absente), **crée** le contene
 
 <v-click>
 
-- `-d` — détaché (lance en arrière-plan)
-- `-p 8080:80` — port **publié** : `8080` sur votre machine → `80` dans le conteneur
-- `--name web` — nom lisible pour `docker stop`, `docker logs`…
-- `--rm` — le conteneur est supprimé à l'arrêt
+- `-d` : détaché (lance en arrière-plan)
+- `-p 8080:80` : port **publié**, `8080` sur votre machine → `80` dans le conteneur
+- `--name web` : nom lisible pour `docker stop`, `docker logs`…
+- `--rm` : le conteneur est supprimé à l'arrêt
 
 </v-click>
 
@@ -188,7 +188,7 @@ Sans `-e`, le conteneur démarre… mais sans mot de passe ni base : il ne sait 
 </div>
 
 <!--
-Sortie réelle (env de mariadb:11). L'exemple est MariaDB exprès : la pratique utilise Postgres (POSTGRES_PASSWORD, POSTGRES_DB) — l'étudiant lit la page Docker Hub.
+Sortie réelle (env de mariadb:11). L'exemple est MariaDB exprès : la pratique utilise Postgres (POSTGRES_PASSWORD, POSTGRES_DB), donc l'étudiant lit la page Docker Hub.
 -->
 
 ---
@@ -221,19 +221,19 @@ Par défaut, **deux conteneurs ne se voient pas**. Il faut un **réseau Docker**
 
 <div v-click="2">
 
-Sur un réseau, on joint un conteneur par **son nom** : `http://web` résout vers le conteneur `web` — le DNS de Docker fait le travail.
+Sur un réseau, on joint un conteneur par **son nom** : `http://web` résout vers le conteneur `web`, car le DNS de Docker traduit le nom en adresse.
 
 </div>
 
 <div v-click="3">
 
-`localhost` dans un conteneur, c'est **le conteneur lui-même** — on y reviendra au chapitre 3, c'est la panne la plus célèbre de Docker.
+`localhost` dans un conteneur, c'est **le conteneur lui-même**. On y reviendra au chapitre 3 : c'est la panne la plus célèbre de Docker.
 
 </div>
 
 <!--
 Démo flash : nginx web sur demo-net + curlimages/curl http://web → page nginx (nom résolu).
-Le piège localhost est annoncé ici, provoqué au ch3 — ne pas le résoudre maintenant.
+Le piège localhost est annoncé ici, provoqué au ch3 : ne pas le résoudre maintenant.
 -->
 
 ---
@@ -260,7 +260,7 @@ Le second conteneur (`curlimages/curl`, sans port publié) demande `http://web` 
 
 <v-click>
 
-Aucun port publié, aucun `localhost` : la communication reste **à l'intérieur du réseau Docker** — c'est ce qu'on veut pour une base de données.
+Aucun port publié, aucun `localhost` : la communication reste **à l'intérieur du réseau Docker**. C'est ce qu'on veut pour une base de données.
 
 </v-click>
 
@@ -276,7 +276,7 @@ transition: slide-up | slide-down
 # À vous : Postgres tourne sur `excuses-net`
 
 <Exercise
-  title="Excuses-as-a-Service — base en conteneur"
+  title="Excuses-as-a-Service : base en conteneur"
   duration="13 min" level="guidé"
   :criteria="[
     'Réseau excuses-net créé',
@@ -289,11 +289,11 @@ transition: slide-up | slide-down
     'Vérification : docker run --rm --network excuses-net postgres:16-alpine psql &quot;postgres://…@db:5432/excuses&quot; -c &quot;select 1&quot;'
   ]">
 
-**Où reprendre** : ouvrez `exercices/automation/01-containerize/README.md`, section « A2 — Postgres en conteneur ». Point de départ : votre dépôt de l'étape A1 (état du modèle `main` — pas de tag `reference` pour les chapitres 1-2).
+**Où reprendre** : ouvrez `exercices/automation/01-containerize/README.md`, section « A2 — Postgres en conteneur ». Point de départ : votre dépôt de l'étape A1 (état du modèle `main`, sans tag `reference` pour les chapitres 1-2).
 
-**Consigne** : créez le réseau `excuses-net`, lancez un Postgres en conteneur nommé `db` dessus (les variables d'initialisation sont sur la page Docker Hub de `postgres`), puis **vérifiez-le depuis un second conteneur** qui le joint par son nom — pas depuis votre machine.
+**Consigne** : créez le réseau `excuses-net` et lancez dessus un Postgres en conteneur nommé `db`. Les variables d'initialisation sont sur la page Docker Hub de `postgres`. Puis **vérifiez-le depuis un second conteneur** qui le joint par son nom, et non depuis votre machine.
 
-**Point de contrôle** : `psql … -c "select 1"` depuis un second conteneur répond `1`. Palier de rattrapage : état du modèle `main` (aucun tag — les chapitres 1-2 n'en ont pas).
+**Point de contrôle** : `psql … -c "select 1"` depuis un second conteneur répond `1`. Palier de rattrapage : état du modèle `main` (les chapitres 1-2 n'ont pas de tag).
 
 </Exercise>
 

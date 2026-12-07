@@ -26,6 +26,6 @@ layoutClass: gap-x-6
 <TermCard term="Running container" translation="(Conteneur en cours)" definition="Instance en cours d'exécution d'une image, isolée de l'hôte" />
 
 <!--
-Termes centraux : conteneur (l'instance) vs image (le moule) — la distinction structure tout le chapitre 2.
+Termes centraux : conteneur (l'instance) ou image (le moule). Cette distinction organise tout le chapitre 2.
 « Container image » et « Running container » sont le vocabulaire officiel Docker.
 -->

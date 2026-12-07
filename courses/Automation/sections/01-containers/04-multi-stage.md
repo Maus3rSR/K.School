@@ -38,13 +38,13 @@ objective: 1
 
 <v-click>
 
-L'image finale embarque : le code compilé, les **dépendances de prod**… et tout le reste — compilateur TypeScript, outillage de build, dépendances de dev, cache npm.
+L'image finale embarque le code compilé, les **dépendances de prod**… et tout le reste : compilateur TypeScript, outillage de build, dépendances de dev, cache npm.
 
 </v-click>
 
 <!--
-Chiffres réels mesurés sur l'appli (contextes propres). Le « >1 Go » est la variante avec node_modules — à confirmer au test à blanc.
-Pourquoi la taille compte : push GHCR, téléchargement Render, surface d'attaque — slides suivantes.
+Chiffres réels mesurés sur l'appli (contextes propres). Le « >1 Go » est la variante avec node_modules, à confirmer au test à blanc.
+Pourquoi la taille compte : push GHCR, téléchargement Render, surface d'attaque (slides suivantes).
 -->
 
 ---
@@ -73,7 +73,7 @@ flowchart TD
 
 <div v-click="1">
 
-On nomme la première étape `AS build` : elle installe **tout** (devDeps comprises) et compile — puis elle est **jetée**.
+On nomme la première étape `AS build` : elle installe **tout** (devDeps comprises) et compile, puis elle est **jetée**.
 
 </div>
 
@@ -90,7 +90,7 @@ L'image finale = base + deps prod + `dist/` : le compilateur et les outils de bu
 </div>
 
 <!--
-Le schéma est la clé : l'étape build n'apparaît JAMAIS dans l'image finale — seules ses sorties (dist/) sont copiées.
+Le schéma est la clé : l'étape build n'apparaît JAMAIS dans l'image finale, seules ses sorties (dist/) sont copiées.
 -->
 
 ---
@@ -148,7 +148,7 @@ node_modules
 
 <v-click>
 
-`docker build` envoie **tout le dossier** au démon comme *contexte* — y compris `node_modules`, `dist`, `.git`, et pire : `.env` avec ses secrets.
+`docker build` envoie **tout le dossier** au démon comme *contexte*, y compris `node_modules`, `dist`, `.git`, et pire : `.env` avec ses secrets.
 
 </v-click>
 
@@ -197,18 +197,18 @@ Chaque instruction du Dockerfile = une **couche**. `docker history` les liste av
 
 <div v-click="2">
 
-L'image naïve garde `npm ci` **complet** (devDeps : Jest, ESLint, TypeScript…) ; la multi-étapes ne garde que `--omit=dev` — d'où l'écart de taille.
+L'image naïve garde `npm ci` **complet** (devDeps : Jest, ESLint, TypeScript…) ; la multi-étapes ne garde que `--omit=dev`, d'où l'écart de taille.
 
 </div>
 
 <div v-click="3">
 
-`USER node` : le conteneur tourne en utilisateur non-root — un principe de moindre privilège qu'on vérifie avec `docker exec excuses whoami` → `node`.
+`USER node` : le conteneur tourne en utilisateur non-root (principe du moindre privilège), ce qu'on vérifie avec `docker exec excuses whoami` → `node`.
 
 </div>
 
 <!--
-Sortie réelle (docker history excuses-ch4). whoami→node vérifié en vrai.
+Sortie réelle (docker history excuses-ch4). whoami→node vérifié sur une exécution réelle.
 Démo flash : docker images avant/après + docker history + docker exec whoami.
 -->
 
@@ -237,7 +237,7 @@ transition: slide-up | slide-down
 # À vous : l'image allégée
 
 <Exercise
-  title="Excuses-as-a-Service — multi-étapes"
+  title="Excuses-as-a-Service : multi-étapes"
   duration="19 min" level="guidé"
   :criteria="[
     'Dockerfile réécrit en 2 étapes (build puis runtime)',

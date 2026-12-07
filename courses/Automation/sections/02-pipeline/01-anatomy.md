@@ -18,37 +18,52 @@ Node absent des postes : tout se passe sur github.com (éditeur web ou git pour 
 -->
 
 ---
+layout: two-cols-bottom
+class: '!grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-x-6'
 transition: slide-up | slide-down
 ---
 
-# Huit commandes, à chaque fois
+# À la main, puis par un robot
+
+::left::
+
+**En S1, à la main, à chaque commit**
+
+<Steps
+  direction="vertical" :clicks="true"
+  :items="[
+    { title: 'Construire', desc: 'docker build, docker tag' },
+    { title: 'Publier', desc: 'docker login, docker push vers GHCR' },
+    { title: 'Déployer', desc: 'lancer le déploiement sur Render' },
+    { title: 'Vérifier et prévenir', desc: 'curl /version, puis un message à l\'équipe' }
+  ]"
+/>
+
+::right::
+
+**En S2, par le pipeline, à chaque push**
+
+<Steps
+  direction="vertical" :clicks="true"
+  :items="[
+    { title: 'test', desc: 'le robot vérifie d\'abord que le code est bon', icon: '🧪' },
+    { title: 'image', desc: 'il construit et publie l\'image', icon: '📦' },
+    { title: 'deploy', desc: 'il déploie et attend la bonne version', icon: '🚀' },
+    { title: 'notify', desc: 'il prévient l\'équipe', icon: '💬' }
+  ]"
+/>
+
+::bottom::
 
 <v-click>
 
-La S1 a produit une chaîne complète — et **huit gestes manuels** à rejouer à chaque commit :
-
-</v-click>
-
-<v-click>
-
-`docker build` → `docker tag` → `docker push` → deploy hook → vérifier `/version` → prévenir l'équipe.
-
-</v-click>
-
-<v-click>
-
-Un robot peut faire ça. Mieux : **le robot vérifie d'abord que le code est bon** — avant même de construire quoi que ce soit.
-
-</v-click>
-
-<v-click>
-
-C'est le **pipeline** : un enchaînement d'étapes déclenché par un événement, exécuté sur une machine louée.
+Le **pipeline** : un enchaînement d'étapes déclenché par un événement (un push, une PR), exécuté sur une machine louée. Il refait les mêmes gestes, plus une vérification que la S1 n'avait pas : les tests.
 
 </v-click>
 
 <!--
-Rappel S1 ch5 : la douleur finale = compter les commandes faites à la main.
+Rappel S1 ch5 : la douleur finale = compter les commandes faites à la main (8 en tout, regroupées ici en 4 gestes).
+Colonne gauche puis colonne droite : chaque geste manuel a son job, sauf « test », qui est nouveau.
 Le pipeline répond : tests → image → déploiement → notification, sans main humaine.
 -->
 
@@ -69,10 +84,10 @@ Un fichier YAML dans `.github/workflows/` qui décrit des jobs exécutés par Gi
 
 <v-click>
 
-- **`on:`** — le déclencheur : `push`, `pull_request` (une **PR** = une proposition de changement à fusionner, chapitre 2)…
-- **`jobs:`** — les blocs de travail, chacun sur sa machine
-- **`steps:`** — les commandes dans un job
-- **`runs-on:`** — le **runner** : la machine Ubuntu louée par GitHub
+- **`on:`** : le déclencheur, `push`, `pull_request` (une **PR** = une proposition de changement à fusionner, chapitre 2)…
+- **`jobs:`** : les blocs de travail, chacun sur sa machine
+- **`steps:`** : les commandes d'un job
+- **`runs-on:`** : le **runner**, la machine Ubuntu louée par GitHub
 
 </v-click>
 
@@ -90,23 +105,27 @@ flowchart TD
 
 <v-click>
 
-Le runner est **jetable** : il naît pour le job, meurt après. Rien n'y persiste — tout est dans le dépôt.
+Le runner est **jetable** : il est créé pour le job et détruit après. Rien n'y est conservé : tout ce qui compte est dans le dépôt.
 
 </v-click>
 
 <!--
 Schéma animé : l'événement déclenche, GitHub attribue un runner, les steps s'exécutent, les logs restent.
-Point clé : le runner n'est PAS le poste de l'étudiant ni le serveur de prod — c'est une VM éphémère.
+Point clé : le runner n'est PAS le poste de l'étudiant ni le serveur de prod, c'est une VM éphémère.
 -->
 
 ---
+layout: two-cols-bottom
+class: '!grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-x-6'
 transition: slide-up | slide-down
 objective: 2
 ---
 
 # Le plus petit workflow qui existe
 
-```yaml
+::left::
+
+```yaml {all|4|6-8|9-10}
 # .github/workflows/ci.yml
 name: hello
 
@@ -119,17 +138,29 @@ jobs:
       - run: echo "Hello depuis GitHub Actions"
 ```
 
-<v-click>
+::right::
 
-Poussé sur le dépôt, ce fichier crée un onglet **Actions** : chaque `push` lance un **run**, qui affiche ses jobs, ses étapes et ses **logs**.
+<div v-click="1">
 
-</v-click>
+`on: push` → **l'événement**. Chaque push sur le dépôt lance un **run**, visible dans l'onglet **Actions**.
 
-<v-click>
+</div>
+
+<div v-click="2">
+
+`jobs:` et `runs-on:` → **un job, un runner**. GitHub démarre une machine Ubuntu neuve pour ce job.
+
+</div>
+
+<div v-click="3">
+
+`run:` → **une étape**. La commande s'exécute sur le runner et sa sortie s'affiche dans les **logs** du run.
+
+</div>
+
+::bottom::
 
 Un workflow = un fichier. Un job = un runner. Une étape = une commande ou une **action**.
-
-</v-click>
 
 <!--
 Exemple VOISIN de la pratique : celui-ci se déclenche sur push et dit bonjour ;
@@ -159,8 +190,8 @@ steps:
 
 <v-click>
 
-- **`uses:`** — une **action** : un morceau de workflow réutilisable (checkout clone le dépôt, setup-node installe Node)
-- **`run:`** — une commande shell libre, exécutée telle quelle sur le runner
+- **`uses:`** : une **action**, un morceau de workflow réutilisable (checkout clone le dépôt, setup-node installe Node)
+- **`run:`** : une commande shell libre, exécutée telle quelle sur le runner
 
 </v-click>
 
@@ -168,13 +199,13 @@ steps:
 
 <v-click>
 
-**Cette séance, deux actions seulement** : `actions/checkout` et `actions/setup-node`. Tout le reste s'écrit en `run:` — `docker login`, `docker build`, `curl`…
+**Cette séance, deux actions seulement** : `actions/checkout` et `actions/setup-node`. Tout le reste s'écrit en `run:` (`docker login`, `docker build`, `curl`…).
 
 </v-click>
 
 <v-click>
 
-Pourquoi si restrictif ? Une action tierce exécute du code sur votre runner avec vos secrets. On apprendra à les évaluer — et à les épingler — à la séance 3.
+Pourquoi si restrictif ? Une action tierce exécute du code sur votre runner avec vos secrets. On apprendra à les évaluer et à les épingler à la séance 3.
 
 </v-click>
 
@@ -195,14 +226,14 @@ objective: 3
   :items="[
     { title: 'github.com → votre dépôt → onglet Actions', desc: 'La liste des runs, un par événement' },
     { title: 'Ouvrir un run', desc: 'Les jobs en haut (✓ vert / ✗ rouge / en cours), les étapes en dessous' },
-    { title: 'Cliquer une étape', desc: 'Le log complet — chaque commande et sa sortie, comme un terminal' },
+    { title: 'Cliquer une étape', desc: 'Le log complet : chaque commande et sa sortie, comme dans un terminal' },
     { title: 'Annotation en haut du job', desc: 'La première erreur est résumée (ex. « Invalid workflow file »)' }
   ]"
 />
 
 <v-click>
 
-Un run **rouge** n'est pas une catastrophe : c'est le pipeline qui fait son travail — il a refusé un changement cassé. On regarde le log, on corrige, on repousse.
+Un run **rouge** n'est pas une catastrophe. Le pipeline a fait son travail : il a refusé un changement cassé. On lit le log, on corrige, on pousse à nouveau.
 
 </v-click>
 
@@ -218,7 +249,7 @@ transition: slide-up | slide-down
 # À vous : un workflow sur les PR
 
 <Exercise
-  title="Excuses-as-a-Service — workflow sur pull_request"
+  title="Excuses-as-a-Service : workflow sur pull_request"
   duration="15 min" level="guidé"
   :criteria="[
     'Fichier .github/workflows/ci.yml créé sur une branche',
@@ -229,7 +260,7 @@ transition: slide-up | slide-down
   :hints="[
     'Sur github.com : votre dépôt → Add file → Create new file → .github/workflows/ci.yml, ou git en local',
     'Reprenez la structure de la slide « plus petit workflow » : on:, jobs:, runs-on:, steps:',
-    'actions/setup-node avec node-version: 24 installe Node sur le runner — c’est lui qui a Node, pas votre poste',
+    'actions/setup-node avec node-version: 24 installe Node sur le runner : c’est lui qui a Node, pas votre poste',
     'Lancez le workflow en ouvrant une pull request depuis votre branche'
   ]">
 
@@ -244,5 +275,5 @@ transition: slide-up | slide-down
 <!--
 Renvoie à l'étape A1.1-A1.3 de la Partie A.
 Différence clé avec la slide : déclencheur pull_request (pas push) et contenu node --version (pas echo).
-L'échec d'indentation est provoqué par l'étudiant — annoncé, pas un point de contrôle « pipeline vert ».
+L'échec d'indentation est provoqué par l'étudiant : annoncé, ce n'est pas un point de contrôle « pipeline vert ».
 -->

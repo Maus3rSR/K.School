@@ -1,6 +1,6 @@
 ---
 name: sequencing-audit
-description: Audit de l'enchaînement des notions d'un cours K.School (aucune notion utilisée avant d'être introduite, ordre slides / démo / exercice, renvois, cohérence avec la solution, budget). Invoquer à la fin de toute création ou modification sous courses/, exercices/ ou scenarios/, et quand on demande de vérifier ou critiquer une séance.
+description: Audit de l'enchaînement des notions d'un cours K.School (aucune notion utilisée avant d'être introduite, ordre slides / démo / exercice, théorie avant exemple, renvois, cohérence avec la solution, budget, qualité du français). Invoquer à la fin de toute création ou modification sous courses/, exercices/ ou scenarios/, et quand on demande de vérifier ou critiquer une séance.
 ---
 
 # Audit de séquencement
@@ -55,12 +55,18 @@ Cet inventaire est la base de tous les contrôles ; il n'est pas recopié en ent
 | U7 | **Promesses tenues** : ce qu'annoncent le titre et les objectifs d'un chapitre (slide `chapter`) est effectivement enseigné dans le chapitre. Une notion promise jamais traitée est un défaut, même si rien ne l'utilise ensuite. Un chapitre explicitement marqué « TODO » / « en cours » est signalé une seule fois en *mineur*, pas notion par notion. |
 | U8 | **Objectifs = « Quoi »** : chaque slide `chapter` a 2 à 4 objectifs en verbes d'action qui disent ce qu'on saura comprendre ou faire, sans identifiant technique en code (API, commande, chemin, paquet), sans étape de TP (« Créer son dépôt… ») ni méthode pédagogique (« par analogie avec… »), et sans sous-titre. Règle : skill `slides` (`references/composants.md`). Classé *mineur* ; lister chaque objectif fautif avec sa reformulation proposée. |
 | U9 | **Couverture des objectifs** : chaque puce d'objectif d'une slide `chapter` est servie par au moins une slide du chapitre (celles qui portent `objective: N` ou, à défaut, une slide dont le contenu l'enseigne) ou par l'exercice « À vous » du chapitre (pratique réelle de l'objectif) ; un `objective: N` inexistant ou une slide annotée dont le contenu ne sert pas la puce N est un défaut. Classé *mineur* ; un objectif jamais servi relève aussi de U7. |
+| U10 | **Théorie avant exemple** : pour chaque notion, une slide de théorie (ce que c'est, à quoi ça sert, sans le code du fil rouge) précède sa première slide d'exemple ; un concept de flux ou de relation a son schéma (animé) dans cette théorie ; une notion écrite en code ou en configuration a, si possible, une slide « config ↔ effet ». Règle : skill `pedagogie`, « Théorie, schéma, exemple ». Classé *mineur* ; pour chaque notion concernée, proposer la slide ou le schéma manquant. |
+| U11 | **Rédaction** : le texte visible et les notes respectent `pedagogie/redaction.md` (R1 verbes précis, R2 tiret cadratin, R3 formules creuses, R4 une idée par phrase, R5 typographie, R6 termes anglais constants). Classé *mineur* ; lister chaque phrase fautive avec sa reformulation. |
 
 **U2 en pratique** : lister tous les renvois sur tous les artefacts de la séance, puis vérifier chaque occurrence une par une (le chapitre cité enseigne-t-il bien ce qu'on lui attribue ?) :
 
 ```bash
 grep -rniE 'chap(itre)?\.? ?[0-9]+|séance ?[0-9]+|\bS[0-9]+\b|ch[0-9]+|plus haut|précédent' <artefacts>
 ```
+
+**U11 en pratique** : partir du contrôle rapide de `redaction.md` (`grep -nE '\bvi(t|vent)\b|—|C.est le cœur|\b(supporte|adresse|impacte)'`), puis relire chaque slide pour R3 et R4, que le grep ne voit pas. Ne pas signaler le code, les sorties de commande ni les citations.
+
+**U10 et U11 s'appliquent aussi aux anciens cours** (niveau 1, sans profil) : un audit demandé sur une séance ancienne les inclut.
 
 Les **notes du présentateur** sont auditées pour U2 et U4 (un renvoi ou une affirmation fausse trompe le formateur) ; leurs défauts sont *mineurs*.
 
@@ -109,6 +115,8 @@ N'exécuter que les contrôles dont la clé est renseignée dans le profil (vale
 
 ### Mineurs
 - [U2] …
+- [U10] « Deux conteneurs qui se parlent » (`…/02-image-conteneur.md:180`) montre le réseau du fil rouge sans slide de théorie sur le réseau Docker ; proposer : …
+- [U11] `…/04-cd.md:147` « elle vit dans Render » → « elle est définie dans les variables du service Render »
 
 ### Suggestions
 - …

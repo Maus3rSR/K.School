@@ -32,19 +32,19 @@ La S1 a appris à construire l'image **à la main** : `docker build` → `tag` �
 
 <v-click>
 
-La CI sait déjà faire `npm run build`. Pourquoi pas `docker build` ? Parce que le runner a **Docker préinstallé** — il peut construire et pousser l'image exactement comme vous, sans que votre poste touche à quoi que ce soit.
+La CI sait déjà faire `npm run build`. Pourquoi pas `docker build` ? Parce que le runner a **Docker préinstallé**. Il construit et pousse l'image exactement comme vous, sans que votre poste intervienne.
 
 </v-click>
 
 <v-click>
 
-Un job `image` s'ajoute après `test` : **`needs: test`** — il n'attend que si les tests passent. Pas de test vert, pas d'image.
+Un job `image` s'ajoute après `test` : **`needs: test`**. Il attend la fin de `test` et ne démarre que si les tests passent : pas de test vert, pas d'image.
 
 </v-click>
 
 <v-click>
 
-Et **`if: github.event_name == 'push'`** : on ne publie une image que sur `main`, jamais sur une PR — sinon chaque proposition de changement remplirait le registre de brouillons.
+Et **`if: github.event_name == 'push'`** : on ne publie une image que sur `main`, jamais sur une PR. Sinon, chaque proposition de changement remplirait le registre de brouillons.
 
 </v-click>
 
@@ -80,7 +80,7 @@ image:
 
 <v-click>
 
-**`GITHUB_TOKEN`** : un jeton que GitHub fournit **automatiquement** à chaque workflow — pas de PAT à créer, pas de secret à gérer.
+**`GITHUB_TOKEN`** : un jeton que GitHub fournit **automatiquement** à chaque workflow. Pas de PAT à créer, pas de secret à configurer.
 
 </v-click>
 
@@ -88,13 +88,13 @@ image:
 
 <v-click>
 
-**`permissions: packages: write`** : le droit de **pousser** une image vers GHCR. Sans lui, le token est en lecture seule — `docker push` refuse.
+**`permissions: packages: write`** : le droit de **pousser** une image vers GHCR. Sans lui, le token est en lecture seule et `docker push` est refusé.
 
 </v-click>
 
 <v-click>
 
-`--password-stdin` : le mot de passe arrive par l'entrée standard, **jamais en argument** — il n'apparaît pas dans `ps` ni dans les logs.
+`--password-stdin` : le mot de passe arrive par l'entrée standard, **jamais en argument**, donc il n'apparaît ni dans `ps` ni dans les logs.
 
 </v-click>
 
@@ -130,7 +130,7 @@ objective: 3
 
 <v-click>
 
-**`latest`** : une étiquette **mobile** — chaque build l'écrase. Dans un mois, impossible de savoir quelle image tourne : `latest` d'hier ou d'aujourd'hui ?
+**`latest`** : une étiquette **mobile**, que chaque build déplace sur la nouvelle image. Dans un mois, impossible de savoir quelle image tourne : `latest` d'hier ou d'aujourd'hui ?
 
 </v-click>
 
@@ -146,13 +146,13 @@ docker push "${IMAGE}:${TAG}"
 
 <v-click>
 
-**`sha-…`** : une étiquette **figée** — `sha-1a2b3c4` = le commit `1a2b3c4`. Chaque image est **traçable** jusqu'au commit qui l'a produite.
+**`sha-…`** : une étiquette **figée**. `sha-1a2b3c4` correspond au commit `1a2b3c4`. Chaque image est **traçable** jusqu'au commit qui l'a produite.
 
 </v-click>
 
 <v-click>
 
-`GITHUB_SHA` = le sha du commit déclencheur ; `${GITHUB_SHA:0:7}` = les 7 premiers caractères — le même format que `git rev-parse --short HEAD` en S1.
+`GITHUB_SHA` = le sha du commit déclencheur ; `${GITHUB_SHA:0:7}` = les 7 premiers caractères, le même format que `git rev-parse --short HEAD` en S1.
 
 </v-click>
 
@@ -182,13 +182,13 @@ Le job `image` reproduit **exactement** le geste manuel de la S1 ch5 : `docker l
 
 <v-click>
 
-Le paquet est **le même** qu'en S1 — déjà public, déjà lié au dépôt. La CI ajoute juste des tags `sha-…` à chaque merge sur `main`.
+Le paquet est **le même** qu'en S1 : déjà public, déjà lié au dépôt. La CI ajoute juste des tags `sha-…` à chaque merge sur `main`.
 
 </v-click>
 
 <v-click>
 
-`GITHUB_REPOSITORY_OWNER` = le propriétaire du dépôt ; `${…,,}` le met en minuscules — **GHCR exige des minuscules**, comme on l'a vu en S1 avec le nom d'image.
+`GITHUB_REPOSITORY_OWNER` = le propriétaire du dépôt ; `${…,,}` le met en minuscules, car **GHCR exige des minuscules**, comme on l'a vu en S1 avec le nom d'image.
 
 </v-click>
 
@@ -199,7 +199,7 @@ Après le push, l'image est visible dans **Packages** du compte : `ghcr.io/<owne
 </v-click>
 
 <!--
-Continuité S1 : même paquet, même image, même contrainte minuscules — la CI automatise le geste manuel.
+Continuité S1 : même paquet, même image, même contrainte des minuscules. La CI automatise le geste manuel.
 Le ${VAR,,} minuscules est un détail réel : les logins GitHub peuvent avoir des majuscules, GHCR non.
 -->
 
@@ -210,7 +210,7 @@ transition: slide-up | slide-down
 # À vous : le job `image`
 
 <Exercise
-  title="Excuses-as-a-service — image depuis la CI"
+  title="Excuses-as-a-Service : image depuis la CI"
   duration="20 min" level="guidé"
   :criteria="[
     'Job image avec needs: test et if: github.event_name == push',
@@ -221,9 +221,9 @@ transition: slide-up | slide-down
   ]"
   :hints="[
     'Reprenez les fragments des slides : needs:, if:, permissions:, le bloc docker login',
-    'IMAGE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/excuses-as-a-service — le ,, met en minuscules',
-    'TAG=sha-${GITHUB_SHA:0:7} — le sha court du commit, comme git rev-parse --short HEAD',
-    'docker build --build-arg GIT_SHA=${GITHUB_SHA:0:7} --build-arg BUILD_DATE=$(date -u +%Y-%m-%dT%H:%M:%SZ) — les mêmes ARG que le Dockerfile de la S1',
+    'IMAGE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/excuses-as-a-service (le ,, met en minuscules)',
+    'TAG=sha-${GITHUB_SHA:0:7} : le sha court du commit, comme git rev-parse --short HEAD',
+    'docker build --build-arg GIT_SHA=${GITHUB_SHA:0:7} --build-arg BUILD_DATE=$(date -u +%Y-%m-%dT%H:%M:%SZ), avec les mêmes ARG que le Dockerfile de la S1',
     'Poussez sur main : le run test→image doit être vert, le tag sha-… visible dans Packages'
   ]">
 
@@ -236,7 +236,7 @@ transition: slide-up | slide-down
 </Exercise>
 
 <!--
-Renvoie à l'étape A3.1-A3.2. Le squelette à trous donne needs:/if:/permissions:/docker login —
+Renvoie à l'étape A3.1-A3.2. Le squelette à trous donne needs:/if:/permissions:/docker login ;
 l'étudiant écrit le build/push et le tag sha-….
-DIVERSITÉ : slide = latest, consigne = sha-… — l'étudiant doit choisir le bon tag, pas copier.
+DIVERSITÉ : slide = latest, consigne = sha-…, donc l'étudiant doit choisir le bon tag au lieu de copier.
 -->

@@ -13,8 +13,42 @@ duration: 15 min
 
 <!--
 Durée (15 min) = slides (≈ 5 min) + démo flash (≈ 3 min : notify-ok succès, échec provoqué → notify-ko) + « À vous » A5 (≈ 7 min).
-La slide montre le message de SUCCÈS ; la consigne demande le message d'ÉCHEC (if: failure()) — diversité.
+La slide montre le message de SUCCÈS ; la consigne demande le message d'ÉCHEC (if: failure()) : diversité.
 Secret : DISCORD_WEBHOOK_URL. Le canal Discord de la promo = le tableau des déploiements du projet.
+-->
+
+---
+transition: slide-up | slide-down
+objective: 1
+---
+
+# Un webhook, comme le deploy hook
+
+```mermaid {scale: 0.7}
+sequenceDiagram
+    participant P as Pipeline (job notify)
+    participant D as Discord
+    participant S as Salon de l'équipe
+    P->>D: POST sur l'URL secrète du webhook (+ le message en JSON)
+    D-->>P: 204 : message reçu
+    D->>S: affiche le message
+```
+
+<div class="grid grid-cols-2 gap-6 text-sm">
+<div v-click="1">
+
+Même principe que le deploy hook Render : une **URL secrète**, un appel HTTP, une action chez le service. Ici, l'action est de poster un message.
+
+</div>
+<div v-click="2">
+
+Différence : on envoie **un contenu** (le texte du message, en JSON) en plus de l'appel.
+
+</div>
+</div>
+
+<!--
+Théorie avant la syntaxe : renvoyer au schéma du deploy hook (ch4), seul le destinataire change.
 -->
 
 ---
@@ -32,13 +66,13 @@ Un pipeline qui déploie **tout seul** doit **dire** ce qu'il fait : « nouvelle
 
 <v-click>
 
-Un **webhook** est une URL qui reçoit un appel HTTP pour déclencher une action — ici, poster un message dans un salon Discord.
+Un **webhook** est une URL qui reçoit un appel HTTP pour déclencher une action : ici, poster un message dans un salon Discord.
 
 </v-click>
 
 <v-click>
 
-Discord → Paramètres du salon → **Intégrations → Webhooks** → « New Webhook » → copier l'URL. Elle devient le secret **`DISCORD_WEBHOOK_URL`** : quiconque l'a peut poster dans le salon — d'où le secret, pas une variable.
+Discord → Paramètres du salon → **Intégrations → Webhooks** → « New Webhook » → copier l'URL. Elle devient le secret **`DISCORD_WEBHOOK_URL`** : quiconque l'a peut poster dans le salon. C'est donc un secret, pas une variable.
 
 </v-click>
 
@@ -51,7 +85,7 @@ run: |
 
 <!--
 Webhook Discord = URL secrète ; le curl POST JSON {content: ...} est le format documenté.
-Le canal de la promo devient le « tableau des déploiements » — tout le monde voit les mises en prod sans ouvrir GitHub.
+Le canal de la promo devient le « tableau des déploiements » : tout le monde voit les mises en prod sans ouvrir GitHub.
 -->
 
 ---
@@ -75,7 +109,7 @@ notify-ok:
 
 <v-click>
 
-`needs: deploy` **sans `if:`** : le job ne tourne que si `deploy` a **réussi** — c'est le cas par défaut.
+`needs: deploy` **sans `if:`** : le job ne tourne que si `deploy` a **réussi**. C'est le comportement par défaut.
 
 </v-click>
 
@@ -92,13 +126,13 @@ notify-ko:
 
 <v-click>
 
-`if: failure()` : le job tourne si **un des needs a échoué** — même si les autres ont été sautés. C'est le pattern « notifier l'échec ».
+`if: failure()` : le job tourne si **un des needs a échoué**, même si les autres ont été sautés. C'est le pattern « notifier l'échec ».
 
 </v-click>
 
 <v-click>
 
-`needs:` dit **quoi attendre**, `if:` dit **quand tourner** — deux mécanismes, combinables.
+`needs:` dit **quoi attendre**, `if:` dit **quand tourner**. Les deux mécanismes se combinent.
 
 </v-click>
 
@@ -116,19 +150,19 @@ objective: 2
 
 <v-click>
 
-**Succès** (`notify-ok`) : « excuses-as-a-service déployé : `APP_URL` (sha …) » — le lien vers la prod, le sha pour vérifier.
+**Succès** (`notify-ok`) : « excuses-as-a-service déployé : `APP_URL` (sha …) », avec le lien vers la prod et le sha pour vérifier.
 
 </v-click>
 
 <v-click>
 
-**Échec** (`notify-ko`) : « Pipeline en échec (sha …) : `lien du run` » — le sha du commit fautif + l'URL du run GitHub pour voir le log.
+**Échec** (`notify-ko`) : « Pipeline en échec (sha …) : `lien du run` », avec le sha du commit fautif et l'URL du run GitHub pour lire le log.
 
 </v-click>
 
 <v-click>
 
-`${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}` reconstruit l'URL du run — cliquable directement depuis Discord.
+`${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}` reconstruit l'URL du run, cliquable directement depuis Discord.
 
 </v-click>
 
@@ -155,7 +189,7 @@ import githubActions from '/references/github-actions'
 
 <!--
 Récap de toutes les clés YAML rencontrées dans la séance, groupées par rôle.
-Le doc pointe vers la syntaxe officielle — l'étudiant y retrouve chaque clé vue en contexte.
+Le doc pointe vers la syntaxe officielle : l'étudiant y retrouve chaque clé vue en contexte.
 -->
 
 ---
@@ -165,7 +199,7 @@ transition: slide-up | slide-down
 # À vous : le message d'échec
 
 <Exercise
-  title="Excuses-as-a-service — notification d'échec"
+  title="Excuses-as-a-Service : notification d'échec"
   duration="7 min" level="guidé"
   :criteria="[
     'Secret DISCORD_WEBHOOK_URL créé (webhook du salon)',
@@ -177,7 +211,7 @@ transition: slide-up | slide-down
     'Discord → Paramètres du salon → Intégrations → Webhooks → New Webhook → copier l’URL',
     'Reprenez la structure du notify-ko de la slide : needs:, if: failure(), curl POST JSON',
     'Le lien du run : ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}',
-    'Pour l’échec : cassez une commande run: dans le workflow, poussez, regardez le message ❌ dans Discord — puis corrigez'
+    'Pour l’échec : cassez une commande run: dans le workflow, poussez, regardez le message ❌ dans Discord, puis corrigez'
   ]">
 
 **Où reprendre** : ouvrez `exercices/automation/02-pipeline/README.md`, section « A5 — Prévenir l'équipe ». Point de départ : les jobs `test`, `image` et `deploy` en place sur `main` ; en cas de blocage, tag `s2-ch4-cd` de la branche `reference`.
@@ -190,5 +224,5 @@ transition: slide-up | slide-down
 
 <!--
 Renvoie à l'étape A5.1-A5.2. DIVERSITÉ : slide = notify-ok (succès), consigne = notify-ko (échec, if: failure()).
-Le notify-ok est déjà en place si l'étudiant a suivi les tags — il ajoute notify-ko.
+Le notify-ok est déjà en place si l'étudiant a suivi les tags : il ajoute notify-ko.
 -->

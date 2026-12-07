@@ -12,7 +12,7 @@ duration: 15 min
 - Distinguer CI, CD et inspection continue
 
 <!--
-Accroche : le running gag « ça marche sur ma machine » — l'excuse que l'appli sert est aussi le sujet du cours.
+Accroche : le running gag « ça marche sur ma machine ». L'excuse que l'appli sert est aussi le sujet du cours.
 Durée (15 min) = slides (≈ 8 min) + démo flash (≈ 3 min : npm start qui plante, côté formateur) + « À vous » A1 (≈ 4 min).
 Node n'est PAS installé chez les étudiants : npm start est une démo formateur, la pratique = dépôt + lecture de package.json.
 -->
@@ -35,13 +35,13 @@ objective: 1
 
 <v-click>
 
-C'est **l'excuse la plus entendue** des développeurs… et la plus coûteuse. La réponse historique : « alors on livre ta machine » — **c'est comme ça qu'est né Docker**.
+C'est **l'excuse la plus entendue** des développeurs… et la plus coûteuse. La réponse historique : « alors on livre ta machine ». **C'est de cette idée qu'est né Docker.**
 
 </v-click>
 
 <v-click>
 
-Aujourd'hui, on va changer de méthode : prendre une application qui « marche » et la faire marcher **partout** — puis **tout seul**, puis **sans casser la prod**.
+Aujourd'hui, on va changer de méthode : prendre une application qui « marche » et la faire marcher **partout**, puis **toute seule**, puis **sans casser la prod**.
 
 </v-click>
 
@@ -76,7 +76,7 @@ flowchart TD
 
 <div v-click="1">
 
-**Le problème n'est pas le code** — c'est tout ce qu'il faut installer autour : versions de Node, de Postgres, variables d'environnement, dossiers attendus.
+**Le problème n'est pas le code**, c'est tout ce qu'il faut installer autour : versions de Node, de Postgres, variables d'environnement, dossiers attendus.
 
 </div>
 
@@ -120,8 +120,8 @@ Vous connaissez **`deno task`** : ici, l'équivalent en deux commandes.
 
 <v-click>
 
-- `npm ci` — installe **exactement** les versions du `package-lock.json` (comme un `deno.lock`)
-- `npm start` — lance l'application
+- `npm ci` : installe **exactement** les versions du `package-lock.json` (comme un `deno.lock`)
+- `npm start` : lance l'application
 
 </v-click>
 
@@ -164,7 +164,7 @@ Sur la machine du dev, Postgres tourne depuis des années. Ici : rien. **C'est l
 </v-click>
 
 <!--
-Sortie réelle : TypeORM retente la connexion (ECONNREFUSED) pendant le bootstrap — pas de HTTP servi.
+Sortie réelle : TypeORM retente la connexion (ECONNREFUSED) pendant le démarrage, sans aucune réponse HTTP.
 Démo flash formateur : même commande, on laisse tourner 10 s puis Ctrl+C.
 -->
 
@@ -179,8 +179,8 @@ objective: 3
 <Steps
   :clicks="true"
   :items="[
-    { title: 'CI — Intégration continue', desc: 'À chaque modification, un robot vérifie automatiquement que tout tient (tests, build).', icon: '🔧' },
-    { title: 'CD — Déploiement continu', desc: 'Si la CI est verte, le robot met en ligne tout seul.', icon: '🚀' },
+    { title: 'CI : intégration continue', desc: 'À chaque modification, un robot vérifie automatiquement que tout tient (tests, build).', icon: '🔧' },
+    { title: 'CD : déploiement continu', desc: 'Si la CI est verte, le robot met en ligne tout seul.', icon: '🚀' },
     { title: 'Inspection continue', desc: 'Le robot scanne en permanence code et image (failles, secrets) et bloque ce qui sent le problème.', icon: '🛡️' }
   ]"
 />
@@ -206,17 +206,17 @@ transition: slide-up | slide-down
 <div class="grid grid-cols-3 gap-6 text-center">
   <div class="border rounded-xl p-6">
     <div class="text-3xl mb-2">🐳</div>
-    <div class="font-bold">S1 — Aujourd'hui</div>
+    <div class="font-bold">S1 · Aujourd'hui</div>
     <div class="text-sm opacity-70">Conteneuriser l'appli,<br/>image multi-étapes,<br/>mise en ligne à la main</div>
   </div>
   <div class="border rounded-xl p-6">
     <div class="text-3xl mb-2">⚙️</div>
-    <div class="font-bold">S2 — Pipeline</div>
+    <div class="font-bold">S2 · Pipeline</div>
     <div class="text-sm opacity-70">GitHub Actions :<br/>tester, construire, publier,<br/>déployer sans main</div>
   </div>
   <div class="border rounded-xl p-6">
     <div class="text-3xl mb-2">🛡️</div>
-    <div class="font-bold">S3 — Garde-fous</div>
+    <div class="font-bold">S3 · Garde-fous</div>
     <div class="text-sm opacity-70">Trivy, gitleaks,<br/>test de fumée</div>
   </div>
 </div>
@@ -247,7 +247,7 @@ transition: slide-up | slide-down
 
 <!--
 Pré-test : vérifie l'intuition « base de données = service à côté de l'appli », pas une notion du cours.
-La réponse est confirmée au chapitre 2 (le conteneur db sur excuses-net) — ne pas la donner ici.
+La réponse est confirmée au chapitre 2 (le conteneur db sur excuses-net) : ne pas la donner ici.
 -->
 
 ---
@@ -258,7 +258,7 @@ transition: slide-up | slide-down
 # À vous : votre dépôt et ses fichiers
 
 <Exercise
-  title="Excuses-as-a-Service — point de départ"
+  title="Excuses-as-a-Service : point de départ"
   duration="5 min" level="guidé"
   :criteria="[
     'Dépôt public créé depuis le modèle IUT-Metz-Kevin/Excuses-as-a-Service',
@@ -273,7 +273,7 @@ transition: slide-up | slide-down
 
 **Où reprendre** : ouvrez `exercices/automation/01-containerize/README.md`, section « A1 — Votre dépôt et ses fichiers ». Point de départ : le dépôt créé depuis le modèle `IUT-Metz-Kevin/Excuses-as-A-Service` (branche `main`).
 
-**Consigne** : créez votre dépôt public à partir du modèle, clonez-le. Node n'est pas installé : l'appli ne tournera que dans un conteneur. À la place, lisez `package.json` (scripts, dépendances) et `package-lock.json` (versions figées) — ce sont eux que le Dockerfile utilisera.
+**Consigne** : créez votre dépôt public à partir du modèle, clonez-le. Node n'est pas installé : l'appli ne tournera que dans un conteneur. À la place, lisez `package.json` (scripts, dépendances) et `package-lock.json` (versions figées) : ce sont eux que le Dockerfile utilisera.
 
 **Point de contrôle** : dépôt cloné, fichiers de dépendances identifiés. Palier de rattrapage : état du modèle `main`.
 

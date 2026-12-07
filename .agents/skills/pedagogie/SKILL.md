@@ -9,7 +9,7 @@ description: Guide d'ingénierie pédagogique K.School pour créer des cours et 
 
 Débutants **sur le sujet du cours** : adultes en reconversion, étudiants de BUT, etc. Le niveau, les prérequis et le format de séance sont **déclarés par chaque cours** dans son `programme.md` (section « Format de séance »).
 
-**Avant de créer ou modifier du contenu** : lire le `programme.md` du cours (et son `AGENTS.md` s'il existe). Les règles de ce skill sont communes à tous les cours ; les durées et les spécificités vivent dans le cours.
+**Avant de créer ou modifier du contenu** : lire le `programme.md` du cours (et son `AGENTS.md` s'il existe). Les règles de ce skill sont communes à tous les cours ; les durées et les spécificités sont définies dans le cours.
 
 Le format d'un cours (modèle de séance, démo, fil rouge, budget, rattrapage) est déclaré dans son « Profil pédagogique » (voir skill `sequencing-audit`). Quand ce profil déclare un autre modèle que les cycles (atelier, magistral + TP…), le profil prime sur les règles de rythme ci-dessous ; les principes d'ordre (aucune dépendance vers une notion future, la douleur avant la solution) restent valables.
 
@@ -20,9 +20,27 @@ Le format d'un cours (modèle de séance, démo, fil rouge, budget, rattrapage) 
 - **La douleur avant la solution** : chaque abstraction arrive **après** le problème qu'elle résout (ex. écrire 7 routes à la main avant `Route::resource`, provoquer l'erreur avant d'introduire la protection).
 - **Budget de densité** : peu de notions nouvelles par séance (3-4), et **un seul « aperçu »** (notion montrée sans être pratiquée) au maximum.
   - Une slide `<Panorama>` est une référence : elle ne compte ni comme « aperçu » ni comme nouvelle notion (voir skill `slides`).
-- **Schéma animé obligatoire** pour tout concept de flux ou de relation (requête, cycle de vie, clé étrangère, table pivot…) : Mermaid, `v-click`, `magic-move`.
+- **Schéma animé obligatoire** pour tout concept de flux ou de relation (requête, cycle de vie, clé étrangère, table pivot…) : Mermaid, `v-click`, `magic-move`, ou un composant à étapes (`useClickSteps`, skill `integrate-animated-schema`).
+- **Théorie avant exemple** : voir « Théorie, schéma, exemple » ci-dessous.
 - **Un moment léger par chapitre** dans les notes du présentateur : erreur volontaire, running gag du fil rouge, anecdote.
-- **Pas de durée fixe dans les skills** : le rythme se décrit en cycles. Les durées vivent dans le cours (`duration` des chapitres, `programme.md`).
+- **Pas de durée fixe dans les skills** : le rythme se décrit en cycles. Les durées sont définies dans le cours (`duration` des chapitres, `programme.md`).
+
+### Théorie, schéma, exemple (OBLIGATOIRE)
+
+Chaque notion se présente en **trois temps**, dans cet ordre, avant la démo et la pratique :
+
+1. **La théorie** : une slide qui dit **ce que c'est et à quoi ça sert**, de façon générale, sans le code du fil rouge. Pour un flux ou une relation, elle porte le **schéma** (animé) qui répond à « que se passe-t-il quand… ? ».
+2. **La config et son effet** (quand la notion s'écrit en code ou en configuration) : le code ou le fichier à gauche, ce qu'il déclenche à droite. Chaque clic surligne une partie du code **et** allume la partie correspondante du schéma ou du résultat (ex. `on:` ↔ l'événement, `runs-on:` ↔ la machine, `run:` ↔ la ligne de log).
+3. **L'exemple** : la notion appliquée au sujet présenté (fil rouge de la démo), puis l'exercice sur un autre sujet (« Diversité des sujets pratiques »).
+
+Règles :
+
+- Une slide d'exemple (code du fil rouge) n'apparaît **jamais avant** la slide de théorie de sa notion.
+- Deux notions qui reposent sur le même mécanisme (ex. deploy hook Render et webhook Discord : une URL secrète qu'un appel HTTP déclenche) partagent **le même schéma** ; la seconde y renvoie au lieu d'en redessiner un.
+- Un geste manuel remplacé par un outil se montre en comparaison « avant / après » (ex. `<Steps>` des gestes faits à la main, puis les mêmes gestes faits par le pipeline).
+- **Test de relecture** : en lisant seulement les titres et les schémas d'un chapitre, on comprend ce qu'on fait et pourquoi. Sinon, il manque une slide de théorie ou un schéma.
+
+Le temps n'augmente pas forcément : un schéma animé **remplace** souvent plusieurs slides de texte.
 
 ### Marge
 
@@ -70,6 +88,10 @@ transition: slide-up
 **Objectifs du chapitre = le « Quoi »** (ce qu'on saura comprendre ou faire), pas le « Comment » (commandes, API, étapes du TP, méthode d'enseignement). Pas de sous-titre sur la slide `chapter`. Règle détaillée : skill `slides` (`references/composants.md`, layout `chapter`).
 
 ❌ Ancienne convention (ne plus l'utiliser) : H1 = titre du chapitre + sous-titre = concept.
+
+### Rédaction (OBLIGATOIRE)
+
+Règles complètes : [`redaction.md`](redaction.md). En bref : verbes précis (jamais « X vit dans Y »), pas de tiret cadratin comme ponctuation par défaut, pas de formule creuse, une idée par phrase, typographie française.
 
 ### Principes Clés
 
@@ -138,6 +160,8 @@ Cette checklist ne remplace pas l'audit : en fin de tâche, lancer le skill `seq
 - [ ] Marge ≥ 10 % sur la séance
 - [ ] Exemples concrets variés
 - [ ] Notes présentateur complètes
+- [ ] Théorie → schéma → exemple pour chaque notion ; test de relecture titres + schémas réussi
+- [ ] Rédaction conforme à `redaction.md` (verbes précis, tirets, formules creuses, typographie)
 - [ ] Typographie cohérente : backticks = code tapé uniquement, `<KeyTerm>`/gras = notions ; conclusion commune d'une slide deux colonnes en `::bottom::` (skill `slides`, « Checklist finale »)
 
 ### Exercices

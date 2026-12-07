@@ -32,13 +32,13 @@ Un service qui **stocke et distribue** des images : on y `push` ses images, n'im
 
 <v-click>
 
-**GHCR** — GitHub Container Registry — est le registre de GitHub, intégré au dépôt : `ghcr.io/<utilisateur>/<image>`.
+**GHCR** (GitHub Container Registry) est le registre de GitHub, intégré au dépôt : `ghcr.io/<utilisateur>/<image>`.
 
 </v-click>
 
 <v-click>
 
-Un registre rend l'image **transportable** : le poste qui l'a construite n'a plus besoin de l'envoyer à la main — elle est disponible partout où on a les droits.
+Un registre rend l'image **transportable**. Le poste qui l'a construite n'a plus besoin de l'envoyer à la main : elle est disponible partout où on a les droits.
 
 </v-click>
 
@@ -95,7 +95,7 @@ objective: 1
 
 <v-click>
 
-L'image embarque **sa provenance** : on saura quelle version exacte tourne en prod — indispensable pour déboguer et pour revenir en arrière (S2).
+L'image embarque **sa provenance** : on saura quelle version exacte tourne en prod. C'est indispensable pour déboguer et pour revenir en arrière (S2).
 
 </v-click>
 
@@ -125,12 +125,12 @@ Création : GitHub → Settings → Developer settings → Personal access token
 
 <v-click>
 
-⚠️ **Le PAT est un secret** : il se stocke dans un gestionnaire, jamais dans un fichier, jamais commité — la S3 apprendra à les détecter (gitleaks).
+⚠️ **Le PAT est un secret** : il se stocke dans un gestionnaire, jamais dans un fichier, jamais commité. La S3 apprendra à détecter les secrets commités (gitleaks).
 
 </v-click>
 
 <!--
-Pratique A5 : l'étudiant crée SON PAT en séance — décrire le chemin GitHub au niveau de la doc officielle.
+Pratique A5 : l'étudiant crée SON PAT en séance. Décrire le chemin GitHub au niveau de la doc officielle.
 Ne pas montrer le token à l'écran : --password-stdin évite de le laisser dans l'historique.
 -->
 
@@ -173,7 +173,7 @@ docker push ghcr.io/<utilisateur>/excuses-as-a-service:<sha>
 
 <div v-click="3">
 
-`docker push` envoie les couches — seules les nouvelles sont transférées (le cache du registre).
+`docker push` envoie les couches : seules les nouvelles sont transférées (le cache du registre).
 
 </div>
 
@@ -191,7 +191,7 @@ objective: 2
 
 <v-click>
 
-**Minuscules uniquement** : `ghcr.io/MonUser/…` est refusé — `invalid reference format`. Le nom du dépôt fait foi.
+**Minuscules uniquement** : `ghcr.io/MonUser/…` est refusé (`invalid reference format`). Le nom du dépôt fait foi.
 
 </v-click>
 
@@ -203,7 +203,7 @@ objective: 2
 
 <v-click>
 
-Le `LABEL org.opencontainers.image.source` dans le Dockerfile relie le paquet à son dépôt — pratique courante pour la traçabilité.
+Le `LABEL org.opencontainers.image.source` dans le Dockerfile relie le paquet à son dépôt, une pratique courante pour la traçabilité.
 
 </v-click>
 
@@ -224,8 +224,8 @@ objective: 3
   :items="[
     { title: 'Render → New → Web Service → Existing Image', desc: 'Collez l\'URL ghcr.io/&lt;utilisateur&gt;/excuses-as-a-service:&lt;sha&gt;' },
     { title: 'Plan Free', desc: 'L\'instance gratuite se met en veille après ~15 min sans trafic' },
-    { title: 'Variable DATABASE_URL', desc: 'La chaîne Neon postgres://…@….neon.tech/…?sslmode=require — Neon exige SSL' },
-    { title: 'Deploy', desc: 'Render tire l\'image du registre et la lance — il ne construit rien' }
+    { title: 'Variable DATABASE_URL', desc: 'La chaîne Neon postgres://…@….neon.tech/…?sslmode=require (Neon exige SSL)' },
+    { title: 'Deploy', desc: 'Render tire l\'image du registre et la lance : il ne construit rien' }
   ]"
 />
 
@@ -237,13 +237,13 @@ Le déploiement = un `docker pull` + `docker run` managés par Render. `DATABASE
 
 <v-click>
 
-⚠️ Instance gratuite : **sommeil après ~15 min** — le premier appel peut mettre ≈ 1 min à répondre. C'est normal.
+⚠️ Instance gratuite : **mise en veille après ~15 min**, et le premier appel peut mettre ≈ 1 min à répondre. C'est normal.
 
 </v-click>
 
 <!--
 Ne pas inventer les écrans : décrire les gestes (New → Web Service → Existing Image, plan Free, variable d'env).
-Le squelette complet est dans l'exercice A5 — ici on montre le chemin, pas le formulaire.
+Le squelette complet est dans l'exercice A5. Ici, on montre le chemin, pas le formulaire.
 Doc : render.com/docs/deploying-an-image (Existing Image, credential pour images privées).
 -->
 
@@ -255,17 +255,17 @@ transition: slide-up | slide-down
 # La douleur finale
 
 > Combien de commandes avez-vous tapées pour mettre en ligne ?
-> **8** — et vous les referez **30 fois par jour**, pour chaque correctif.
+> **8**, et vous les referez **30 fois par jour**, pour chaque correctif.
 
 <v-click>
 
-C'est exactement le genre de tâche qu'un **pipeline** fait en 3 minutes, sans erreur humaine — et qu'une PR peut bloquer avant même qu'elle n'arrive en prod.
+C'est exactement le genre de tâche qu'un **pipeline** fait en 3 minutes, sans erreur humaine. Une PR peut même bloquer un changement avant qu'il n'arrive en prod.
 
 </v-click>
 
 <!--
 Transition vers la S2 : on a fait à la main ce que GitHub Actions automatisera.
-Le « 30 fois par jour » est volontairement exagéré pour marquer la douleur — c'est le propos.
+Le « 30 fois par jour » est volontairement exagéré pour marquer la douleur : c'est le propos.
 Formuler en note si besoin : la S2 remplace ces 8 commandes par un fichier YAML.
 -->
 
@@ -277,7 +277,7 @@ transition: slide-up | slide-down
 # À vous : votre appli est en ligne
 
 <Exercise
-  title="Excuses-as-a-Service — release manuelle"
+  title="Excuses-as-a-Service : release manuelle"
   duration="39 min" level="guidé"
   :criteria="[
     'PAT GitHub créé (write:packages) et utilisé via --password-stdin',
@@ -302,6 +302,6 @@ transition: slide-up | slide-down
 </Exercise>
 
 <!--
-Renvoie à l'étape A5 — la plus longue (créations de comptes). Si le compte Render n'est pas prêt, montrer le push GHCR et finir chez soi.
+Renvoie à l'étape A5, la plus longue (créations de comptes). Si le compte Render n'est pas prêt, montrer le push GHCR et finir chez soi.
 Transition orale vers la S2 dans les notes : ces 8 commandes deviendront un workflow.
 -->

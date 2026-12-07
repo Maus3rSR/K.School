@@ -11,36 +11,46 @@ Débutants **sur le sujet du cours** : adultes en reconversion, étudiants de BU
 
 **Avant de créer ou modifier du contenu** : lire le `programme.md` du cours (et son `AGENTS.md` s'il existe). Les règles de ce skill sont communes à tous les cours ; les durées et les spécificités sont définies dans le cours.
 
-Le format d'un cours (modèle de séance, démo, fil rouge, budget, rattrapage) est déclaré dans son « Profil pédagogique » (voir skill `sequencing-audit`). Quand ce profil déclare un autre modèle que les cycles (atelier, magistral + TP…), le profil prime sur les règles de rythme ci-dessous ; les principes d'ordre (aucune dépendance vers une notion future, la douleur avant la solution) restent valables.
+Le format d'un cours (modèle de séance, démo, fil rouge, budget, rattrapage) est déclaré dans son « Profil pédagogique » (voir skill `sequencing-audit`). Quand ce profil déclare un autre modèle que les cycles (atelier, magistral + TP…), le profil prime sur les règles de rythme ci-dessous ; les principes d'ordre (aucune dépendance vers une notion future, la douleur avant la solution, la théorie avant l'exemple) restent valables.
 
 ## Séquencement et Rythme (OBLIGATOIRE)
 
-- **Une notion se traite complète** : accroche → démo (livecoding) → micro-pratique « à vous ». La séance est une suite de ces cycles, pas un bloc théorie suivi d'un bloc pratique.
+- **Une notion se traite complète**, en un cycle : accroche (la douleur) → théorie (et son schéma) → démo → pratique « à vous ». La séance est une suite de ces cycles, pas un bloc théorie suivi d'un bloc pratique. Le détail de la partie slides est dans « Théorie, schéma, exemple » ci-dessous.
 - **Un seul ordre** : ordre des slides = ordre de construction du livecoding = ordre des étapes du TP. Aucune slide ni étape de TP ne dépend d'une notion qui arrive plus tard.
 - **La douleur avant la solution** : chaque abstraction arrive **après** le problème qu'elle résout (ex. écrire 7 routes à la main avant `Route::resource`, provoquer l'erreur avant d'introduire la protection).
 - **Budget de densité** : peu de notions nouvelles par séance (3-4), et **un seul « aperçu »** (notion montrée sans être pratiquée) au maximum.
   - Une slide `<Panorama>` est une référence : elle ne compte ni comme « aperçu » ni comme nouvelle notion (voir skill `slides`).
-- **Schéma animé obligatoire** pour tout concept de flux ou de relation (requête, cycle de vie, clé étrangère, table pivot…) : Mermaid, `v-click`, `magic-move`, ou un composant à étapes (`useClickSteps`, skill `integrate-animated-schema`).
-- **Théorie avant exemple** : voir « Théorie, schéma, exemple » ci-dessous.
+- **Schéma animé obligatoire** pour tout concept de flux ou de relation (requête, cycle de vie, clé étrangère, table pivot…) : Mermaid, `v-click`, `magic-move`, ou un composant à étapes (`useClickSteps`, skill `integrate-animated-schema`). Il se place dans la slide de théorie de la notion.
 - **Un moment léger par chapitre** dans les notes du présentateur : erreur volontaire, running gag du fil rouge, anecdote.
 - **Pas de durée fixe dans les skills** : le rythme se décrit en cycles. Les durées sont définies dans le cours (`duration` des chapitres, `programme.md`).
 
 ### Théorie, schéma, exemple (OBLIGATOIRE)
 
-Chaque notion se présente en **trois temps**, dans cet ordre, avant la démo et la pratique :
+Dans le cycle d'une notion, la partie slides suit cet ordre :
 
-1. **La théorie** : une slide qui dit **ce que c'est et à quoi ça sert**, de façon générale, sans le code du fil rouge. Pour un flux ou une relation, elle porte le **schéma** (animé) qui répond à « que se passe-t-il quand… ? ».
-2. **La config et son effet** (quand la notion s'écrit en code ou en configuration) : le code ou le fichier à gauche, ce qu'il déclenche à droite. Chaque clic surligne une partie du code **et** allume la partie correspondante du schéma ou du résultat (ex. `on:` ↔ l'événement, `runs-on:` ↔ la machine, `run:` ↔ la ligne de log).
-3. **L'exemple** : la notion appliquée au sujet présenté (fil rouge de la démo), puis l'exercice sur un autre sujet (« Diversité des sujets pratiques »).
+0. **L'accroche** : la douleur ou la question (règle « La douleur avant la solution »), éventuellement un `<Quiz>` de prédiction.
+1. **La théorie** : ce que c'est et à quoi ça sert, de façon générale, sans le code du fil rouge. Pour un flux, une relation ou un changement d'état, elle porte le **schéma** (animé) qui répond à « que se passe-t-il quand… ? ».
+2. **La config et son effet**, si pertinent (voir ci-dessous) : le code ou le fichier à gauche, ce qu'il déclenche à droite. Chaque clic surligne une partie du code **et** allume l'effet correspondant (ex. `on:` ↔ l'événement, `runs-on:` ↔ la machine, `run:` ↔ la ligne de log).
+3. **L'exemple** : la notion appliquée au sujet des slides. Ensuite viennent la démo et la pratique, dont le sujet suit la règle de diversité du cours (« Diversité des sujets pratiques », ou la règle « Fil rouge » du profil pédagogique quand le cours en déclare une).
 
-Règles :
+#### Quand l'appliquer
 
-- Une slide d'exemple (code du fil rouge) n'apparaît **jamais avant** la slide de théorie de sa notion.
+La règle porte sur **l'ordre**, pas sur le nombre de slides : chaque temps n'existe que s'il apporte quelque chose.
+
+| Temps | Obligatoire quand… | Pas nécessaire quand… |
+|---|---|---|
+| Théorie (slide dédiée) | la notion est nouvelle et ne s'explique pas en une phrase | la notion tient en une phrase : un `<Definition>` ou une ligne sur la slide d'exemple suffit (ex. une option de commande comme `-d`) |
+| Schéma | la notion est un flux, une relation ou un changement d'état | la notion est une valeur, une option, un nom (rien ne circule ni ne change) |
+| Config ↔ effet | le code ou la config a **plusieurs parties qui déclenchent des effets distincts** et le lien n'est pas évident | une seule ligne, ou un effet unique et évident (un `echo`, une commande isolée) |
+| Avant / après | un geste manuel déjà pratiqué est remplacé par un outil | la notion est entièrement nouvelle (aucun « avant » vécu) |
+
+En cas de doute, appliquer le **test de relecture** : en lisant seulement les titres et les schémas d'un chapitre, on comprend ce qu'on fait et pourquoi. Si c'est le cas, il ne manque rien.
+
+#### Règles
+
+- Une slide d'exemple n'apparaît **jamais avant** la théorie de sa notion (slide dédiée ou ligne de définition).
 - Deux notions qui reposent sur le même mécanisme (ex. deploy hook Render et webhook Discord : une URL secrète qu'un appel HTTP déclenche) partagent **le même schéma** ; la seconde y renvoie au lieu d'en redessiner un.
-- Un geste manuel remplacé par un outil se montre en comparaison « avant / après » (ex. `<Steps>` des gestes faits à la main, puis les mêmes gestes faits par le pipeline).
-- **Test de relecture** : en lisant seulement les titres et les schémas d'un chapitre, on comprend ce qu'on fait et pourquoi. Sinon, il manque une slide de théorie ou un schéma.
-
-Le temps n'augmente pas forcément : un schéma animé **remplace** souvent plusieurs slides de texte.
+- Le temps n'augmente pas forcément : un schéma animé **remplace** souvent plusieurs slides de texte. Une slide de théorie ajoutée se compte dans la `duration` du chapitre et le budget de la séance.
 
 ### Marge
 
@@ -107,7 +117,7 @@ Règles complètes : [`redaction.md`](redaction.md). En bref : verbes précis (j
 
 ### Architecture Type
 
-1. Accroche (problème concret) → 2. Contexte → 3. Concept/Exemple/Application → 4. Synthèse → 5. Transition
+1. Accroche (problème concret) → 2. Théorie (et schéma) → 3. Config ↔ effet si pertinent → 4. Exemple → 5. Synthèse → 6. Transition (à l'oral, notes du présentateur)
 
 ### Slide de Lexique Technique (OBLIGATOIRE)
 
@@ -160,7 +170,7 @@ Cette checklist ne remplace pas l'audit : en fin de tâche, lancer le skill `seq
 - [ ] Marge ≥ 10 % sur la séance
 - [ ] Exemples concrets variés
 - [ ] Notes présentateur complètes
-- [ ] Théorie → schéma → exemple pour chaque notion ; test de relecture titres + schémas réussi
+- [ ] Accroche → théorie (et schéma) → exemple pour chaque notion, chaque temps seulement s'il est pertinent ; test de relecture titres + schémas réussi
 - [ ] Rédaction conforme à `redaction.md` (verbes précis, tirets, formules creuses, typographie)
 - [ ] Typographie cohérente : backticks = code tapé uniquement, `<KeyTerm>`/gras = notions ; conclusion commune d'une slide deux colonnes en `::bottom::` (skill `slides`, « Checklist finale »)
 

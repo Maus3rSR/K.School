@@ -761,7 +761,7 @@ Les éléments sont définis dans `courses/<Cours>/references/<concept>.ts` (`ex
 
 ## Checklist finale — à passer sur chaque slide modifiée
 
-- [ ] **Théorie avant exemple** : la slide de théorie (et son schéma pour un flux) précède la première slide d'exemple de la notion ; une slide « config ↔ effet » relie chaque partie du code à ce qu'elle déclenche (skill `pedagogie`, « Théorie, schéma, exemple »)
+- [ ] **Théorie avant exemple** : la théorie (et son schéma pour un flux) précède la première slide d'exemple de la notion ; une slide « config ↔ effet » quand le code a plusieurs parties aux effets distincts (skill `pedagogie`, « Théorie, schéma, exemple », tableau « Quand l'appliquer »)
 - [ ] **Rédaction** : verbes précis, pas de tiret cadratin comme ponctuation par défaut, pas de formule creuse (skill `pedagogie`, `redaction.md`)
 - [ ] **Backticks ≠ `<KeyTerm>`** : le code inline (backticks) est réservé au code qu'on tape — vérifier qu'**aucun concept n'est en backticks** et qu'**aucun code tapé n'est en gras ou dans `<KeyTerm>`** (deux visuels = deux rôles)
 - [ ] **Schéma + texte** : texte entièrement visible ; schéma large en pleine largeur avec texte dessous ; largeur constante entre les étapes d'un `<v-switch>`

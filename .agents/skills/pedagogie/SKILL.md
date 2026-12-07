@@ -11,13 +11,14 @@ Débutants **sur le sujet du cours** : adultes en reconversion, étudiants de BU
 
 **Avant de créer ou modifier du contenu** : lire le `programme.md` du cours (et son `AGENTS.md` s'il existe). Les règles de ce skill sont communes à tous les cours ; les durées et les spécificités sont définies dans le cours.
 
-Le format d'un cours (modèle de séance, démo, fil rouge, budget, rattrapage) est déclaré dans son « Profil pédagogique » (voir skill `sequencing-audit`). Quand ce profil déclare un autre modèle que les cycles (atelier, magistral + TP…), le profil prime sur les règles de rythme ci-dessous ; les principes d'ordre (aucune dépendance vers une notion future, la douleur avant la solution, la théorie avant l'exemple) restent valables.
+Le format d'un cours (modèle de séance, démo, fil rouge, budget, rattrapage) est déclaré dans son « Profil pédagogique » (voir skill `sequencing-audit`). Quand ce profil déclare un autre modèle que les cycles (atelier, magistral + TP…), le profil prime sur les règles de rythme ci-dessous ; les principes d'ordre (aucune dépendance vers une notion future, la douleur vécue avant la solution, la théorie avant l'exemple) restent valables.
 
 ## Séquencement et Rythme (OBLIGATOIRE)
 
-- **Une notion se traite complète**, en un cycle : accroche (la douleur) → théorie (et son schéma) → démo → pratique « à vous ». La séance est une suite de ces cycles, pas un bloc théorie suivi d'un bloc pratique. Le détail de la partie slides est dans « Théorie, schéma, exemple » ci-dessous.
+- **Une notion se traite complète**, en un cycle : accroche (un point de départ concret) → théorie (et son schéma) → démo → pratique « à vous ». La séance est une suite de ces cycles, pas un bloc théorie suivi d'un bloc pratique. Le détail de la partie slides est dans « Théorie, schéma, exemple » ci-dessous.
 - **Un seul ordre** : ordre des slides = ordre de construction du livecoding = ordre des étapes du TP. Aucune slide ni étape de TP ne dépend d'une notion qui arrive plus tard.
-- **La douleur avant la solution** : chaque abstraction arrive **après** le problème qu'elle résout (ex. écrire 7 routes à la main avant `Route::resource`, provoquer l'erreur avant d'introduire la protection).
+- **La douleur vécue avant la solution** : une abstraction (raccourci, couche, outil) arrive **après** que les apprenants ont **vécu** le problème qu'elle résout, de préférence dans la pratique précédente (ex. écrire 7 routes à la main avant `Route::resource`, provoquer l'erreur avant d'introduire la protection, taper les 8 commandes à la main avant le pipeline). Chaque pratique produit ainsi la question qui ouvre la notion suivante.
+- **Ne jamais inventer une douleur** que les apprenants n'ont pas vécue (« imaginez que… ») : une notion de fondation (ce qui n'est pas le remède à un problème) part d'un objectif concret, pas d'un problème mis en scène.
 - **Budget de densité** : peu de notions nouvelles par séance (3-4), et **un seul « aperçu »** (notion montrée sans être pratiquée) au maximum.
   - Une slide `<Panorama>` est une référence : elle ne compte ni comme « aperçu » ni comme nouvelle notion (voir skill `slides`).
 - **Schéma animé obligatoire** pour tout concept de flux ou de relation (requête, cycle de vie, clé étrangère, table pivot…) : Mermaid, `v-click`, `magic-move`, ou un composant à étapes (`useClickSteps`, skill `integrate-animated-schema`). Il se place dans la slide de théorie de la notion.
@@ -28,7 +29,12 @@ Le format d'un cours (modèle de séance, démo, fil rouge, budget, rattrapage) 
 
 Dans le cycle d'une notion, la partie slides suit cet ordre :
 
-0. **L'accroche** : la douleur ou la question (règle « La douleur avant la solution »), éventuellement un `<Quiz>` de prédiction.
+0. **L'accroche** : un point de départ **concret**, le plus court possible. Par ordre de préférence :
+   1. **la limite vécue à l'étape précédente** (« vous venez de taper 8 commandes… ») : souvent une phrase de transition suffit, sans slide dédiée ;
+   2. **un objectif concret**, pour une notion de fondation (« on veut que l'appli tourne sur n'importe quelle machine ») ;
+   3. **une question ou une prédiction** (`<Quiz>`) quand il n'y a ni limite vécue ni objectif évident.
+
+   Le concret vient d'abord, puis sa représentation (le schéma), puis la notation (le code) : c'est l'ordre qui aide un débutant à généraliser.
 1. **La théorie** : ce que c'est et à quoi ça sert, de façon générale, sans le code du fil rouge. Pour un flux, une relation ou un changement d'état, elle porte le **schéma** (animé) qui répond à « que se passe-t-il quand… ? ».
 2. **La config et son effet**, si pertinent (voir ci-dessous) : le code ou le fichier à gauche, ce qu'il déclenche à droite. Chaque clic surligne une partie du code **et** allume l'effet correspondant (ex. `on:` ↔ l'événement, `runs-on:` ↔ la machine, `run:` ↔ la ligne de log).
 3. **L'exemple** : la notion appliquée au sujet des slides. Ensuite viennent la démo et la pratique, dont le sujet suit la règle de diversité du cours (« Diversité des sujets pratiques », ou la règle « Fil rouge » du profil pédagogique quand le cours en déclare une).
@@ -117,7 +123,7 @@ Règles complètes : [`redaction.md`](redaction.md). En bref : verbes précis (j
 
 ### Architecture Type
 
-1. Accroche (problème concret) → 2. Théorie (et schéma) → 3. Config ↔ effet si pertinent → 4. Exemple → 5. Synthèse → 6. Transition (à l'oral, notes du présentateur)
+1. Accroche (point de départ concret) → 2. Théorie (et schéma) → 3. Config ↔ effet si pertinent → 4. Exemple → 5. Synthèse → 6. Transition (à l'oral, notes du présentateur)
 
 ### Slide de Lexique Technique (OBLIGATOIRE)
 

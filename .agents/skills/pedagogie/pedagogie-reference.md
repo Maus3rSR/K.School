@@ -11,9 +11,10 @@
 
 ### Le cycle « notion complète »
 
-1. **Accroche** : un problème concret, souvent provoqué en direct (erreur, code qui grossit, page lente)
-2. **Démo** : livecoding sur le sujet de démonstration du cours
-3. **Micro-pratique « à vous »** : la même notion transposée sur le projet des apprenants, terminée par un point de contrôle vérifiable
+1. **Accroche** : un point de départ concret, de préférence la limite vécue à l'étape précédente (erreur provoquée, code qui grossit, commandes répétées), sinon un objectif concret ou une question
+2. **Théorie** : ce que c'est et à quoi ça sert, avec son schéma pour un flux (skill `pedagogie`, « Théorie, schéma, exemple »)
+3. **Démo** : livecoding sur le sujet de démonstration du cours
+4. **Micro-pratique « à vous »** : la même notion transposée sur le projet des apprenants, terminée par un point de contrôle vérifiable
 
 Une séance enchaîne ces cycles sans coupure fixe entre théorie et pratique.
 
@@ -21,9 +22,9 @@ Une séance enchaîne ces cycles sans coupure fixe entre théorie et pratique.
 
 L'ordre des slides, l'ordre des étapes du livecoding et l'ordre des étapes du TP sont **identiques**. Diagnostic : pour chaque étape du TP, retrouver le chapitre qui l'enseigne ; il doit précéder l'étape. Un « ping-pong » (le livecoding revient sur un chapitre déjà clos, le TP demande une notion pas encore vue) est un défaut à corriger.
 
-### La douleur avant la solution
+### La douleur vécue avant la solution
 
-Une abstraction (helper, raccourci, couche, package) s'introduit **après** que les apprenants ont ressenti le problème qu'elle résout. Ex. : écrire les routes une par une avant le raccourci qui les génère ; provoquer l'erreur de sécurité avant d'ajouter la protection ; laisser un contrôleur grossir avant d'extraire un service.
+Une abstraction (helper, raccourci, couche, package) s'introduit **après** que les apprenants ont **vécu** le problème qu'elle résout, de préférence dans la pratique précédente. Une douleur racontée (« imaginez que… ») ne remplace pas une douleur vécue ; une notion de fondation part d'un objectif concret. Ex. : écrire les routes une par une avant le raccourci qui les génère ; provoquer l'erreur de sécurité avant d'ajouter la protection ; laisser un contrôleur grossir avant d'extraire un service.
 
 ### Budget de densité
 
@@ -134,11 +135,10 @@ Une abstraction (helper, raccourci, couche, package) s'introduit **après** que 
 ```markdown
 1. Slide de couverture: Titre du cours
 2. Slide de ressources: Liens utiles et références (OBLIGATOIRE - immédiatement après la couverture)
-3. Slide d'accroche: Problème concret du quotidien
-4. Slide de contexte: Pourquoi c'est important
-5. Slides de contenu: Concept → Exemple → Application
-6. Slide de synthèse: Points clés à retenir
-7. Slide de transition: Lien avec le concept suivant
+3. Accroche: point de départ concret (limite vécue, objectif ou question), souvent sans slide dédiée
+4. Slides de contenu: Théorie (et schéma) → Config ↔ effet si pertinent → Exemple → Application
+5. Slide de synthèse: Points clés à retenir
+6. Transition vers le concept suivant: à l'oral (notes du présentateur), pas de slide dédiée
 ```
 
 ### Positionnement des Ressources

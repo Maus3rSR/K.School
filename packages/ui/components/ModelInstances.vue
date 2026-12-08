@@ -4,7 +4,7 @@ import { useClickSteps } from '../composables/useClickSteps.js'
 import { initialInstanceState, reduceInstanceSteps } from '../utils/reduceInstanceSteps.js'
 import ModelCard from './ModelCard.vue'
 import InstanceCard from './InstanceCard.vue'
-import CommandLine from './CommandLine.vue'
+import StepCaption from './StepCaption.vue'
 
 const props = defineProps({
   model: {
@@ -79,14 +79,7 @@ const pulse = computed(() => step.value > 0 && props.steps[step.value - 1]?.op =
         >{{ state.instances.length === 0 && i === 1 ? emptyLabel : '' }}</div>
       </div>
     </div>
-    <div class="mi-legend" aria-live="polite">
-      <p class="mi-message">{{ state.message }}</p>
-      <div v-if="showCommands" class="mi-command">
-        <Transition name="mi-cmd" mode="out-in">
-          <CommandLine v-if="state.cmd" :key="state.cmd" :cmd="state.cmd" />
-        </Transition>
-      </div>
-    </div>
+    <StepCaption :message="state.message" :cmd="state.cmd" :show-commands="showCommands" />
   </div>
 </template>
 
@@ -153,45 +146,10 @@ const pulse = computed(() => step.value > 0 && props.steps[step.value - 1]?.op =
 .mi-move {
   transition: transform 0.3s ease;
 }
-.mi-legend {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15em;
-}
-.mi-message {
-  margin: 0;
-  min-height: 2.6em;
-  font-size: 1.05em;
-  line-height: 1.35;
-}
-.mi-command {
-  min-height: 2.4em;
-  display: flex;
-  align-items: center;
-  padding: 0.35em 0.9em;
-  border-radius: 10px;
-  background: #0f172a;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.78em;
-}
-.mi-cmd-enter-active,
-.mi-cmd-leave-active {
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-.mi-cmd-enter-from {
-  opacity: 0;
-  transform: translateY(0.4em);
-}
-.mi-cmd-leave-to {
-  opacity: 0;
-  transform: translateY(-0.4em);
-}
 @media (prefers-reduced-motion: reduce) {
   .mi-enter-active,
   .mi-leave-active,
-  .mi-move,
-  .mi-cmd-enter-active,
-  .mi-cmd-leave-active {
+  .mi-move {
     transition: none;
   }
 }

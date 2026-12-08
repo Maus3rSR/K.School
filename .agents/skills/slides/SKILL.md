@@ -90,6 +90,12 @@ sections/
 | Aide-mémoire d'un concept (éléments les plus utilisés + doc) | `<Panorama>`                                |
 | Schéma animé « modèle → instances » (étapes par clic, état pur de `$clicks`) | `<ModelInstances>` (+ `<StatusBadge>`/`<ModelCard>`/`<InstanceCard>`) |
 | Ligne de commande seule hors terminal | `<CommandLine>` (`variant="muted"` pour une légende) |
+| Ligne de commande déroulée argument par argument (terminal + navigateur + conteneur) | `<CommandBreakdown>` |
+| Deux nœuds qui se parlent sur un réseau (paquet animé, ok/ko) | `<NetworkMap>` |
+| Deux ordres de build comparés couche par couche (cache, chrono) | `<LayerStacks>` |
+| Étagère d'images avec étiquettes mobiles (`latest`, `prod`) | `<TagShelf>` |
+| Jobs `needs:`/`if:` qui tournent ou sont sautés + effets | `<JobRun>` |
+| Légende d'une animation à clics (message + commande + puces) | `<StepCaption>` / `<EventChip>` |
 
 **Backticks vs `<KeyTerm>`** : le code inline (backticks) = uniquement du code qu'on tape (méthode, classe, commande, valeur, nom de fichier). Un concept dans la prose ne prend JAMAIS de backticks : `<KeyTerm>` s'il est au lexique / en QCM, sinon texte normal ou gras.
 

@@ -181,6 +181,63 @@ La légende (`aria-live`) affiche `message` + la commande via `<CommandLine vari
 
 **Quand** : montrer qu'une ressource immuable (image, modèle, template) produit des instances dont l'état diverge — cycle de vie, isolation, « ça ne se partage pas ». **Jamais** de `setTimeout`/boutons : toujours des étapes + clics.
 
+### Briques des animations par clic
+
+- **`<StepCaption>`** : légende commune des composants animés — `message` (`aria-live`), `cmd` (via `<CommandLine>`), `chips` (`[{ text, kind }]` avec `kind` ∈ `ok`/`ko`/`info`/`muted`), `showCommands`. Extraite de `<ModelInstances>` : tout composant à étapes l'utilise en pied de schéma.
+- **`<EventChip>`** : petite pastille d'événement seule (`text`, `kind`), utilisée par `<StepCaption>` et réutilisable seule.
+
+### `<CommandBreakdown>` — ligne de commande argument par argument
+
+```md
+<CommandBreakdown
+  command="docker run"
+  :args="[{ key: 'd', label: '-d' }, { key: 'p', label: '-p 8080:80' }]"
+  :steps="etapes"
+  terminal-label="Votre terminal" browser-label="Votre navigateur" container-label="Le conteneur"
+/>
+```
+
+Une ligne `command` + puces `args` (`{ key, label }`) qui s'allument une à une ; trois panneaux évoluent à chaque étape : terminal (`term` `[{ t, c?, late? }]`, `badge` `blocked`/`free`), navigateur (`page` `{ state: idle|no|ok, title?, sub? }`), conteneur (`ctr` `hidden|up|stopped`, `name`, `rand`, `pipe` reliure animé vers le navigateur). Étapes `{ key, chip? {text,kind}, message?, term?, page?, ctr?, name?, rand?, pipe?, badge?, focus? }` — voir `reduceCommandSteps`. Props : `url`, `hostPort`, `containerPort`, `image`, `imageLabel`, `containerNote`, `runningLabel`, `stoppedLabel`, `blockedLabel`, `freeLabel`, `showCommands` (`false` masque les lignes `late` du terminal — commandes pas encore introduites).
+
+### `<NetworkMap>` — deux nœuds sur une machine hôte
+
+```md
+<NetworkMap
+  :steps="etapes"
+  :nodes="{ left: { name: 'web', sub: 'nginx', port: ':80' }, right: { name: 'db', sub: 'PostgreSQL', port: ':5432' } }"
+  network="demo-net" zone-label="réseau" host-label="Machine hôte"
+/>
+```
+
+SVG responsive (viewBox 1000×400) : cadre « machine hôte », zone réseau pointillée optionnelle (`net`, se reporte), deux boîtes, un paquet animé (`<animateMotion>`, désactivé en `prefers-reduced-motion`) et un badge de résultat. Étapes `{ net?, path? 'peer'|'self'|'stub', label?, result? {state:'ok'|'ko',text}, mark? 'cross', message?, cmd? }` — voir `reduceNetworkSteps`. `path` choisit le trajet : `peer` (gauche→droite), `self` (rebond sur la boîte de gauche — localhost), `stub` (échec de résolution, croix ✕). Props : `network`, `zoneLabel`, `hostLabel`, `ariaLabel`, `showCommands`.
+
+### `<LayerStacks>` — deux piles de couches + chrono de build
+
+```md
+<LayerStacks :stacks="piles" :steps="etapes" time-label="build" />
+```
+
+`stacks` : `[{ title, tone: 'ok'|'warn'|'ko'|'info', layers: [{ text, files?, secs? }] }]` — `files` = groupes de changements qui invalident la couche, `secs` = temps compté quand elle est (re)construite. Chaque pile affiche ses couches numérotées avec leur état (`todo`/`built`/`cached`/`rebuilt` + `changed` cerclé) et un chrono (`≈ N s`, `< 1 s`, `—`). Étapes `{ event?, change?, mode? 'todo'|'built'|'rebuild', anim?, message?, cmd? }` — voir `reduceLayerSteps`. Props : `timeLabel`, `labels` (`{ todo, built, cached, rebuilt }`), `showCommands`.
+
+### `<TagShelf>` — étagère d'images étiquetées
+
+```md
+<TagShelf :steps="etapes" :catalog="{ 'sha-a1b2c3': 'build de mardi' }" :slots="4"
+  shelf-label="GHCR : les images publiées" latest-label="latest" prod-label="prod (Render)" />
+```
+
+`slots` emplacements ; chaque image remplie porte ses puces d'étiquettes mobiles (`latest` ambre, `prod` vert — absentes tant qu'aucune étape ne les vise) et une boîte (id ou `anonLabel`, sous-titre `catalog[id]` + `bugSuffix`). États de boîte : `new` (bordure primaire + pop), `bug` (rouge), `anon` (nom illisible), `empty` (pointillés). Étapes `{ event?, images? [id…], latest?, prod?, isNew?, bug?, anon?, message?, cmd? }` — voir `reduceTagSteps`. Props : `catalog` (requis), `slots`, `shelfLabel`, `latestLabel`, `prodLabel`, `anonLabel`, `bugSuffix`, `showCommands`.
+
+### `<JobRun>` — jobs needs/if + panneaux d'effets
+
+```md
+<JobRun :groups="scenario.groups" :effects="scenario.effects" :steps="scenario.steps" />
+```
+
+`groups` : cellules de jobs côte à côte, chaque cellule = `[{ id, conds: [{ key, value }] }]` (une cellule peut porter plusieurs jobs, ex. notify-ok + notify-ko) ; flèches `→` entre cellules. Chaque job a un état `idle`/`run`/`ok`/`fail`/`skip` (hachuré + raison via `why`) et ses conditions `key: value` surlignées par `hl` (`'jobId:clé'`). `effects` : panneaux `[{ key, title, lines? [[texte, classes?]…] }]` — `lines` = contenu par défaut quand l'étape ne fournit rien (panier vide → défaut). Classes de ligne : `new` (pop + filet), `ok`/`no`/`wait` (couleurs), `msg` (police courante). Étapes `{ ev?, states? {jobId}, why?, hl?, fx? {cléPanneau}, message?, cmd? }` — voir `reduceJobSteps`. Props : `labels` (`{ idle, run, ok, fail, skip }`), `showCommands`.
+
+**Quand** (les 5 composants) : un schéma narratif qu'on déroule clic par clic — toujours des étapes pures + `useClickSteps`, données dans `courses/<Cours>/references/<sujet>.ts`, jamais de minuteur ni de boutons. Choisir le composant dont la métaphore colle au propos ; pour un schéma qui n'existe pas encore, suivre le skill `integrate-animated-schema`.
+
 ## Environnement technique
 
 ### `<Terminal>` — commandes et sorties

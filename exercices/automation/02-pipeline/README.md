@@ -82,7 +82,7 @@ jobs:
 
 **Étape A1.3** — Ouvrez la PR : sur GitHub, **Pull requests → New pull request** → `base: main` ← `compare: ci-test` → **Create pull request**. L'onglet **Actions** doit montrer un run.
 
-**Étape A1.4** — Regardez les logs : le run `node-version` affiche la version de Node (`v24.x`) — **c'est le runner qui a Node**, pas votre poste.
+**Étape A1.4** — Regardez les logs : le run `node-version` affiche la version de Node (`v24.x`) — Node est installé **sur le runner**, pas sur votre poste.
 
 **Étape A1.5** — **Échec provoqué** : cassez volontairement l'indentation du YAML (retirez deux espaces devant `run:`), commit + push sur la branche → la PR affiche un run en échec « Invalid workflow file ». Corrigez.
 

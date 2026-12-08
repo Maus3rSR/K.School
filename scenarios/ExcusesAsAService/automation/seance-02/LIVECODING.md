@@ -73,7 +73,7 @@ git checkout s2-ch2-ci
 # pousser la branche de test + ouvrir une PR → Actions → job test
 ```
 
-Parcourir les logs : `npm ci` (le runner a Node 24 via setup-node — **c'est le runner qui a Node, pas le poste**), `lint`, `build`, `test` (4 unitaires), `test:e2e` (5 e2e contre le **service Postgres**). Montrer le bloc `services:` : un conteneur `postgres:16-alpine` jetable, joint par `localhost:5432`, `DATABASE_URL` en `env:` du job.
+Parcourir les logs : `npm ci` (le runner a Node 24 via setup-node — **Node est sur le runner, pas sur le poste**), `lint`, `build`, `test` (4 unitaires), `test:e2e` (5 e2e contre le **service Postgres**). Montrer le bloc `services:` : un conteneur `postgres:16-alpine` jetable, joint par `localhost:5432`, `DATABASE_URL` en `env:` du job.
 
 ### 2.2 L'échec provoqué + protection de branche (≈ 3 min)
 

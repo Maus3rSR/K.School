@@ -123,7 +123,9 @@ objective: 3
 ```yaml
 - name: Build and push
   run: |
-    IMAGE="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/excuses-as-a-service"
+    IMAGE="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}
+    /excuses-as-a-service"
+    
     docker build -t "${IMAGE}:latest" .
     docker push "${IMAGE}:latest"
 ```
@@ -163,8 +165,54 @@ docker push "${IMAGE}:${TAG}"
 </v-click>
 
 <!--
-DIVERSITÉ : la slide montre latest (l'exemple voisin simple) ; la consigne demande sha-… (l'artefact utile).
+DIVERSITÉ : la slide montre latest (le cas le plus simple) ; la consigne demande sha-… (l'artefact utile).
 GIT_SHA en build-arg → ENV dans l'image → /version l'affiche : la chaîne commit→image→version est vérifiable.
+-->
+
+---
+transition: slide-up | slide-down
+objective: 3
+---
+
+# `latest` bouge, `sha-…` reste
+
+<script setup>
+import { tagsCi, tagCatalog } from '/references/image-tags'
+</script>
+
+<TagShelf
+  :steps="tagsCi"
+  :catalog="tagCatalog"
+  :slots="4"
+  shelf-label="GHCR : les images publiées"
+  latest-label="latest"
+/>
+
+<!--
+Démontre <TagShelf> : 2 clics — l'étiquette latest (ambre) se décolle de l'ancienne image et se recolle sur la nouvelle à chaque build, pendant que sha-… reste figé. Pas de pointeur prod : le CD arrive au chapitre 4 (prod=null dans les données → la puce ne s'affiche pas).
+Le message d'intro est adapté (pas de mention de Render, pas encore introduit).
+-->
+
+---
+transition: slide-up | slide-down
+objective: 1
+---
+
+# Qui tourne, qui est sauté ?
+
+<script setup>
+import { jobRunCi } from '/references/pipeline-jobs'
+</script>
+
+<JobRun
+  :groups="jobRunCi.groups"
+  :effects="jobRunCi.effects"
+  :steps="jobRunCi.steps"
+/>
+
+<!--
+Démontre <JobRun> : 5 clics — test puis image ; needs: fait attendre, if: push fait sauter image sur une PR et la fait tourner sur un push. Les panneaux PR et GHCR montrent ce qui est touché à chaque étape.
+Placée ici (et non juste après « Le build ») car le scénario montre des tags sha-… et GHCR, introduits par les deux slides précédentes. needs: et if: viennent d'être vus ; GHCR et sha-… aussi.
 -->
 
 ---

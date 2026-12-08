@@ -146,6 +146,28 @@ transition: slide-up | slide-down
 objective: 2
 ---
 
+# Qui tourne, qui est sauté ?
+
+<script setup>
+import { jobRunNotify } from '/references/pipeline-jobs'
+</script>
+
+<JobRun
+  :groups="jobRunNotify.groups"
+  :effects="jobRunNotify.effects"
+  :steps="jobRunNotify.steps"
+/>
+
+<!--
+Démontre <JobRun> : 4 clics — notify-ok après un déploiement réussi, notify-ko si un need échoue (if: failure()) ; le panneau Discord montre les messages ✅/❌.
+Panneaux complets : PR, GHCR, Render (ch4) et Discord (introduit dans ce chapitre).
+-->
+
+---
+transition: slide-up | slide-down
+objective: 2
+---
+
 # Succès ou échec, le bon message
 
 <v-click>

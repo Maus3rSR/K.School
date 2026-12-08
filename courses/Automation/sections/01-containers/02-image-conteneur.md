@@ -84,34 +84,39 @@ objective: 2
 
 # `docker run` : la commande centrale
 
-<Terminal
-  title="bash" prompt="$" :clicks="true"
-  :lines="[
-    { cmd: 'docker run --rm -d -p 8080:80 --name web nginx' },
-    { cmd: 'docker ps', out: 'NAMES   IMAGE     STATUS         PORTS\nweb     nginx    Up 2 seconds   0.0.0.0:8080->80/tcp' },
-    { cmd: 'curl -s -o /dev/null -w &quot;%{http_code}&quot; localhost:8080', out: '200' },
-    { cmd: 'docker rm -f web' }
-  ]"
-/>
-
-<v-click>
+<script setup>
+import dockerRunArgs from '/references/docker-run-args'
+</script>
 
 Une seule commande : **télécharge l'image** (si absente), **crée** le conteneur, **démarre** le processus.
 
-</v-click>
-
-<v-click>
-
-- `-d` : détaché (lance en arrière-plan)
-- `-p 8080:80` : port **publié**, `8080` sur votre machine → `80` dans le conteneur
-- `--name web` : nom lisible pour `docker stop`, `docker logs`…
-- `--rm` : le conteneur est supprimé à l'arrêt
-
-</v-click>
+<CommandBreakdown
+  command="docker run"
+  :args="[
+    { key: 'rm', label: '--rm' },
+    { key: 'd', label: '-d' },
+    { key: 'p', label: '-p 8080:80' },
+    { key: 'name', label: '--name web' },
+    { key: 'img', label: 'nginx' }
+  ]"
+  :steps="dockerRunArgs"
+  terminal-label="Votre terminal"
+  browser-label="Votre navigateur"
+  container-label="Le conteneur"
+  url="localhost:8080"
+  host-port="8080"
+  container-port="80"
+  image="nginx"
+  image-label="créé depuis l'image"
+  container-note="serveur web sur le port 80"
+  blocked-label="Terminal bloqué"
+  free-label="Terminal libre"
+/>
 
 <!--
-Sorties réelles (docker ps et curl 200 capturés). Démo flash : run nginx, ouvrir localhost:8080, montrer ps puis rm -f.
-Insister sur 8080:80 = hôte:conteneur (toujours dans cet ordre).
+Démontre <CommandBreakdown> : 10 clics, un par morceau de la commande — chaque puce allume l'argument en cours et les trois panneaux (terminal, navigateur, conteneur) montrent l'effet « sans » puis « avec ». Sorties inspirées des captures réelles (docker ps, curl 200 → « Welcome to nginx! »).
+Les terminaux internes montrent docker ps / stop / ps -a « en avant-première » (comme <ModelInstances>) : ils sont explicités par la légende puis formalisés à la slide « Le cycle de vie ».
+Insister sur 8080:80 = hôte:conteneur (toujours dans cet ordre). Démo flash : reproduire la commande en vrai, ouvrir localhost:8080.
 -->
 
 ---
@@ -192,48 +197,46 @@ Sortie réelle (env de mariadb:11). L'exemple est MariaDB exprès : la pratique 
 -->
 
 ---
-layout: two-cols-header
-layoutClass: gap-x-6
 transition: slide-up | slide-down
 objective: 3
 ---
 
 # Deux conteneurs qui se parlent
 
-::left::
+<script setup>
+import { demoNet } from '/references/network-containers'
+</script>
 
-```mermaid {scale: 0.85}
-flowchart TD
-    subgraph net["demo-net"]
-        WEB["web (nginx)"]
-        CURL["curlimages/curl"]
-    end
-    CURL -->|"http://web"| WEB
-```
+Sur un réseau Docker, on joint un conteneur par **son nom**. Voyons ce qui se passe sans réseau, puis avec.
 
-::right::
+<NetworkMap
+  :steps="demoNet"
+  :nodes="{
+    left: { name: 'curl', sub: 'curlimages/curl' },
+    right: { name: 'web', sub: 'nginx', port: ':80' }
+  }"
+  network="demo-net"
+  zone-label="réseau"
+  host-label="Machine hôte"
+  aria-label="Machine hôte avec les conteneurs curl et web sur le réseau demo-net"
+/>
 
-<div v-click="1">
-
-Par défaut, **deux conteneurs ne se voient pas**. Il faut un **réseau Docker** : `docker network create demo-net`.
-
-</div>
-
-<div v-click="2">
+<v-click>
 
 Sur un réseau, on joint un conteneur par **son nom** : `http://web` résout vers le conteneur `web`, car le DNS de Docker traduit le nom en adresse.
 
-</div>
+</v-click>
 
-<div v-click="3">
+<v-click>
 
 `localhost` dans un conteneur, c'est **le conteneur lui-même**. On y reviendra au chapitre 3 : c'est la panne la plus célèbre de Docker.
 
-</div>
+</v-click>
 
 <!--
+Démontre <NetworkMap> : 4 clics — sans réseau (ENOTFOUND, paquet qui s'arrête), création de demo-net, puis appel par nom. Le paquet animé et le badge de résultat racontent la résolution DNS.
+Choix de synchro : la légende du composant narre chaque étape ; les deux v-click en bas sont la synthèse après la démo (mécanisme DNS, tease localhost). L'étape localhost est volontairement absente : le piège est provoqué au ch3.
 Démo flash : nginx web sur demo-net + curlimages/curl http://web → page nginx (nom résolu).
-Le piège localhost est annoncé ici, provoqué au ch3 : ne pas le résoudre maintenant.
 -->
 
 ---

@@ -201,46 +201,32 @@ Le package-lock.json fige les versions : c'est pour ça que COPY package*.json v
 -->
 
 ---
-layout: two-cols-header
-layoutClass: gap-x-6
 transition: slide-up | slide-down
 objective: 2
 ---
 
 # L'ordre des instructions = le cache
 
-::left::
+<script setup>
+import cacheSteps, { layerStacks } from '/references/dockerfile-cache'
+</script>
 
-<div class="flex flex-col gap-2 text-sm">
-  <div class="border rounded p-2 bg-green-900/30">① FROM node:24-alpine <span class="opacity-60">: toujours en cache</span></div>
-  <div class="border rounded p-2 bg-green-900/30">② COPY package*.json <span class="opacity-60">: change rarement</span></div>
-  <div class="border rounded p-2 bg-green-900/30">③ RUN npm ci <span class="opacity-60">: réutilisé tant que ② ne bouge pas</span></div>
-  <div class="border rounded p-2 bg-yellow-900/30">④ COPY . . <span class="opacity-60">: change à chaque commit</span></div>
-  <div class="border rounded p-2 bg-yellow-900/30">⑤ EXPOSE / CMD</div>
-</div>
+<LayerStacks
+  :stacks="layerStacks"
+  :steps="cacheSteps"
+  time-label="build"
+/>
 
-::right::
+<v-click>
 
-<div v-click="1">
+Docker **met en cache chaque couche** : ce qui change rarement en haut, ce qui change souvent en bas. La preuve, en sortie réelle, à la slide suivante.
 
-Docker **met en cache chaque couche** : si une instruction et tout ce qui la précède n'ont pas changé, elle est réutilisée.
-
-</div>
-
-<div v-click="2">
-
-`COPY package*.json` ne change que quand les dépendances changent → `npm ci` (le plus long) reste en cache.
-
-</div>
-
-<div v-click="3">
-
-Si on mettait `COPY . .` **avant** `npm ci`, chaque modif de code invaliderait l'installation → rebuild complet à chaque fois. **On le prouve à la slide suivante.**
-
-</div>
+</v-click>
 
 <!--
-Concept seul : la preuve (vraie sortie --progress=plain) est la slide suivante.
+Démontre <LayerStacks> : 6 clics — deux ordres du même Dockerfile ; au rebuild, les couches touchées et tout ce qui est dessous passent en « reconstruit » et le chrono de build le montre (≈ 45 s à droite vs < 1 s à gauche).
+Choix de synchro : la légende du composant narre chaque étape ; un seul v-click final garde la règle + le renvoi vers la preuve réelle (« CACHED ou rebuild complet », slide suivante — concept animé vs sortie --progress=plain, pas un doublon).
+Concept ici, preuve en sortie réelle juste après : ne pas mélanger les deux registres.
 -->
 
 ---
@@ -292,45 +278,31 @@ Démo flash : montrer le Dockerfile, inverser les COPY, rebuild → npm ci réex
 -->
 
 ---
-layout: two-cols-header
-layoutClass: gap-x-6
 transition: slide-up | slide-down
 objective: 3
 ---
 
 # `localhost` dans un conteneur
 
-::left::
+<script setup>
+import { excusesNet } from '/references/network-containers'
+</script>
 
-```mermaid {scale: 0.85}
-flowchart TD
-    subgraph machine["Votre machine"]
-        APP["Conteneur excuses"]
-        DB[("Conteneur db")]
-    end
-    APP -.->|"❌ localhost:5432 = lui-même"| APP
-    APP ==>|"✅ db:5432"| DB
-```
+<div class="grid grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-6 items-start">
 
-::right::
+<NetworkMap
+  :steps="excusesNet"
+  :nodes="{
+    left: { name: 'excuses', sub: 'l’appli' },
+    right: { name: 'db', sub: 'PostgreSQL', port: ':5432' }
+  }"
+  network="excuses-net"
+  zone-label="réseau"
+  host-label="Machine hôte"
+  aria-label="Machine hôte avec les conteneurs excuses et db sur le réseau excuses-net"
+/>
 
-<div v-click="1">
-
-Un conteneur a **son propre réseau** : `localhost` y désigne le conteneur, pas la machine ni ses voisins.
-
-</div>
-
-<div v-click="2">
-
-`DATABASE_URL` avec `localhost` dans le conteneur → `ECONNREFUSED` : rien n'écoute sur SON port 5432.
-
-</div>
-
-<div v-click="3">
-
-Sur `excuses-net`, on adresse `db` **par son nom** : `postgres://…@db:5432/excuses`. **La panne la plus fameuse de Docker.**
-
-</div>
+<div>
 
 <Terminal
   title="docker logs excuses" prompt="$" :clicks="true"
@@ -340,7 +312,19 @@ Sur `excuses-net`, on adresse `db` **par son nom** : `postgres://…@db:5432/exc
   ]"
 />
 
+<v-click>
+
+`localhost` dans un conteneur = **le conteneur lui-même** : `db:5432` par son nom, sur `excuses-net`. **La panne la plus fameuse de Docker.**
+
+</v-click>
+
+</div>
+
+</div>
+
 <!--
+Démontre <NetworkMap> (5 clics) : sans réseau (ENOTFOUND db), excuses-net créé, localhost → ECONNREFUSED avec le paquet qui rebondit sur excuses lui-même, puis db:5432 joint par son nom.
+Choix de synchro : la légende du composant narre chaque étape ; le Terminal docker logs (sortie réelle) et le v-click final complètent — le texte de conclusion arrive après la preuve, pas en doublon des messages.
 Sortie réelle (docker logs du conteneur avec DATABASE_URL=localhost). Démo flash : run avec localhost → ECONNREFUSED, puis correction vers db.
 -->
 

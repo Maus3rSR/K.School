@@ -182,7 +182,7 @@ Pour chaque piège, l'étudiant remplit une **fiche d'incident** : quel job a bl
 | S1 ch1 | GitHub : dépôt **public** créé depuis le modèle | Public : minutes Actions illimitées, image GHCR publique |
 | S1 ch5 | Neon (connexion GitHub) : projet + `DATABASE_URL` | Gratuit, sans carte, sans expiration ; mise en veille après 5 min |
 | S1 ch5 | Render (connexion GitHub) : service web sur image GHCR, `DATABASE_URL` réglée dans Render | Service sur image : Render ne redéploie jamais seul |
-| S1 ch5 | Paquet GHCR passé en public | Sinon Render demande un identifiant de registre |
+| S1 ch5 | Paquet GHCR passé en public, lié au dépôt par le `LABEL` source posé avant le premier push | Sinon Render demande un identifiant de registre ; sans lien, la CI de la S2 ne peut pas pousser |
 | S2 ch4 | Secret GitHub `RENDER_DEPLOY_HOOK`, variable GitHub `APP_URL` | Le deploy hook est un secret : le régénérer s'il fuit |
 | S2 ch5 | Discord de la promo, secret GitHub `DISCORD_WEBHOOK_URL` | Un webhook partagé par la promo, régénéré après le module |
 

@@ -28,4 +28,5 @@ USER node
 EXPOSE 3000
 CMD ["node", "dist/main"]
 
-LABEL org.opencontainers.image.source="https://github.com/IUT-Metz-Kevin/Excuses-as-a-Service"
+# À remplacer par VOTRE dépôt avant le premier push : ce lien donne ensuite à la CI le droit de pousser dans le paquet
+LABEL org.opencontainers.image.source="https://github.com/<vous>/<dépôt>"

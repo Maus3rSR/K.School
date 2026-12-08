@@ -174,7 +174,7 @@ docker build --build-arg GIT_SHA=$(git rev-parse --short HEAD) \
   --build-arg BUILD_DATE=$(date -u +%Y-%m-%dT%H:%M:%SZ) -t excuses:sha .
 ```
 
-Relancer le conteneur : `curl localhost:3000/version` → `{"commit":"<sha>","builtAt":"…"}` — l'image sait d'où elle vient. `docker inspect excuses:sha` → le LABEL OCI `org.opencontainers.image.source`.
+Relancer le conteneur : `curl localhost:3000/version` → `{"commit":"<sha>","builtAt":"…"}` — l'image sait d'où elle vient. `docker inspect excuses:sha` → le LABEL OCI `org.opencontainers.image.source`, qui doit pointer vers **son propre dépôt avant le premier push** : ce lien donne ensuite à la CI le droit d'écrire dans le paquet.
 
 ### 5.2 Push vers GHCR (≈ 2 min)
 

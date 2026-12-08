@@ -233,7 +233,7 @@ Le job `image` reproduit **exactement** le geste manuel de la S1 ch5 : `docker l
 
 <v-click>
 
-Le paquet est **le même** qu'en S1 : déjà public, déjà lié au dépôt. La CI ajoute juste des tags `sha-…` à chaque merge sur `main`.
+Le paquet est **le même** qu'en S1 : déjà public, et lié à votre dépôt par le LABEL de la S1, donc la CI hérite du droit d'y pousser. Elle ajoute juste des tags `sha-…` à chaque merge sur `main`.
 
 </v-click>
 

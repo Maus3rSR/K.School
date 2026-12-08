@@ -174,7 +174,7 @@ docker run --rm -d --name excuses --network excuses-net \
 
 **Étape A5.1** — **GitHub PAT** : GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic) → cochez `write:packages` (+ `read:packages`) → générez. **Gardez-le secret, ne le commitez jamais.**
 
-**Étape A5.2** — **GIT_SHA au build** : ajoutez au Dockerfile les lignes qui rendent l'image traçable — **dans l'étape finale, juste après `COPY --from=build`** (un `ENV` dans l'étape build n'atteindrait pas l'image finale ; et une valeur qui change à chaque build, placée avant `npm ci`, casserait le cache de cette couche — chapitre 3). Les placeholders `<vous>`/`<dépôt>` sont à remplacer ; le mécanisme est sur la slide du chapitre :
+**Étape A5.2** — **GIT_SHA au build** : ajoutez au Dockerfile les lignes qui rendent l'image traçable — **dans l'étape finale, juste après `COPY --from=build`** (un `ENV` dans l'étape build n'atteindrait pas l'image finale ; et une valeur qui change à chaque build, placée avant `npm ci`, casserait le cache de cette couche — chapitre 3). Les placeholders `<vous>`/`<dépôt>` sont à remplacer par l'URL de **votre** dépôt **avant le premier push** (sinon en S2 le workflow sera refusé au push) ; le mécanisme est sur la slide du chapitre :
 
 ```dockerfile
 ARG GIT_SHA
@@ -230,7 +230,7 @@ Répondez à ces questions **par écrit** dans `REPONSES.md` à la racine de vot
 - **`docker compose`** : remplacez vos deux `docker run` par un `compose.yaml` (services `app` + `db` sur `excuses-net`). Doc : https://docs.docker.com/compose/
 - **Vérifier l'utilisateur** : confirmez que le conteneur tourne en `node` (`docker exec excuses whoami`) — et essayez de comprendre ce qui se passerait en `root`.
 - **`docker history`** : comparez les couches de votre image finale ; identifiez ce que `npm ci --omit=dev` a retiré.
-- **Aller plus loin sur GHCR** : liez le paquet à votre dépôt via le `LABEL` OCI et explorez les versions (`:latest` vs `:<sha>`).
+- **Aller plus loin sur GHCR** : explorez les versions (`:latest` vs `:<sha>`).
 
 ---
 
@@ -241,6 +241,7 @@ Répondez à ces questions **par écrit** dans `REPONSES.md` à la racine de vot
 - [ ] `Dockerfile` écrit, image construite, appli conteneurisée répond (`/health`, `/version`, `/excuses/random`)
 - [ ] `DATABASE_URL` utilise `db:5432` (pas `localhost`) dans le conteneur
 - [ ] `.dockerignore` présent, image multi-étapes allégée
+- [ ] LABEL source pointant vers votre dépôt, posé avant le premier push
 - [ ] Image poussée sur GHCR, paquet public
 - [ ] Service Render « Existing image » déployé, `DATABASE_URL` Neon (`sslmode=require`)
 - [ ] URL publique : `/health` ok, `/version` affiche le sha
@@ -259,3 +260,4 @@ Répondez à ces questions **par écrit** dans `REPONSES.md` à la racine de vot
 | `denied` / `invalid reference format` sur push | majuscule dans le nom | minuscules uniquement |
 | Render ne peut pas tirer l'image | paquet privé | Package settings → public |
 | `/health` lent au premier appel | instance gratuite endormie | réessayez après ≈ 1 min |
+| En S2, `docker push` du workflow refusé (`denied`) malgré `packages: write` | LABEL absent, faux, ou ajouté après le premier push | corrigez le LABEL ; pour un paquet déjà publié : Package settings → Manage Actions access → Add Repository (Write) |

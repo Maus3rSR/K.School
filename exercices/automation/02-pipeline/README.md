@@ -334,7 +334,7 @@ Répondez à ces questions **par écrit** dans `REPONSES.md` à la racine de vot
 | `npm ci` échoue | lockfile absent ou divergé | `package-lock.json` doit être commité ; `npm ci` exige lock+package.json en sync |
 | `test:e2e` timeout/connexion | `DATABASE_URL` fausse ou service pas prêt | vérifiez le mot de passe, `localhost:5432`, le `POSTGRES_DB` |
 | Job `image` ignoré (skipped) sur PR | `if: github.event_name == 'push'` | normal — les images ne se publient que sur `main` |
-| `docker push` denied | `permissions: packages: write` absent | ajoutez-le au job `image` |
+| `docker push` denied | `permissions: packages: write` absent, **ou** paquet non lié à ce dépôt (LABEL de la S1 absent/faux) | ajoutez la permission ; sinon Package settings → **Manage Actions access** → Add Repository (Write) |
 | `imgURL` rejeté (400) | pas URL-encodé ou tag inexistant | encodez `%2F`/`%3A`, vérifiez le tag `sha-…` dans Packages |
 | `/version` timeout dans deploy | Render lent ou mauvais `APP_URL` | attendez ~3 min, vérifiez `APP_URL` sans slash final, le service est-il Free (sommeil) ? |
 | Pas de message Discord | webhook mal copié ou `DISCORD_WEBHOOK_URL` absent | recréez le webhook, vérifiez le secret, testez le `curl` en local |

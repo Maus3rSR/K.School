@@ -203,7 +203,7 @@ objective: 2
 
 <v-click>
 
-Le `LABEL org.opencontainers.image.source` dans le Dockerfile relie le paquet à son dépôt, une pratique courante pour la traçabilité.
+Le `LABEL org.opencontainers.image.source` doit pointer vers **votre** dépôt **avant le premier push** : le paquet hérite alors des droits du dépôt, et la CI de la S2 pourra y pousser. Lié après coup ou vers un autre dépôt → pas d'héritage.
 
 </v-click>
 
@@ -281,6 +281,7 @@ transition: slide-up | slide-down
   duration="39 min" level="guidé"
   :criteria="[
     'PAT GitHub créé (write:packages) et utilisé via --password-stdin',
+    'LABEL org.opencontainers.image.source pointé vers votre dépôt avant le premier push',
     'Image poussée sur ghcr.io/<utilisateur>/excuses-as-a-service:<sha>',
     'Paquet GHCR passé en public',
     'Service Render « Existing image » déployé, DATABASE_URL Neon (sslmode=require) définie',
@@ -289,6 +290,7 @@ transition: slide-up | slide-down
   :hints="[
     'Prédisez avant de lancer : pourquoi le push échoue si le nom contient une majuscule ?',
     'Le PAT se crée dans GitHub → Settings → Developer settings → Tokens (classic) → write:packages',
+    'Le LABEL source doit pointer vers VOTRE dépôt et être posé AVANT le premier push, sinon pas d\'héritage des droits',
     'Render refuse une image privée : passez le paquet en public dans Package settings',
     'Instance gratuite : /health peut mettre ≈ 1 min à répondre au premier appel, réessayez'
   ]">

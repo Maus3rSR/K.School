@@ -77,7 +77,8 @@ Chaque notion se traite complète, comme dans les autres cours K.School :
 ### Budget de temps
 
 - `duration` d'un chapitre = slides + démo flash + pratique
-- **S1 et S2** : 20 min de pause + 20 min de marge en début (accueil, rappel du fil rouge, lexique/ressources) + 20 min de marge en fin (bilan, présentation de la Partie B) = **180 min utiles** ; chapitres planifiés à **170 min** (marge supplémentaire pour les créations de comptes et les pipelines lents)
+- **S1** : 20 min de pause + 20 min de marge en début (accueil, rappel du fil rouge, lexique/ressources) + 20 min de marge en fin (bilan, présentation de la Partie B) = **180 min utiles** ; chapitres planifiés à **170 min** (marge supplémentaire pour les créations de comptes et les pipelines lents)
+- **S2** : 20 min de pause + 20 min de marge en début + **13 min** de marge en fin (bilan, présentation de la Partie B) ; chapitres planifiés à **177 min** (≤ 180 min utiles) — les schémas animés ajoutent 7 min par rapport à la S1, la marge de fin passe de 20 à 13 min (marge supplémentaire pour les créations de comptes et les pipelines lents conservée)
 - **S3** : 20 min de marge en début + 20 min de pause + **60 min de QCM** = **140 min utiles** ; chapitres planifiés à **135 min**
 - La pratique est dimensionnée pour un étudiant lent : ≈ **2 à 3× le temps de démo du même geste**, attentes de build comprises
 - Densité : 3-4 notions nouvelles par séance, un seul « aperçu » au maximum
@@ -122,11 +123,11 @@ Deck : `slides-pipeline.md` · Exercice : `exercices/automation/02-pipeline`
 
 | Ch. | Titre | Durée (théorie / pratique) | Contenu | Tag `reference` |
 |---|---|---|---|---|
-| 1 | Anatomie d'un workflow | 30 min (10 / 20) | Déclencheur, job, étape, runner, logs ; slides : « hello » sur `push` ; pratique : workflow sur PR qui affiche la version de Node ; indentation cassée provoquée | `s2-ch1-workflow` |
+| 1 | Anatomie d'un workflow | 32 min (12 / 20) | Déclencheur, job, étape, runner, logs ; slides : « hello » sur `push` ; pratique : workflow sur PR qui affiche la version de Node ; indentation cassée provoquée | `s2-ch1-workflow` |
 | 2 | CI : tester à chaque PR | 45 min (15 / 30) | Slides : job `build` ; pratique : job `test` avec Postgres en conteneur de service ; test cassé → croix rouge ; protection de branche (vérifications obligatoires) | `s2-ch2-ci` |
-| 3 | Construire et publier depuis la CI | 35 min (10 / 25) | `docker login` avec `GITHUB_TOKEN`, `permissions: packages: write` ; slides : tag `latest` ; pratique : tag `sha-…` | `s2-ch3-image-ci` |
-| 4 | CD : déployer sur Render | 45 min (10 / 35) | Secret `RENDER_DEPLOY_HOOK` + `imgURL`, `needs:` ; attendre `/version` avec réessais (réveil de l'instance) ; retour arrière vers un ancien `sha-…` | `s2-ch4-cd` |
-| 5 | Prévenir l'équipe | 15 min (5 / 10) | Webhook Discord en `curl` ; slides : message de succès ; pratique : message d'échec (`if: failure()`) ; le canal de la promo devient le tableau des déploiements | `s2-ch5-discord` |
+| 3 | Construire et publier depuis la CI | 37 min (12 / 25) | `docker login` avec `GITHUB_TOKEN`, `permissions: packages: write` ; slides : tag `latest` ; pratique : tag `sha-…` | `s2-ch3-image-ci` |
+| 4 | CD : déployer sur Render | 47 min (12 / 35) | Secret `RENDER_DEPLOY_HOOK` + `imgURL`, `needs:` ; attendre `/version` avec réessais (réveil de l'instance) ; retour arrière vers un ancien `sha-…` | `s2-ch4-cd` |
+| 5 | Prévenir l'équipe | 16 min (6 / 10) | Webhook Discord en `curl` ; slides : message de succès ; pratique : message d'échec (`if: failure()`) ; le canal de la promo devient le tableau des déploiements | `s2-ch5-discord` |
 
 - **Notions nouvelles (4)** : workflow GitHub Actions · CI (tests et conteneur de service) · publication d'une image depuis la CI (jeton, permissions, tag) · CD par deploy hook
 - **Livrable** : un merge sur `main` enchaîne tests → image → publication → mise en ligne → message Discord, sans action manuelle

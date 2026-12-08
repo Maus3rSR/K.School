@@ -1,6 +1,9 @@
-// Scénarios des slides <JobRun> (« PR ou push », « Sur une PR, la prod ne bouge pas »,
-// « Quel job notifie »), un par chapitre : `groups` = cellules de jobs (needs/if), `effects` = panneaux
-// d'effets avec leur contenu par défaut, `steps` = les clics.
+// Scénarios des slides <JobRun> (« Un push, un job », « Une PR, un test »,
+// « PR ou push : quels jobs tournent ? », « Sur une PR, la prod ne bouge pas »,
+// « Quel job notifie, et quand ? »), un par chapitre, cumulatifs : ch1 hello,
+// ch2 test, ch3 + image, ch4 + deploy, ch5 + notify — `groups` = cellules de
+// jobs (needs/if), `effects` = panneaux d'effets avec leur contenu par défaut,
+// `steps` = les clics.
 // Chaque étape = { ev, states { jobId: 'idle'|'run'|'ok'|'fail'|'skip' },
 // why { jobId: raison }, hl ['jobId:clé'], fx { cléPanneau: [[texte, classes?]] },
 // message } — un job absent de `states` est « idle », un panneau d'effet
@@ -10,12 +13,14 @@ const NEW = 'sha-a1b2c3d'
 const PR = 'pull_request · fix-typo'
 const PUSH = 'push · main'
 const PR2 = 'pull_request · votes-x2'
+const PR_FIX = 'pull_request · fix-typo (corrigée)'
 const P0 = [['—']]
 const R0 = [[OLD]]
 const D0 = [[`en ligne : ${OLD}`]]
 const MERGED = [['fusionnée dans main', 'ok']]
 
 const JOBS = {
+  hello: { id: 'hello', conds: [{ key: 'on', value: 'push' }] },
   test: { id: 'test', conds: [{ key: 'on', value: 'pull_request, push' }] },
   image: { id: 'image', conds: [{ key: 'needs', value: 'test' }, { key: 'if', value: 'push' }] },
   deploy: { id: 'deploy', conds: [{ key: 'needs', value: 'image' }] },
@@ -36,23 +41,95 @@ const reg = { key: 'reg', title: 'GHCR (les images)', lines: R0 }
 const prod = { key: 'prod', title: 'Render (la prod)', lines: D0 }
 const disc = { key: 'disc', title: 'Discord', lines: P0 }
 
-// Chapitre 3 (CI) : test puis image — needs + if: push.
-export const jobRunCi = {
-  groups: [cell('test'), cell('image')],
-  effects: [pr, reg],
+// Chapitre 1 (anatomie) : un seul job hello — on: push.
+export const jobRunHello = {
+  groups: [cell('hello')],
+  effects: [{ key: 'actions', title: "L'onglet Actions", lines: [['aucun run']] }],
   steps: [
     {
       ev: null,
       states: {},
       why: {},
-      fx: { pr: [], reg: R0 },
+      fx: { actions: [] },
+      message: "Un workflow, un job : hello. Il se déclenche quand l'événement on: arrive."
+    },
+    {
+      ev: PUSH,
+      states: { hello: 'run' },
+      why: {},
+      fx: { actions: [['run en cours…', 'wait']] },
+      message: 'Un push sur main : GitHub lance le job hello.'
+    },
+    {
+      ev: PUSH,
+      states: { hello: 'ok' },
+      why: {},
+      fx: { actions: [['✓ hello · 12 s', 'ok']] },
+      message: "Le run apparaît dans l'onglet Actions, avec ses logs."
+    }
+  ]
+}
+
+// Chapitre 2 (CI) : un seul job test — on: pull_request, push.
+export const jobRunTest = {
+  groups: [cell('test')],
+  effects: [pr],
+  steps: [
+    {
+      ev: null,
+      states: {},
+      why: {},
+      fx: { pr: [] },
+      message: 'Le job test se lance sur chaque pull request.'
+    },
+    {
+      ev: PR,
+      states: { test: 'run' },
+      why: {},
+      fx: { pr: [['check test en cours…', 'wait']] },
+      message: 'La pull request est ouverte : le job test démarre.'
+    },
+    {
+      ev: PR,
+      states: { test: 'fail' },
+      why: {},
+      fx: { pr: [['✗ fusion bloquée', 'no']] },
+      message: 'Test rouge : la PR ne peut pas être fusionnée.'
+    },
+    {
+      ev: PR_FIX,
+      states: { test: 'ok' },
+      why: {},
+      fx: { pr: [['✓ fusion possible', 'ok']] },
+      message: 'On corrige, le test repasse : la fusion est possible.'
+    }
+  ]
+}
+
+// Chapitre 3 (CI) : test puis image — needs + if: push.
+// Les tags sha-… ne sont pas encore introduits : le panneau GHCR de ce
+// scénario utilise des libellés génériques (OLD/NEW restent pour ch4-ch5).
+const PREV_IMG = 'image précédente'
+const NEW_IMG = 'nouvelle image'
+const R0_CI = [[PREV_IMG]]
+const regCi = { key: 'reg', title: 'GHCR (les images)', lines: R0_CI }
+
+export const jobRunCi = {
+  groups: [cell('test'), cell('image')],
+  effects: [pr, regCi],
+  steps: [
+    {
+      ev: null,
+      states: {},
+      why: {},
+      fx: { pr: [], reg: R0_CI },
       message: 'Deux jobs : test, puis image. image attend test (needs) et ne tourne que sur un push (if).'
     },
     {
       ev: PR,
       states: { test: 'run' },
       why: {},
-      fx: { pr: [['check test en cours…', 'wait']], reg: R0 },
+      fx: { pr: [['check test en cours…', 'wait']], reg: R0_CI },
       message: 'On ouvre une pull request : le job test démarre.'
     },
     {
@@ -60,7 +137,7 @@ export const jobRunCi = {
       states: { test: 'ok', image: 'skip' },
       hl: ['image:if'],
       why: { image: 'pas un push' },
-      fx: { pr: [['✓ fusion possible', 'ok']], reg: R0 },
+      fx: { pr: [['✓ fusion possible', 'ok']], reg: R0_CI },
       message: "Tests verts, mais une PR n'est pas un push : image est ignoré. Aucune image n'est publiée pour une simple proposition."
     },
     {
@@ -68,15 +145,15 @@ export const jobRunCi = {
       states: { test: 'ok', image: 'run' },
       hl: ['image:if'],
       why: {},
-      fx: { pr: MERGED, reg: R0 },
+      fx: { pr: MERGED, reg: R0_CI },
       message: "On fusionne : c'est un push sur main. test repasse, puis image démarre."
     },
     {
       ev: PUSH,
       states: { test: 'ok', image: 'ok' },
       why: {},
-      fx: { pr: MERGED, reg: [[OLD], [NEW, 'new']] },
-      message: "L'image sha-a1b2c3d est publiée sur GHCR. Son nom donne le commit qui l'a produite."
+      fx: { pr: MERGED, reg: [[PREV_IMG], [NEW_IMG, 'new']] },
+      message: 'Une nouvelle image est publiée sur GHCR.'
     }
   ]
 }

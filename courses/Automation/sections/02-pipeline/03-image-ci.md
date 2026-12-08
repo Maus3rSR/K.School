@@ -2,7 +2,7 @@
 layout: chapter
 transition: slide-left | slide-right
 number: 03
-duration: 35 min
+duration: 37 min
 ---
 
 # Construire et publier depuis la CI
@@ -12,7 +12,7 @@ duration: 35 min
 - Choisir un tag traçable plutôt qu'une étiquette mobile
 
 <!--
-Durée (35 min) = slides (≈ 10 min) + démo flash (≈ 5 min : job image, tag latest vs sha, paquet GHCR) + « À vous » A3 (≈ 20 min).
+Durée (37 min) = slides (≈ 12 min) + démo flash (≈ 5 min : job image, tag latest vs sha, paquet GHCR) + « À vous » A3 (≈ 20 min).
 Le job image n'attend que les tests verts (needs:) et ne tourne que sur push main (if:).
 Node absent des postes : docker build/push s'exécutent dans le runner (Docker préinstallé sur ubuntu-latest).
 -->
@@ -51,6 +51,28 @@ Et **`if: github.event_name == 'push'`** : on ne publie une image que sur `main`
 <!--
 needs: = ordre et condition (le job attend ET exige le succès du précédent) ;
 if: = filtre d'événement (push main seulement). Deux mécanismes différents, tous deux nouveaux.
+-->
+
+---
+transition: slide-up | slide-down
+objective: 1
+---
+
+# PR ou push : quels jobs tournent ?
+
+<script setup>
+import { jobRunCi } from '/references/pipeline-jobs'
+</script>
+
+<JobRun
+  :groups="jobRunCi.groups"
+  :effects="jobRunCi.effects"
+  :steps="jobRunCi.steps"
+/>
+
+<!--
+Démontre <JobRun> : 5 clics — test puis image ; needs: fait attendre, if: push fait ignorer image sur une PR et la fait tourner sur un push. Les panneaux PR et GHCR montrent ce qui est touché à chaque étape.
+Elle illustre needs: et if: tout juste énoncés dans « Le build, encore une fois » ; le panneau GHCR utilise des libellés génériques, les tags sha-… ne sont introduits que par les slides suivantes.
 -->
 
 ---
@@ -194,28 +216,6 @@ import { tagsCi, tagCatalog } from '/references/image-tags'
 <!--
 Démontre <TagShelf> : 2 clics — l'étiquette latest (ambre) se décolle de l'ancienne image et se recolle sur la nouvelle à chaque build, pendant que sha-… reste figé. Pas de pointeur prod : le CD arrive au chapitre 4 (prod=null dans les données → la puce ne s'affiche pas).
 Le message d'intro est adapté (pas de mention de Render, pas encore introduit).
--->
-
----
-transition: slide-up | slide-down
-objective: 1
----
-
-# PR ou push : quels jobs tournent ?
-
-<script setup>
-import { jobRunCi } from '/references/pipeline-jobs'
-</script>
-
-<JobRun
-  :groups="jobRunCi.groups"
-  :effects="jobRunCi.effects"
-  :steps="jobRunCi.steps"
-/>
-
-<!--
-Démontre <JobRun> : 5 clics — test puis image ; needs: fait attendre, if: push fait ignorer image sur une PR et la fait tourner sur un push. Les panneaux PR et GHCR montrent ce qui est touché à chaque étape.
-Placée ici (et non juste après « Le build ») car le scénario montre des tags sha-… et GHCR, introduits par les deux slides précédentes. needs: et if: viennent d'être vus ; GHCR et sha-… aussi.
 -->
 
 ---

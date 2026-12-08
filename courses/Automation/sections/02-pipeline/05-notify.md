@@ -2,7 +2,7 @@
 layout: chapter
 transition: slide-left | slide-right
 number: 05
-duration: 15 min
+duration: 16 min
 ---
 
 # Prévenir l'équipe
@@ -12,7 +12,7 @@ duration: 15 min
 - Suivre les déploiements dans le salon Discord de l'équipe
 
 <!--
-Durée (15 min) = slides (≈ 5 min) + démo flash (≈ 3 min : notify-ok succès, échec provoqué → notify-ko) + « À vous » A5 (≈ 7 min).
+Durée (16 min) = slides (≈ 6 min) + démo flash (≈ 3 min : notify-ok succès, échec provoqué → notify-ko) + « À vous » A5 (≈ 7 min).
 La slide montre le message de SUCCÈS ; la consigne demande le message d'ÉCHEC (if: failure()) : diversité.
 Secret : DISCORD_WEBHOOK_URL. Le canal Discord de la promo = le tableau des déploiements du projet.
 -->

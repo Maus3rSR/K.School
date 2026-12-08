@@ -2,7 +2,7 @@
 layout: chapter
 transition: slide-left | slide-right
 number: 01
-duration: 30 min
+duration: 32 min
 ---
 
 # Anatomie d'un workflow
@@ -13,7 +13,7 @@ duration: 30 min
 
 <!--
 Accroche : la S1 a automatisé le build et la mise en ligne À LA MAIN ; la S2 les fait faire par un robot.
-Durée (30 min) = slides (≈ 10 min) + démo flash (≈ 5 min : workflow hello sur push, PR, indentation cassée) + « À vous » A1 (≈ 15 min).
+Durée (32 min) = slides (≈ 12 min) + démo flash (≈ 5 min : workflow hello sur push, PR, indentation cassée) + « À vous » A1 (≈ 15 min).
 Node absent des postes : tout se passe sur github.com (éditeur web ou git pour pousser les YAML).
 -->
 
@@ -166,6 +166,28 @@ Un workflow = un fichier. Un job = un runner. Une étape = une commande ou une *
 Exemple VOISIN de la pratique : celui-ci se déclenche sur push et dit bonjour ;
 la consigne demandera un déclencheur pull_request et l'affichage de la version de Node.
 Valide par actionlint ; la syntaxe on/jobs/steps/runs-on est la même dans les deux.
+-->
+
+---
+transition: slide-up | slide-down
+objective: 2
+---
+
+# Un push, un job
+
+<script setup>
+import { jobRunHello } from '/references/pipeline-jobs'
+</script>
+
+<JobRun
+  :groups="jobRunHello.groups"
+  :effects="jobRunHello.effects"
+  :steps="jobRunHello.steps"
+/>
+
+<!--
+Démontre <JobRun> : 3 clics — un seul job hello ; on: push le déclenche, le run apparaît dans l'onglet Actions avec ses logs.
+Le scénario complet du plus petit workflow : un événement, un job, un run visible.
 -->
 
 ---

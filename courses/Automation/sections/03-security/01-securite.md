@@ -214,10 +214,10 @@ Résultat : les workflows qui disaient `uses: tj-actions/changed-files@v35` exé
 <TermCard term="Pinning" translation="(Épinglage)" definition="Référencer une action par son SHA de commit complet plutôt que par un tag mobile, pour garantir que le code exécuté ne change jamais" />
 
 ```yaml
-uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
+uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
 ```
 
-Le commentaire `# v3.7.0` garde la lisibilité ; le SHA garantit l'intégrité.
+Le commentaire `# v4.8.0` garde la lisibilité ; le SHA garantit l'intégrité.
 
 <!--
 Faits vérifiés (Wiz, Snyk, CISA, Palo Alto Unit42) : compromission ~14 mars 2025, CVE-2025-30066, tags déplacés, ~23k dépôts, SHA-pinned immunisés. reviewdog/action-setup (CVE-2025-30154) a servi de vecteur.
@@ -236,7 +236,7 @@ Remplace le `echo $TOKEN | docker login` manuel :
 
 ```yaml
 - name: Login to GHCR
-  uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
+  uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
   with:
     registry: ghcr.io
     username: ${{ github.actor }}
@@ -244,7 +244,7 @@ Remplace le `echo $TOKEN | docker login` manuel :
 ```
 
 - `username`/`password` : le token du workflow, jamais en clair dans un `run:`.
-- Le SHA `c94ce9f…` correspond au tag `v3.7.0` (vérifié via `git ls-remote`).
+- Le SHA `8aa5831…` correspond au tag `v4.8.0` (vérifié via `git ls-remote`).
 
 <!--
 login-action est montré en slides ; build-push-action sera pratiqué (diversité). SHA réel obtenu par git ls-remote sur docker/login-action.
@@ -261,7 +261,7 @@ objective: 3
 
 ```yaml
 - name: Build image
-  uses: docker/build-push-action@4f58ea79222b3b9dc2c8bbdd6debcef730109a75 # v6.9.0
+  uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
   with:
     context: .
     load: true

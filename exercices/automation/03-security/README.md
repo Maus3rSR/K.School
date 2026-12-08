@@ -30,7 +30,7 @@ Ajoute un job `security` qui scanne le dépôt avec gitleaks **en conteneur** (`
   security:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Scan for secrets
         run: docker run --rm -v "$GITHUB_WORKSPACE:/____" zricethezav/gitleaks:____ dir /____
 ```

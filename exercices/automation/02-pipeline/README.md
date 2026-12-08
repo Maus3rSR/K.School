@@ -73,8 +73,8 @@ jobs:
   node-version:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
       - run: ____
@@ -117,8 +117,8 @@ jobs:
     env:
       DATABASE_URL: postgres://postgres:____@localhost:5432/excuses
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
           cache: npm
@@ -162,7 +162,7 @@ jobs:
       contents: read
       packages: ____        # le droit de pousser une image sur GHCR
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Login to GHCR
         run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
       - name: Build and push image
@@ -330,7 +330,7 @@ Répondez à ces questions **par écrit** dans `REPONSES.md` à la racine de vot
 |---|---|---|
 | Run absent dans Actions | `on:` mal configuré ou fichier pas poussé | vérifiez `on: pull_request`, le fichier est sur la branche de la PR |
 | « Invalid workflow file » | indentation YAML cassée | YAML = 2 espaces par niveau ; validez sur un éditeur YAML |
-| `node: command not found` | `setup-node` absent ou mal configuré | `uses: actions/setup-node@v4` + `node-version: 24` |
+| `node: command not found` | `setup-node` absent ou mal configuré | `uses: actions/setup-node@v6` + `node-version: 24` |
 | `npm ci` échoue | lockfile absent ou divergé | `package-lock.json` doit être commité ; `npm ci` exige lock+package.json en sync |
 | `test:e2e` timeout/connexion | `DATABASE_URL` fausse ou service pas prêt | vérifiez le mot de passe, `localhost:5432`, le `POSTGRES_DB` |
 | Job `image` skipped sur PR | `if: github.event_name == 'push'` | normal — les images ne se publient que sur `main` |

@@ -457,3 +457,152 @@ transition: slide-up | slide-down
 <!--
 Démontre `<ModelInstances>` + `<useClickSteps>` : chaque clic applique une étape `{ op, name, item?, message?, cmd? }` et l'état est une fonction pure du nombre de clics — revenir en arrière recalcule tout, sans minuteur ni boutons. `showCommands` (défaut true) affiche la commande en légende via `<CommandLine variant="muted">`. Briques seules : `<StatusBadge>`, `<ModelCard>`, `<InstanceCard>`. Cas d'école : `courses/Automation/sections/01-containers/02-image-conteneur.md`.
 -->
+
+---
+transition: slide-up | slide-down
+---
+
+# Dérouler une commande, argument par argument
+
+<CommandBreakdown
+  command="nimbus run"
+  :args="[
+    { key: 'detach', label: '-d' },
+    { key: 'port', label: '-p 3000:3000' },
+    { key: 'name', label: '--name web' },
+    { key: 'img', label: 'nimbus-base' }
+  ]"
+  :steps="[
+    { key: null, message: 'Une commande, quatre morceaux. On les regarde un par un.', ctr: 'hidden', term: [{ t: '$ ', c: 'cur' }], page: { state: 'idle' } },
+    { key: 'img', message: 'nimbus-base : le modèle de départ. S’il n’est pas local, il est récupéré.', ctr: 'up', name: 'calme-otter', rand: true, term: [{ t: '$ nimbus run nimbus-base' }, { t: 'Image introuvable, téléchargement…', c: 'dim' }, { t: '$ ', c: 'cur' }], badge: 'blocked', page: { state: 'idle' } },
+    { key: 'name', chip: { text: 'sans --name', kind: 'ko' }, message: 'Sans --name, Nimbus invente un nom au hasard.', ctr: 'up', name: 'calme-otter', rand: true, focus: true, term: [{ t: '$ nimbus ps', c: 'dim' }, { t: 'calme-otter', c: 'dim' }, { t: '$ ', c: 'cur' }], page: { state: 'idle' } },
+    { key: 'name', chip: { text: 'avec --name', kind: 'ok' }, message: 'Avec --name web, on choisit le nom.', ctr: 'up', name: 'web', focus: true, term: [{ t: '$ nimbus ps', c: 'dim' }, { t: 'web', c: 'dim' }, { t: '$ ', c: 'cur' }], page: { state: 'idle' } },
+    { key: 'port', chip: { text: 'avec -p', kind: 'ok' }, message: '-p 3000:3000 ouvre un passage vers le port du service.', ctr: 'up', name: 'web', term: [{ t: '$ ', c: 'cur' }], page: { state: 'ok', title: 'Nimbus en ligne', sub: 'la page du service' }, pipe: true },
+    { key: 'detach', chip: { text: 'avec -d', kind: 'ok' }, message: 'Avec -d, le service tourne en arrière-plan.', ctr: 'up', name: 'web', term: [{ t: '$ nimbus run -d --name web -p 3000:3000 nimbus-base' }, { t: 'a1b2c3d4e5f6…', c: 'dim' }, { t: '$ ', c: 'cur' }], badge: 'free', page: { state: 'ok', title: 'Nimbus en ligne', sub: 'la page du service' }, pipe: true }
+  ]"
+  terminal-label="Votre terminal"
+  browser-label="Votre navigateur"
+  container-label="Le service"
+  url="localhost:3000"
+  host-port="3000"
+  container-port="3000"
+  image="nimbus-base"
+  image-label="créé depuis l'image"
+  container-note="serveur web sur le port 3000"
+/>
+
+<!--
+Démontre `<CommandBreakdown>` : les puces de la commande s'allument une à une et trois panneaux (terminal, navigateur, service) montrent l'effet de chaque argument. Données en ligne ; dans un vrai cours elles vivent dans `references/`. Cas d'école : `courses/Automation` (« docker run »).
+-->
+
+---
+transition: slide-up | slide-down
+---
+
+# Deux nœuds qui se parlent
+
+<NetworkMap
+  :steps="[
+    { message: 'Deux services sur la même machine : un client et une API.', cmd: '' },
+    { net: false, path: 'stub', label: 'api:8080 ?', result: { state: 'ko', text: 'ENOTFOUND api' }, mark: 'cross', message: 'Sans réseau, le client ne sait même pas ce que « api » veut dire.', cmd: 'nimbus call http://api' },
+    { net: true, path: null, message: 'On crée un réseau et on y branche les deux services.', cmd: 'nimbus network create nimbus-net' },
+    { net: true, path: 'peer', label: 'api:8080', result: { state: 'ok', text: 'connecté' }, message: 'Sur le réseau, on appelle le service par son nom.', cmd: 'nimbus call http://api' }
+  ]"
+  :nodes="{
+    left: { name: 'client', sub: 'nimbus-cli' },
+    right: { name: 'api', sub: 'nimbus-api', port: ':8080' }
+  }"
+  network="nimbus-net"
+  zone-label="réseau"
+  host-label="Machine hôte"
+  aria-label="Machine hôte avec les services client et api sur le réseau nimbus-net"
+/>
+
+<!--
+Démontre `<NetworkMap>` : 4 clics — échec de résolution sans réseau, création de la zone, puis paquet qui joint l'API par son nom. Le paquet animé suit `path` (`peer`, `self`, `stub`). Cas d'école : `courses/Automation` (chapitres 2 et 3).
+-->
+
+---
+transition: slide-up | slide-down
+---
+
+# L'ordre des étapes = le cache
+
+<LayerStacks
+  :stacks="[
+    { title: 'Bon ordre', tone: 'ok', layers: [
+      { text: 'préparer la base', files: [], secs: 0 },
+      { text: 'installer les dépendances', files: ['deps'], secs: 40 },
+      { text: 'compiler', files: ['code'], secs: 8 },
+      { text: 'emballer', files: [], secs: 1 }
+    ]},
+    { title: 'Mauvais ordre', tone: 'warn', layers: [
+      { text: 'préparer la base', files: [], secs: 0 },
+      { text: 'installer + compiler', files: ['deps', 'code'], secs: 48 },
+      { text: 'emballer', files: [], secs: 1 }
+    ]}
+  ]"
+  :steps="[
+    { event: null, mode: 'todo', message: 'Les mêmes étapes, dans deux ordres. Chacune produit une couche.' },
+    { event: 'nimbus build', mode: 'built', message: 'Premier build : tout est construit.' },
+    { event: 'modifié : src/main.ts', mode: 'built', change: 'code', message: 'On modifie une ligne de code, puis on relance. Que réutilise Nimbus ?' },
+    { event: 'nimbus build', mode: 'rebuild', change: 'code', anim: true, message: 'Une couche qui change entraîne toutes celles du dessous.' },
+    { event: 'modifié : package.json', mode: 'rebuild', change: 'deps', anim: true, message: 'Une dépendance ajoutée : l’installation repart des deux côtés, c’est normal.' },
+    { event: null, mode: 'rebuild', change: 'code', message: 'La règle : ce qui change rarement en haut, ce qui change souvent en bas.' }
+  ]"
+  time-label="build"
+/>
+
+<!--
+Démontre `<LayerStacks>` : 6 clics — au rebuild, la couche touchée et tout ce qui est dessous passent en « reconstruit », le chrono de build le montre. `files` d’une couche = les groupes de changements qui l’invalident. Cas d’école : `courses/Automation` ch3 (Dockerfile).
+-->
+
+---
+transition: slide-up | slide-down
+---
+
+# `latest` bouge, `sha-…` reste
+
+<TagShelf
+  :steps="[
+    { event: null, images: ['rel-01'], latest: 'rel-01', prod: null, message: 'Chaque version publiée porte une ou plusieurs étiquettes.' },
+    { event: 'build n°2', images: ['rel-01', 'rel-02'], latest: 'rel-02', prod: null, isNew: 'rel-02', cmd: 'nimbus publish rel-02', message: 'Un build ajoute une version. `latest` se décolle de l’ancienne et se recolle sur la nouvelle ; `sha-…` reste figé.' }
+  ]"
+  :catalog="{ 'rel-01': 'build du matin', 'rel-02': 'build de midi' }"
+  :slots="4"
+  shelf-label="Registre : les versions publiées"
+  latest-label="latest"
+/>
+
+<!--
+Démontre `<TagShelf>` : 2 clics — l’étiquette mobile `latest` change de version à chaque build pendant que le nom figé reste. `prod` n’apparaît que si une étape le vise (pas de pointeur ici). Cas d’école : `courses/Automation` ch3 et ch4.
+-->
+
+---
+transition: slide-up | slide-down
+---
+
+# Qui tourne, qui est sauté ?
+
+<JobRun
+  :groups="[
+    [{ id: 'lint', conds: [{ key: 'on', value: 'push' }] }],
+    [{ id: 'test', conds: [{ key: 'needs', value: 'lint' }] }],
+    [{ id: 'deploy', conds: [{ key: 'needs', value: 'test' }, { key: 'if', value: 'push' }] }]
+  ]"
+  :effects="[
+    { key: 'pr', title: 'La pull request', lines: [['—']] },
+    { key: 'reg', title: 'Le registre', lines: [['rel-01']] },
+    { key: 'prod', title: 'La production', lines: [['en ligne : rel-01']] }
+  ]"
+  :steps="[
+    { ev: null, states: {}, fx: { pr: [], reg: [['rel-01']], prod: [['en ligne : rel-01']] }, message: 'lint, puis test, puis deploy : chacun attend le précédent.' },
+    { ev: 'pull_request', states: { lint: 'ok', test: 'ok' }, hl: ['deploy:if'], why: { deploy: 'pas un push' }, fx: { pr: [['✓ fusion possible', 'ok']], reg: [['rel-01']], prod: [['en ligne : rel-01']] }, message: 'Sur une PR, deploy est sauté : la prod ne bouge pas.' },
+    { ev: 'push · main', states: { lint: 'ok', test: 'ok', deploy: 'run' }, hl: ['deploy:needs'], fx: { pr: [['fusionnée dans main', 'ok']], reg: [['rel-01'], ['rel-02', 'new']], prod: [['en ligne : rel-01'], ['/version → on attend', 'wait']] }, message: 'Sur un push, deploy démarre et la prod va suivre.' },
+    { ev: 'push · main', states: { lint: 'ok', test: 'ok', deploy: 'ok' }, fx: { pr: [['fusionnée dans main', 'ok']], reg: [['rel-01'], ['rel-02']], prod: [['en ligne : rel-02', 'new ok']] }, message: 'La prod répond rel-02 : tout est vert, sans geste manuel.' }
+  ]"
+/>
+
+<!--
+Démontre `<JobRun>` : 4 clics — chaque job passe par en attente / en cours / réussi / sauté (hachuré + raison) ; `hl` surligne la condition qui décide, `fx` remplissent les panneaux d’effets. Cas d’école : `courses/Automation` ch3, ch4 et ch5 (needs:, if:, if: failure()).
+-->

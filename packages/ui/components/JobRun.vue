@@ -6,7 +6,7 @@ import StepCaption from './StepCaption.vue'
 
 // Fait défiler des jobs conditionnels (needs / if) et leurs effets : chaque
 // job passe par les états « en attente », « en cours… », « réussi »,
-// « échec » ou « sauté » (hachuré, avec la raison), et les panneaux
+// « échec » ou « ignoré » (hachuré, avec la raison), et les panneaux
 // d'effets reflètent ce qui a été touché (PR, registre, prod, messagerie…).
 // `groups` : cellules de jobs affichées côte à côte, chaque cellule =
 // [{ id, conds: [{ key, value }] }] ; `effects` : panneaux
@@ -35,7 +35,7 @@ const props = defineProps({
       run: 'en cours…',
       ok: '✓ réussi',
       fail: '✗ échec',
-      skip: 'sauté'
+      skip: 'ignoré'
     })
   },
   showCommands: {

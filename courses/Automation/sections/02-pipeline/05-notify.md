@@ -126,7 +126,7 @@ notify-ko:
 
 <v-click>
 
-`if: failure()` : le job tourne si **un des needs a échoué**, même si les autres ont été sautés. C'est le pattern « notifier l'échec ».
+`if: failure()` : le job tourne si **un des needs a échoué**, même si les autres ont été ignorés. C'est le pattern « notifier l'échec ».
 
 </v-click>
 
@@ -138,7 +138,7 @@ notify-ko:
 
 <!--
 if: failure() au niveau JOB = le pattern canonique « notify on failure » des docs GitHub.
-needs: [test,image,deploy] + if: failure() → tourne dès qu'un maillon casse, même si les suivants sont skippés.
+needs: [test,image,deploy] + if: failure() → tourne dès qu'un maillon casse, même si les suivants sont ignorés.
 -->
 
 ---
@@ -146,7 +146,7 @@ transition: slide-up | slide-down
 objective: 2
 ---
 
-# Qui tourne, qui est sauté ?
+# Quel job notifie, et quand ?
 
 <script setup>
 import { jobRunNotify } from '/references/pipeline-jobs'

@@ -275,7 +275,7 @@ curl -X POST "$RENDER_DEPLOY_HOOK&imgURL=ghcr.io%2F<owner>%2Fexcuses-as-a-servic
 
 **Étape A5.4** — **Échec provoqué** : cassez une commande `run:` dans le workflow sur votre branche (ex. `npm run lint` → `npm run lintt`), push → la PR affiche un run en échec → le message ❌ arrive dans Discord avec le lien du run. Corrigez, push → le run repasse vert.
 
-> 🔮 **Prédisez avant de lancer** : pourquoi `if: failure()` au niveau du job et pas dans un step ? que se passe-t-il sur une PR où `deploy` est sauté ?
+> 🔮 **Prédisez avant de lancer** : pourquoi `if: failure()` au niveau du job et pas dans un step ? que se passe-t-il sur une PR où `deploy` est ignoré ?
 > ✅ **Vérification** : pipeline vert avec notification ; échec provoqué → message Discord. **Palier** : tag `s2-ch5-discord`.
 
 **Indices** (si bloqué) :
@@ -333,7 +333,7 @@ Répondez à ces questions **par écrit** dans `REPONSES.md` à la racine de vot
 | `node: command not found` | `setup-node` absent ou mal configuré | `uses: actions/setup-node@v6` + `node-version: 24` |
 | `npm ci` échoue | lockfile absent ou divergé | `package-lock.json` doit être commité ; `npm ci` exige lock+package.json en sync |
 | `test:e2e` timeout/connexion | `DATABASE_URL` fausse ou service pas prêt | vérifiez le mot de passe, `localhost:5432`, le `POSTGRES_DB` |
-| Job `image` skipped sur PR | `if: github.event_name == 'push'` | normal — les images ne se publient que sur `main` |
+| Job `image` ignoré (skipped) sur PR | `if: github.event_name == 'push'` | normal — les images ne se publient que sur `main` |
 | `docker push` denied | `permissions: packages: write` absent | ajoutez-le au job `image` |
 | `imgURL` rejeté (400) | pas URL-encodé ou tag inexistant | encodez `%2F`/`%3A`, vérifiez le tag `sha-…` dans Packages |
 | `/version` timeout dans deploy | Render lent ou mauvais `APP_URL` | attendez ~3 min, vérifiez `APP_URL` sans slash final, le service est-il Free (sommeil) ? |

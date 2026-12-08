@@ -1,5 +1,5 @@
-// Scénarios des slides « Qui tourne, qui est sauté ? » (<JobRun>), un par
-// chapitre : `groups` = cellules de jobs (needs/if), `effects` = panneaux
+// Scénarios des slides <JobRun> (« PR ou push », « Sur une PR, la prod ne bouge pas »,
+// « Quel job notifie »), un par chapitre : `groups` = cellules de jobs (needs/if), `effects` = panneaux
 // d'effets avec leur contenu par défaut, `steps` = les clics.
 // Chaque étape = { ev, states { jobId: 'idle'|'run'|'ok'|'fail'|'skip' },
 // why { jobId: raison }, hl ['jobId:clé'], fx { cléPanneau: [[texte, classes?]] },
@@ -61,7 +61,7 @@ export const jobRunCi = {
       hl: ['image:if'],
       why: { image: 'pas un push' },
       fx: { pr: [['✓ fusion possible', 'ok']], reg: R0 },
-      message: "Tests verts, mais une PR n'est pas un push : image est sauté. Aucune image n'est publiée pour une simple proposition."
+      message: "Tests verts, mais une PR n'est pas un push : image est ignoré. Aucune image n'est publiée pour une simple proposition."
     },
     {
       ev: PUSH,
@@ -97,9 +97,9 @@ export const jobRunCd = {
       ev: PR,
       states: { test: 'ok', image: 'skip', deploy: 'skip' },
       hl: ['deploy:needs'],
-      why: { image: 'pas un push', deploy: 'image sautée' },
+      why: { image: 'pas un push', deploy: 'image ignorée' },
       fx: { pr: [['✓ fusion possible', 'ok']], reg: R0, prod: D0 },
-      message: "Sur une PR, image est sauté, donc deploy aussi : un job sauté entraîne ceux qui l'attendent. La prod ne bouge pas."
+      message: "Sur une PR, image est ignoré, donc deploy aussi : un job ignoré entraîne ceux qui l'attendent. La prod ne bouge pas."
     },
     {
       ev: PUSH,
@@ -153,7 +153,7 @@ export const jobRunNotify = {
         prod: [[`en ligne : ${NEW}`, 'new ok']],
         disc: [['✅ déployé (a1b2c3d)', 'new ok msg']]
       },
-      message: "Push sur main, tout est vert : notify-ok poste le message de succès. notify-ko est sauté, il n'y a pas d'échec."
+      message: "Push sur main, tout est vert : notify-ok poste le message de succès. notify-ko est ignoré, il n'y a pas d'échec."
     },
     {
       ev: PR2,
@@ -171,7 +171,7 @@ export const jobRunNotify = {
       ev: PR2,
       states: { test: 'fail', image: 'skip', deploy: 'skip', 'notify-ok': 'skip', 'notify-ko': 'ok' },
       hl: ['notify-ko:if'],
-      why: { image: 'test en échec', deploy: 'image sautée', 'notify-ok': 'deploy sauté' },
+      why: { image: 'test en échec', deploy: 'image ignorée', 'notify-ok': 'deploy ignoré' },
       fx: {
         pr: [['✗ fusion bloquée', 'no']],
         reg: [[OLD], [NEW]],

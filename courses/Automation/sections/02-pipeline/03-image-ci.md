@@ -75,7 +75,10 @@ image:
   steps:
     - uses: actions/checkout@v5
     - name: Login to GHCR
-      run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+      run: |
+        echo "${{ secrets.GITHUB_TOKEN }}" \
+          | docker login ghcr.io \
+            -u "${{ github.actor }}" --password-stdin
 ```
 
 <v-click>
@@ -198,7 +201,7 @@ transition: slide-up | slide-down
 objective: 1
 ---
 
-# Qui tourne, qui est sauté ?
+# PR ou push : quels jobs tournent ?
 
 <script setup>
 import { jobRunCi } from '/references/pipeline-jobs'
@@ -211,7 +214,7 @@ import { jobRunCi } from '/references/pipeline-jobs'
 />
 
 <!--
-Démontre <JobRun> : 5 clics — test puis image ; needs: fait attendre, if: push fait sauter image sur une PR et la fait tourner sur un push. Les panneaux PR et GHCR montrent ce qui est touché à chaque étape.
+Démontre <JobRun> : 5 clics — test puis image ; needs: fait attendre, if: push fait ignorer image sur une PR et la fait tourner sur un push. Les panneaux PR et GHCR montrent ce qui est touché à chaque étape.
 Placée ici (et non juste après « Le build ») car le scénario montre des tags sha-… et GHCR, introduits par les deux slides précédentes. needs: et if: viennent d'être vus ; GHCR et sha-… aussi.
 -->
 

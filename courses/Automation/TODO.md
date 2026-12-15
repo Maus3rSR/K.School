@@ -1,6 +1,6 @@
 # TODO — vérifications avant les séances
 
-Dépôt public publié : `main` + `reference` (tags `s1-*`). Rien de S2/S3 n'est publié ; aucun run GitHub réel n'a été fait.
+Dépôt public publié : `main`, `reference` (tags `s1-*`, `s2-*`, `s3-*`) et `sabotage`. Aucun run GitHub réel n'a été fait.
 
 ## Avant la S1 (dépôt de test créé via « Use this template »)
 
@@ -23,8 +23,8 @@ Dépôt public publié : `main` + `reference` (tags `s1-*`). Rien de S2/S3 n'est
 
 ## S3 — sécurité et Sabotage
 
-- [ ] Publier `sabotage` le jour J : `./publish.sh sabotage` après publication des tags S2 et S3 (`MAX_SEANCE` pour limiter `reference`)
-- [ ] URL `raw.githubusercontent.com/IUT-Metz-Kevin/Excuses-as-a-Service/sabotage/…` accessibles
+- [x] Publier `sabotage` (`./publish.sh sabotage`, patches vérifiés sur `s2-ch5-discord` et `s3-ch1-security`)
+- [x] URL `raw.githubusercontent.com/IUT-Metz-Kevin/Excuses-as-a-Service/sabotage/…` accessibles (200)
 - [ ] SHA épinglés de `docker/login-action` et `docker/build-push-action` ; pull de Trivy et gitleaks sur le runner ; durée du test de fumée
 - [ ] Les 4 pièges rejoués : 1-3 bloqués, 4 passe `s3-ch1-security` et est bloqué par `s3-ch2-smoke-test`
 - [ ] Valider le `docker push` manuel après le scan (écart au « build-push-action remplace build + push »)

@@ -146,7 +146,7 @@ objective: 2
 
 <TermCard term="Job" definition="Bloc de travail dans un workflow : un runner, des étapes ; les jobs peuvent tourner en parallèle ou s'attendre via needs:" />
 
-Dans ton `ci.yml`, ajoute un job `gitleaks` qui :
+Dans ton `ci.yml`, ajoute un job `security` qui :
 
 - tourne sur `push` **et** `pull_request` (pas de `if`) ;
 - fait `checkout` puis lance gitleaks **en conteneur** sur le dépôt ;

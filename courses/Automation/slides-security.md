@@ -25,11 +25,3 @@ src: ./sections/03-security/00-lexique.md
 ---
 src: ./sections/03-security/index.md
 ---
-
----
-src: ./sections/03-security/01-securite.md
----
-
----
-src: ./sections/03-security/02-sabotage.md
----

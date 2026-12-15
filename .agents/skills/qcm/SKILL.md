@@ -27,6 +27,10 @@ grading_mode: global
 
 Retirer ou passer à `false` les options non souhaitées. `time_limit` est en secondes (multiple de 60), `null` = sans limite.
 
+**Progression de difficulté imposée** (facile → difficile) : `random_questions: false` **et** `random_exercises: false` (via MCP, chaque question isolée est dans son propre exercice : mélanger les exercices mélange les questions), une seule section, `random_choices: true`. Ne pas créer de sections « Partie 1/2/3 » pour porter la difficulté : aucun titre neutre n'existe et un titre parlant (« Bases », « Diagnostic ») annonce le niveau.
+
+**Ces options ne sont réglables qu'à la création** : le MCP n'a pas d'outil pour modifier un examen existant. Les fixer avant `create_exam`.
+
 ## Format d'import Evalmee
 
 Le sujet s'importe dans **Evalmee › Créer › Sujet › Importer › Sujet › Evalmee**. Le texte doit respecter exactement cette syntaxe.
@@ -115,15 +119,45 @@ Ces types **ne s'importent pas** : ils sont écrits dans le markdown avec les ps
 
 1. Lire les slides du cours concerné
 2. Identifier les concepts clés à évaluer
-3. Créer 20-30 questions couvrant tous les sujets, en variant les types (QCM, QCU, Vrai/Faux, Ouverte, + Code/Appariement/Réponse courte/Numérique si pertinent)
-4. Écrire `qcm/<sujet>.md` : en-tête `<!-- evalmee ... -->` (random_* à true), `# titre`, syntaxe d'import, pseudo-options `::` pour les types MCP-only
-5. Vérifier : numéros terminés par un point, tirets internes échappés `\-`, commentaires `====`
-6. **Si le MCP evalmee est disponible** :
+3. Créer 20-30 questions (sauf nombre imposé) couvrant tous les sujets, selon « Conception », « Transposition » et « Mises en situation » ci-dessous, en variant les types (QCM, QCU, Vrai/Faux, Ouverte, + Code/Appariement/Réponse courte/Numérique si pertinent)
+4. Écrire `qcm/<sujet>.md` : en-tête `<!-- evalmee ... -->` (random_* à true, sauf progression imposée), grille enseignant, `# titre`, syntaxe d'import, pseudo-options `::` pour les types MCP-only
+5. Vérifier : numéros terminés par un point, tirets internes échappés `\-`, aucune ligne de code commençant par `-`, commentaires `====`, 2-3 bonnes réponses par question multiple, répartition conforme à la grille, aucun nom du fil rouge (diagnostic « Transposition »)
+6. Prévisualiser localement (rendu HTML du fichier) et faire valider par l'utilisateur **avant** toute création dans Evalmee
+7. **Si le MCP evalmee est disponible** (après validation) :
    - `create_exam` avec les options de l'en-tête (random_* à true par défaut)
    - `create_node` pour les sections, exercices, questions et choix — y compris les types MCP-only à leur position
    - Pour un tirage aléatoire d'exercices : `exercise_pool` sans `parent_node_id`, exercices dedans, puis `random_exercise` dans une section avec `exercise_pool_id`
+   - Une question isolée = un `exercise` sans `name` dans la section, puis la question dedans (position = ordre du fichier)
+   - Vrai/Faux : `question_true_false` crée d'office `true` (correct) et `false` ; si la bonne réponse est Faux, passer les deux choix par `update_node`
+   - Appariement : `matching_config` complet (`prompts`, `answers`, `pairs`)
+   - Relire `get_exam_snapshot` et comparer au fichier (nombre, types, bonnes réponses, coefficients, commentaires)
+   - **Créer la structure avant toute session** : dès qu'une session existe, l'état passe à `grading_and_tags` et la structure (créer, déplacer, supprimer des nœuds) est verrouillée. Une refonte impose alors de recréer l'examen
    - Donner l'URL de l'éditeur retournée
    - Sinon : le fichier reste importable par copier-coller (hors types MCP-only, à ajouter à la main)
+
+## Conception (avant d'écrire)
+
+- **Nombre de questions et barème** : ceux demandés priment sur la fourchette 20-30. Par défaut 1 point par question, même pour les difficiles (une question difficile est la moins fiable ; la surpondérer amplifie le bruit).
+- **Difficulté** : environ 35 % facile (mémoriser/comprendre), 40 % moyen (appliquer : prédire le résultat d'une commande, choisir une configuration), 25 % difficile (analyser : diagnostiquer, combiner deux mécanismes). Socle facile + moyen ≈ 15/20.
+- **Format** : alterner réponse unique et réponses multiples. Une question multiple a **2 ou 3 bonnes réponses**, jamais toutes justes, 4-5 choix. Limiter les Vrai/Faux (≈ 10 %, 50 % de hasard). Placer les réponses multiples surtout en moyen et difficile. Appariement : 1 à 3 au plus, réservés au vocabulaire (niveau mémoriser).
+- **Travail à la maison** : si une part des questions doit porter sur les parties « Aller plus loin » / « Sous le capot » des exercices, la respecter exactement et la tracer dans la grille.
+- **Grille enseignant** : un commentaire HTML `<!-- grille ... -->` en tête liste le périmètre, la répartition (difficulté, formats) et les questions issues du travail maison. Jamais visible des étudiants.
+
+## Transposition (OBLIGATOIRE)
+
+Le QCM vérifie que l'étudiant sait **transposer**, pas qu'il se souvient du TP (même règle que « Diversité des sujets pratiques » du skill `pedagogie`).
+
+- **Interdit** dans les énoncés et les choix : le fil rouge du cours (nom de l'application, des conteneurs, réseaux, images, dépôts, comptes), les renvois « en séance 1 », « au chapitre 3 », « votre camarade du TP », et les noms d'hébergeurs ou services propres au TP quand le mécanisme est générique (préférer « un hébergeur qui tire une image » à un produit précis).
+- **Conserver** les outils qui sont l'objet du cours (Docker, GitHub Actions, GHCR…) : on change le **décor** (domaine métier, noms, ports, base de données, langage), pas le **mécanisme** évalué.
+- **Pousser le transfert** dans les questions moyennes et difficiles : autre langage ou autre service que ceux du cours (ex. cache des couches avec `requirements.txt` + `pip install` au lieu de `package*.json` + `npm ci` ; Redis ou MySQL au lieu de Postgres).
+- **Diagnostic** : avant de finaliser, chercher dans le fichier les noms du fil rouge et les mots « séance », « chapitre », « TP », « camarade » ; seules les questions purement définitionnelles en sont naturellement exemptes.
+
+## Mises en situation avec du code
+
+- Préférer un extrait (commande, sortie, Dockerfile, YAML) qui **montre** la situation à une longue phrase qui la décrit, et demander l'action ou le diagnostic plutôt que la définition. Viser ~40 % de questions avec code, surtout en moyen/difficile (temps de lecture : ~1 min 30 par question).
+- **Sorties réelles uniquement** : un message d'erreur approximatif est un piège injuste. Si la sortie exacte n'est pas connue, montrer la commande ou le YAML et décrire l'échec dans l'énoncé.
+- **Aucune ligne d'un bloc de code ne doit commencer par `-`** (lue comme un choix) : listes YAML en ligne (`ports: ["5432:5432"]`), continuation de commande sans option en début de ligne, énumérations dans l'énoncé écrites « Équipe A : … » plutôt qu'en puces.
+- **Choix clairs** : chaque choix est une affirmation autonome sur un cas concret (« L'équipe A fait de la livraison continue »), pas une hypothèse imbriquée (« Si l'on retire X et qu'un humain fait Y, alors… »).
 
 ## Style des questions
 

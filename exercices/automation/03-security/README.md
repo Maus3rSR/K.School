@@ -1,4 +1,4 @@
-# Exercice — Séance 3 : Inspection continue, Sabotage et QCM
+# Exercice — Séance 3 : Inspection continue, Sabotage
 
 Tu vas transformer ton pipeline S2 en pipeline **sécurisé et auto-testé**, puis tu vas jouer au « stagiaire du vendredi 17h » en appliquant des patches piégés et en écrivant des fiches d'incident.
 

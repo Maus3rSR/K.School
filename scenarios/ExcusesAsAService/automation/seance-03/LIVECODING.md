@@ -1,4 +1,4 @@
-# LIVECODING — Séance 3 « Inspection continue, Sabotage et QCM »
+# LIVECODING — Séance 3 « Inspection continue, Sabotage »
 
 ## Avant la séance
 

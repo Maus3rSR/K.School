@@ -133,7 +133,7 @@ Deck : `slides-pipeline.md` · Exercice : `exercices/automation/02-pipeline`
 - **Livrable** : un merge sur `main` enchaîne tests → image → publication → mise en ligne → message Discord, sans action manuelle
 - **Partie B** : ce que fait `actions/checkout` sous le capot, pourquoi `sha-…` plutôt que `latest`, que se passe-t-il si le deploy hook fuit, différence livraison continue / déploiement continu
 
-### **Séance 3 — Inspection continue, Sabotage et QCM** (4h)
+### **Séance 3 — Inspection continue, Sabotage** (4h)
 
 Deck : `slides-security.md` · Exercice : `exercices/automation/03-security`
 

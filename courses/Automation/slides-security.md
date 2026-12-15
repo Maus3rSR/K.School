@@ -1,6 +1,6 @@
 ---
 titleTemplate: "%s - Kevin UNFRICHT"
-title: "Automation — Inspection continue, Sabotage et QCM"
+title: "Automation — Inspection continue, Sabotage"
 layout: cover
 background: https://cover.sli.dev?1
 highlighter: shiki
@@ -12,7 +12,7 @@ addons:
 ---
 
 # Automatisation
-Inspection continue, Sabotage et QCM
+Inspection continue, Sabotage
 
 ---
 src: ./sections/03-security/00-ressources.md

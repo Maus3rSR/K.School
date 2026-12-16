@@ -121,7 +121,7 @@ Ces types **ne s'importent pas** : ils sont écrits dans le markdown avec les ps
 2. Identifier les concepts clés à évaluer
 3. Créer 20-30 questions (sauf nombre imposé) couvrant tous les sujets, selon « Conception », « Transposition » et « Mises en situation » ci-dessous, en variant les types (QCM, QCU, Vrai/Faux, Ouverte, + Code/Appariement/Réponse courte/Numérique si pertinent)
 4. Écrire `qcm/<sujet>.md` : en-tête `<!-- evalmee ... -->` (random_* à true, sauf progression imposée), grille enseignant, `# titre`, syntaxe d'import, pseudo-options `::` pour les types MCP-only
-5. Vérifier : numéros terminés par un point, tirets internes échappés `\-`, aucune ligne de code commençant par `-`, commentaires `====`, 2-3 bonnes réponses par question multiple, répartition conforme à la grille, aucun nom du fil rouge (diagnostic « Transposition »)
+5. Vérifier : numéros terminés par un point, tirets internes échappés `\-`, aucune ligne de code commençant par `-`, un vrai commentaire `====` par question (format ci-dessous, aucun ✓/✗ par option), 2-3 bonnes réponses par question multiple, répartition conforme à la grille, aucun nom du fil rouge (diagnostic « Transposition »)
 6. Prévisualiser localement (rendu HTML du fichier) et faire valider par l'utilisateur **avant** toute création dans Evalmee
 7. **Si le MCP evalmee est disponible** (après validation) :
    - `create_exam` avec les options de l'en-tête (random_* à true par défaut)
@@ -130,6 +130,7 @@ Ces types **ne s'importent pas** : ils sont écrits dans le markdown avec les ps
    - Une question isolée = un `exercise` sans `name` dans la section, puis la question dedans (position = ordre du fichier)
    - Vrai/Faux : `question_true_false` crée d'office `true` (correct) et `false` ; si la bonne réponse est Faux, passer les deux choix par `update_node`
    - Appariement : `matching_config` complet (`prompts`, `answers`, `pairs`)
+   - Commentaire de correction : attribut `comment` de la question, en HTML (`<p>` par paragraphe, `<strong>`, `<code>`, `<pre><code>`). Pour corriger après coup : `update_node` avec `{comment}` seul, reste modifiable tant que `can_edit_grading` est vrai
    - Relire `get_exam_snapshot` et comparer au fichier (nombre, types, bonnes réponses, coefficients, commentaires)
    - **Créer la structure avant toute session** : dès qu'une session existe, l'état passe à `grading_and_tags` et la structure (créer, déplacer, supprimer des nœuds) est verrouillée. Une refonte impose alors de recréer l'examen
    - Donner l'URL de l'éditeur retournée
@@ -165,5 +166,29 @@ Le QCM vérifie que l'étudiant sait **transposer**, pas qu'il se souvient du TP
 - Éviter les négations complexes
 - Favoriser les cas pratiques et extraits de code (LaTeX `$...$` pour les maths)
 - Réponses incorrectes plausibles (erreurs communes)
-- Commentaires de correction (`====`) explicatifs et éducatifs
+- Commentaires de correction (`====`) : voir « Commentaires de correction » ci-dessous
 - Varier les types : **Appariement** et **Réponse courte/numérique** sont auto-corrigés et cassent la monotonie des QCM
+
+## Commentaires de correction (`====`)
+
+L'étudiant lit le commentaire **après** l'examen pour comprendre son erreur. Il doit enseigner le mécanisme, pas redire la grille.
+
+- **Interdit** : une ligne ✓/✗ par option qui répète si elle est juste ou fausse (« ✓ X : … », « ✗ Y : … »). Les choix étant mélangés dans Evalmee, ne jamais renvoyer à une position ou une lettre (« la réponse B »).
+- **Structure**, en paragraphes de prose (pas de puces : une ligne commençant par `-`, `+`, `#` ou `1.` casse l'import) :
+  - **À retenir.** La règle ou le mécanisme en 1-2 phrases, transposable hors du cas de l'énoncé.
+  - **Explication.** Le mécanisme appliqué au cas concret : ce qui se passe réellement et pourquoi la ou les bonnes réponses en découlent (pour une question multiple, chaque affirmation juste est justifiée dans le raisonnement).
+  - **Piège fréquent.** L'idée fausse derrière le ou les distracteurs les plus tentants, désignée par son contenu : pourquoi elle séduit, pourquoi elle est fausse.
+  - **Pour vérifier.** (facultatif) Une commande ou une observation réelle qui permet de le constater soi-même (`docker ps -a`, `docker history`, journal du job…).
+- **Longueur** : 60 à 130 mots, pour rester lisible en correction (repère éditorial, pas une contrainte d'Evalmee). Viser 90-110 mots dès la rédaction : dépasser impose une passe de raccourcissement supplémentaire (18 commentaires sur 40 à reprendre lors du QCM Automation). Aucun comportement inventé : même exigence d'exactitude que les énoncés.
+- **Coût de l'envoi dans Evalmee** : aucun outil MCP ne modifie plusieurs nœuds d'un coup ni ne lit un fichier ; chaque `update_node` recopie le commentaire HTML entier. Relire et figer tous les commentaires dans `qcm/<sujet>.md` **avant** l'envoi, pour ne pousser qu'une seule fois.
+
+```markdown
+====
+**À retenir.** Deux conteneurs d'un même réseau Docker se joignent par leur nom, sur le port du conteneur ; `-p` ne sert qu'à exposer un port sur l'hôte.
+
+**Explication.** `api` et `redis` sont sur `meteo-net` : le DNS interne de Docker résout `redis`, et la connexion vers `redis:6379` aboutit sans aucune publication.
+
+**Piège fréquent.** Penser qu'un port non publié est fermé : c'est vrai depuis l'hôte ou l'extérieur, pas entre conteneurs du même réseau.
+
+**Pour vérifier.** `docker network inspect meteo-net` liste les conteneurs attachés, avec leur adresse sur ce réseau.
+```
